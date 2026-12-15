@@ -52,14 +52,26 @@ a{color:#1d5fae}
 .sechead p{margin:4px 0 0;color:var(--ink2);font-size:14px;max-width:760px}
 
 /* login */
-#login{width:min(420px,calc(100% - 2 * var(--gutter)));margin:48px auto;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:28px}
-#login h2{font:600 22px/1.2 'Playfair Display',Georgia,serif;margin:0 0 6px}
-#login p{margin:0 0 16px;color:var(--ink2);font-size:14px}
-#login label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
-#login input{width:100%;padding:11px 12px;border:1px solid #cfcac0;border-radius:4px;background:#fff;font-size:16px}
-#login input:focus{outline:2px solid var(--s2);outline-offset:1px}
-#login .row{display:flex;gap:10px;margin-top:14px;align-items:center}
-#login .err{color:#b3261e;font-size:14px;font-weight:700;min-height:21px;margin-top:10px}
+#login{width:min(880px,calc(100% - 2 * var(--gutter)));margin:clamp(24px,7vh,72px) auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(16,16,18,.05),0 10px 30px rgba(16,16,18,.07)}
+.login-main{padding:clamp(28px,4vw,48px)}
+.login-main .kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--goldink);font-weight:700}
+.login-main h2{font:600 clamp(24px,2.4vw,30px)/1.2 'Playfair Display',Georgia,serif;margin:8px 0 6px}
+.login-main p{margin:0 0 24px;color:var(--ink2);font-size:15px}
+.login-main label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.pwrow{position:relative}
+.pwrow input{width:100%;height:50px;padding:0 72px 0 14px;border:1px solid #cfcac0;border-radius:6px;background:#fff;font-size:16px;transition:border-color .15s,box-shadow .15s}
+.pwrow input:focus{outline:none;border-color:var(--goldink);box-shadow:0 0 0 3px rgba(211,179,111,.35)}
+.pwshow{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--ink2);font-size:13px;font-weight:700;padding:8px 10px;border-radius:4px;cursor:pointer}
+.pwshow:hover,.pwshow:focus-visible{color:var(--ink);background:#f6f3ec;outline:none}
+.login-go{width:100%;height:50px;margin-top:16px;font-size:15px;border-radius:6px}
+.login-main .err{color:#b3261e;font-size:14px;font-weight:700;min-height:21px;margin-top:12px}
+.login-main .help{font-size:13px;margin:6px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.login-aside{background:var(--black);color:#f4f1ea;padding:clamp(28px,4vw,48px)}
+.login-aside h3{font:600 20px/1.25 'Playfair Display',Georgia,serif;margin:0 0 20px;color:#fff}
+.login-aside ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.login-aside li{font-size:14px;line-height:1.5;color:#cfc9bc}
+.login-aside li b{display:block;color:var(--gold);font-size:14.5px;margin-bottom:2px}
+@media (max-width:760px){#login{grid-template-columns:1fr}.login-aside ul{gap:12px}}
 
 /* filters: one row above everything they scope */
 .filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:18px}
@@ -195,14 +207,30 @@ tr.past td{color:var(--ink2)}
 </header>
 
 <section id="login" aria-labelledby="login-h">
-  <h2 id="login-h">Agents only</h2>
-  <p>Enter the portal password to see production, Success Cards, onboarding and training.</p>
-  <form id="loginForm" autocomplete="off">
-    <label for="pw">Password</label>
-    <input id="pw" type="password" autocomplete="current-password" required>
-    <div class="row"><button class="btn btn--gold" type="submit" id="go">Enter the portal</button></div>
-    <div class="err" id="err" role="alert"></div>
-  </form>
+  <div class="login-main">
+    <div class="kicker">Agents only</div>
+    <h2 id="login-h">Sign in to the portal</h2>
+    <p>Enter the ProLegacy agent password.</p>
+    <form id="loginForm" autocomplete="off">
+      <label for="pw">Password</label>
+      <div class="pwrow">
+        <input id="pw" type="password" autocomplete="current-password" required>
+        <button type="button" class="pwshow" id="pwshow" aria-controls="pw" aria-pressed="false">Show</button>
+      </div>
+      <button class="btn btn--gold login-go" type="submit" id="go">Enter the portal</button>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+    <p class="help">Need the password? Ask the ProLegacy office.</p>
+  </div>
+  <div class="login-aside">
+    <h3>Inside the portal</h3>
+    <ul>
+      <li><b>Production</b>GCI, deals and volume by agent, month and lead source.</li>
+      <li><b>Success Cards</b>Just Sold and Under Contract graphics from your deals, ready to post.</li>
+      <li><b>Submit a Deal</b>The Transaction Submission Form.</li>
+      <li><b>Onboarding, Training and Resources</b>Setup steps, videos, forms and brand files.</li>
+    </ul>
+  </div>
 </section>
 
 <main class="wrap" id="portal" hidden>
@@ -913,11 +941,18 @@ tr.past td{color:var(--ink2)}
 
   buildTabs();
   $('loginForm').addEventListener('submit', function (e) { e.preventDefault(); load($('pw').value, false); });
+  $('pwshow').addEventListener('click', function () {
+    var show = $('pw').type === 'password';
+    $('pw').type = show ? 'text' : 'password';
+    this.textContent = show ? 'Hide' : 'Show';
+    this.setAttribute('aria-pressed', String(show));
+    $('pw').focus();
+  });
   $('refresh').addEventListener('click', function () { load(state.pw, true); });
   $('lock').addEventListener('click', function () {
     try { sessionStorage.removeItem(KEY); } catch (e) {}
     state = { data: null, tab: 'home', year: '2027', agent: '', cardAgent: '', pw: '', card: null };
-    photo = null; $('pw').value = ''; $('view').textContent = '';
+    photo = null; $('pw').value = ''; $('pw').type = 'password'; $('pwshow').textContent = 'Show'; $('pwshow').setAttribute('aria-pressed', 'false'); $('view').textContent = '';
     showLogin('');
   });
   window.addEventListener('resize', function () { if (state.data) fitSegLabels($('view')); });
