@@ -19,8 +19,7 @@
   /* side gutter = the prolegacyrealty.com header's (logo 50px in on desktop), so the portal lines up with the site header */
   --gutter:max(50px,calc((100% - 2300px) / 2));
 }
-@media (max-width:1023px){:root{--gutter:24px}}
-@media (max-width:760px){:root{--gutter:16px}}
+@media (max-width:1023px){:root{--gutter:15px}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 var(--font)}
 button,select,input{font:inherit;color:inherit}
@@ -53,7 +52,7 @@ a{color:#1d5fae}
 .sechead p{margin:4px 0 0;color:var(--ink2);font-size:14px;max-width:760px}
 
 /* login */
-#login{max-width:420px;margin:48px auto;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:28px}
+#login{width:min(420px,calc(100% - 2 * var(--gutter)));margin:48px auto;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:28px}
 #login h2{font:600 22px/1.2 'Playfair Display',Georgia,serif;margin:0 0 6px}
 #login p{margin:0 0 16px;color:var(--ink2);font-size:14px}
 #login label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
