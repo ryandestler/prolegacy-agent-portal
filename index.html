@@ -16,12 +16,16 @@
   --black:#101012; --gold:#D3B36F; --goldink:#7E5C22;
   --s1:#b8790b; --s2:#257de0; --s3:#0a9a72;
   --font:Lato,system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* side gutter = the prolegacyrealty.com header's (logo 50px in on desktop), so the portal lines up with the site header */
+  --gutter:max(50px,calc((100% - 2300px) / 2));
 }
+@media (max-width:1023px){:root{--gutter:24px}}
+@media (max-width:760px){:root{--gutter:16px}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 var(--font)}
 button,select,input{font:inherit;color:inherit}
 a{color:#1d5fae}
-.top{background:var(--black);color:#f4f1ea;padding:20px clamp(16px,3vw,36px) 0;border-bottom:1px solid rgba(211,179,111,.35)}
+.top{background:var(--black);color:#f4f1ea;padding:20px var(--gutter) 0;border-bottom:1px solid rgba(211,179,111,.35)}
 .top .bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 24px}
 .top .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
 .top h1{font:600 clamp(24px,2.6vw,32px)/1.15 'Playfair Display',Georgia,serif;margin:4px 0 0}
@@ -43,7 +47,7 @@ a{color:#1d5fae}
 .tabs button:hover{color:#fff}
 .tabs button[aria-selected="true"]{color:#fff;border-bottom-color:var(--gold)}
 .tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
-.wrap{max-width:1240px;margin:0 auto;padding:22px clamp(16px,3vw,36px) 40px}
+.wrap{margin:0;padding:22px var(--gutter) 40px}
 .sechead{margin:0 0 16px}
 .sechead h2{font:600 26px/1.2 'Playfair Display',Georgia,serif;margin:0}
 .sechead p{margin:4px 0 0;color:var(--ink2);font-size:14px;max-width:760px}
