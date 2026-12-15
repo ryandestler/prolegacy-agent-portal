@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ProLegacy Realty | Agent Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+/* ProLegacy Agent Portal. Chart palette validated with the dataviz validator (light, white surface, all pairs):
+   slot 1 #b8790b gold, slot 2 #257de0 blue, slot 3 #0a9a72 green; all >= 3:1 on white. Light only: it sits inside a light site. */
+:root{
+  color-scheme:light;
+  --page:#FBFAF7; --surface:#ffffff; --ink:#17161a; --ink2:#5A5750; --line:#ECE8DF; --grid:#e7e7e7; --base:#c2c2c2;
+  --black:#101012; --gold:#D3B36F; --goldink:#7E5C22;
+  --s1:#b8790b; --s2:#257de0; --s3:#0a9a72;
+  --font:Lato,system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* side gutter = the prolegacyrealty.com header's (logo 50px in on desktop), so the portal lines up with the site header */
+  --gutter:max(50px,calc((100% - 2260px) / 2));
+}
+@media (max-width:1023px){:root{--gutter:15px}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 var(--font)}
+button,select,input{font:inherit;color:inherit}
+a{color:#1d5fae}
+.top{background:var(--black);color:#f4f1ea;padding:20px var(--gutter) 0;border-bottom:1px solid rgba(211,179,111,.35)}
+.top .bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 24px}
+.top .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.top h1{font:600 clamp(24px,2.6vw,32px)/1.15 'Playfair Display',Georgia,serif;margin:4px 0 0}
+.top .meta{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:#cfc9bc}
+.btn{border:1px solid rgba(211,179,111,.55);background:transparent;color:#f4f1ea;border-radius:4px;padding:7px 14px;cursor:pointer;font-size:13px;font-weight:700;letter-spacing:.04em;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover,.btn:focus-visible{background:rgba(211,179,111,.14);outline:none}
+.btn--gold{background:var(--gold);color:#101012;border-color:var(--gold)}
+.btn--gold:hover,.btn--gold:focus-visible{background:#e2c582}
+.btn--dark{background:var(--black);color:#fff;border-color:var(--black)}
+.btn--dark:hover,.btn--dark:focus-visible{background:#2a2a2e}
+.btn--line{color:var(--ink);border-color:#cfcac0;background:#fff}
+.btn--line:hover,.btn--line:focus-visible{background:#f6f3ec}
+.btn[disabled]{opacity:.5;cursor:default}
+
+/* section tabs */
+.tabs{display:flex;gap:2px;margin-top:16px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:transparent;color:#cfc9bc;padding:10px 14px 12px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
+.tabs button:hover{color:#fff}
+.tabs button[aria-selected="true"]{color:#fff;border-bottom-color:var(--gold)}
+.tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.wrap{margin:0;padding:22px var(--gutter) 40px}
+.sechead{margin:0 0 16px}
+.sechead h2{font:600 26px/1.2 'Playfair Display',Georgia,serif;margin:0}
+.sechead p{margin:4px 0 0;color:var(--ink2);font-size:14px;max-width:760px}
+
+/* login */
+#login{width:min(880px,calc(100% - 2 * var(--gutter)));margin:clamp(24px,7vh,72px) auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(16,16,18,.05),0 10px 30px rgba(16,16,18,.07)}
+.login-main{padding:clamp(28px,4vw,48px)}
+.login-main .kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--goldink);font-weight:700}
+.login-main h2{font:600 clamp(24px,2.4vw,30px)/1.2 'Playfair Display',Georgia,serif;margin:8px 0 6px}
+.login-main p{margin:0 0 24px;color:var(--ink2);font-size:15px}
+.login-main label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.pwrow{position:relative}
+.pwrow input{width:100%;height:50px;padding:0 72px 0 14px;border:1px solid #cfcac0;border-radius:6px;background:#fff;font-size:16px;transition:border-color .15s,box-shadow .15s}
+.pwrow input:focus{outline:none;border-color:var(--goldink);box-shadow:0 0 0 3px rgba(211,179,111,.35)}
+.pwshow{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--ink2);font-size:13px;font-weight:700;padding:8px 10px;border-radius:4px;cursor:pointer}
+.pwshow:hover,.pwshow:focus-visible{color:var(--ink);background:#f6f3ec;outline:none}
+.login-go{width:100%;height:50px;margin-top:16px;font-size:14px;border-radius:6px;text-transform:uppercase;letter-spacing:.14em}
+.login-main .err{color:#b3261e;font-size:14px;font-weight:700;min-height:21px;margin-top:12px}
+.login-main .help{font-size:13px;margin:6px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.login-aside{background:var(--black);color:#f4f1ea;padding:clamp(28px,4vw,48px)}
+.login-aside h3{font:600 20px/1.25 'Playfair Display',Georgia,serif;margin:0 0 20px;color:#fff}
+.login-aside ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.login-aside li{font-size:14px;line-height:1.5;color:#cfc9bc}
+.login-aside li b{display:block;color:var(--gold);font-size:14.5px;margin-bottom:2px}
+@media (max-width:760px){#login{grid-template-columns:1fr}.login-aside ul{gap:12px}}
+
+/* filters: one row above everything they scope */
+.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:18px}
+.seg{display:inline-flex;border:1px solid #d9d4c9;border-radius:6px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;padding:8px 16px;cursor:pointer;font-weight:700;font-size:14px;color:var(--ink2)}
+.seg button[aria-pressed="true"]{background:var(--black);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--s2);outline-offset:-2px}
+.filters label,.field label{font-size:13px;color:var(--ink2);font-weight:700}
+.filters label{display:flex;align-items:center;gap:8px}
+select,.field input[type=text]{padding:8px 10px;border:1px solid #d9d4c9;border-radius:6px;background:#fff;font-size:14px}
+select:focus-visible,.field input:focus-visible{outline:2px solid var(--s2);outline-offset:1px}
+
+/* KPI row */
+.kpis{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.tile .lab{font-size:13px;color:var(--ink2);font-weight:700}
+.tile .val{font-size:clamp(22px,2.2vw,28px);font-weight:900;line-height:1.15;margin-top:6px;letter-spacing:-.01em}
+.tile .sub{font-size:12.5px;color:var(--ink2);margin-top:4px}
+.tile.hero .val{font-size:clamp(40px,4.4vw,54px)}
+
+/* cards */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:12px}
+.grid2 > .card{margin-bottom:0}
+.card h2{font-size:16px;font-weight:900;margin:0}
+.card .cap{font-size:12.5px;color:var(--ink2);margin:2px 0 14px}
+.empty{color:var(--ink2);font-size:14px;padding:10px 0}
+
+/* ranked horizontal bars: <=24px thick, 4px rounded data-end, square at the baseline */
+.hbars{display:grid;gap:8px}
+.hrow{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr);gap:12px;align-items:center;border-radius:4px;padding:2px 4px;margin:0 -4px;cursor:default}
+.hrow:hover,.hrow:focus-visible{background:#f6f3ec;outline:none}
+.hname{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.htrack{display:flex;align-items:center;gap:8px;border-left:1px solid var(--base);min-height:24px}
+.hbar{height:18px;background:var(--s1);border-radius:0 4px 4px 0;flex:none}
+.hval{font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* monthly columns */
+.cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;height:200px;border-bottom:1px solid var(--base);gap:2px}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;border-radius:4px;cursor:default}
+.col:hover,.col:focus-visible{background:#f6f3ec;outline:none}
+.cbar{width:min(24px,70%);background:var(--s1);border-radius:4px 4px 0 0}
+.cval{font-size:11.5px;font-weight:700;margin-bottom:4px;white-space:nowrap}
+.mlabs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin-top:6px}
+.mlabs span{font-size:11.5px;color:var(--ink2);text-align:center}
+
+/* tall segmented bar: 28px, 2px surface gaps, 4px corners */
+.segbar{display:flex;gap:2px;height:28px;margin:4px 0 12px}
+.segbar div{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px;color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:default}
+.segbar div:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.split + .split{margin-top:18px}
+.split h3{font-size:13.5px;font-weight:700;margin:0 0 4px}
+
+/* table */
+.tablewrap{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:#f6f3ec;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);z-index:1}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td .when{font-size:12px;color:var(--ink2)}
+tr.past td{color:var(--ink2)}
+
+/* home */
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.quick button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;cursor:pointer}
+.quick button:hover,.quick button:focus-visible{border-color:var(--gold);outline:none;background:#fffdf8}
+.quick b{display:block;font-size:15px}
+.quick span{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
+.news{display:grid;gap:14px}
+.news article{border-bottom:1px solid var(--line);padding-bottom:14px}
+.news article:last-child{border-bottom:0;padding-bottom:0}
+.news h3{font-size:16px;margin:0}
+.news .date{font-size:12.5px;color:var(--ink2)}
+.news p{margin:4px 0 0;font-size:14.5px}
+
+/* link lists (onboarding, training, resources) */
+.links{display:grid;gap:0}
+.links .item{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
+.links .item:last-child{border-bottom:0}
+.links h3{font-size:15.5px;margin:0}
+.links p{margin:2px 0 0;font-size:14px;color:var(--ink2)}
+.links .btn{flex:none}
+
+/* success cards */
+.cardsgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+.deallist{display:grid;gap:8px}
+.deal{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.deal[aria-current="true"]{border-color:var(--gold);box-shadow:inset 3px 0 0 var(--gold)}
+.deal b{display:block;font-size:14.5px}
+.deal span{display:block;font-size:12.5px;color:var(--ink2)}
+.deal .btn{flex:none;white-space:nowrap}
+.maker{position:sticky;top:12px}
+.maker .preview{background:#efece4;border-radius:8px;padding:12px;display:flex;justify-content:center}
+.maker .preview img{max-width:100%;max-height:560px;border-radius:4px;display:block;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin:14px 0}
+.field{display:grid;gap:4px}
+.field.wide{grid-column:1 / -1}
+.field input[type=text]{width:100%}
+.check{display:flex;align-items:center;gap:8px;font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hint{font-size:12.5px;color:var(--ink2);margin:8px 0 0}
+
+.formframe{width:100%;height:2200px;border:1px solid var(--line);border-radius:8px;background:#fff}
+
+#tip{position:fixed;z-index:10;pointer-events:none;background:#101012;color:#fff;border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.18);max-width:260px}
+#tip b{display:block;font-size:15px}
+#tip span{color:#cfc9bc}
+.loading{opacity:.5;transition:opacity .2s}
+[hidden]{display:none!important}
+
+@media (max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.hero{grid-column:1 / -1}.cardsgrid{grid-template-columns:1fr}.maker{position:static}.quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}.hrow{grid-template-columns:minmax(0,108px) minmax(0,1fr);gap:8px}.hname{font-size:13px}.top .meta{margin-left:0;width:100%}.cols{height:170px}.cval{font-size:10px}.mlabs span{font-size:10.5px}.quick{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.links .item{flex-direction:column;gap:8px}}
+</style>
+</head>
+<body data-tab="home">
+<header class="top">
+  <div class="bar">
+    <div>
+      <div class="eyebrow">ProLegacy Realty</div>
+      <h1>Agent Portal</h1>
+    </div>
+    <div class="meta" id="meta" hidden>
+      <span id="asof"></span>
+      <button class="btn" id="refresh" type="button">Refresh</button>
+      <button class="btn" id="lock" type="button">Lock</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Portal sections" hidden></nav>
+  <div style="height:20px" id="topgap"></div>
+</header>
+
+<section id="login" aria-labelledby="login-h">
+  <div class="login-main">
+    <div class="kicker">Agents only</div>
+    <h2 id="login-h">Sign in to the portal</h2>
+    <p>Enter the ProLegacy agent password.</p>
+    <form id="loginForm" autocomplete="off">
+      <label for="pw">Password</label>
+      <div class="pwrow">
+        <input id="pw" type="password" autocomplete="current-password" required>
+        <button type="button" class="pwshow" id="pwshow" aria-controls="pw" aria-pressed="false">Show</button>
+      </div>
+      <button class="btn btn--gold login-go" type="submit" id="go">Enter the portal</button>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+    <p class="help">Need the password? Ask the ProLegacy office.</p>
+  </div>
+  <div class="login-aside">
+    <h3>Inside the portal</h3>
+    <ul>
+      <li><b>Production</b>GCI, deals and volume by agent, month and lead source.</li>
+      <li><b>Success Cards</b>Just Sold and Under Contract graphics from your deals, ready to post.</li>
+      <li><b>Submit a Deal</b>The Transaction Submission Form.</li>
+      <li><b>Onboarding, Training and Resources</b>Setup steps, videos, forms and brand files.</li>
+    </ul>
+  </div>
+</section>
+
+<main class="wrap" id="portal" hidden>
+  <div id="view" role="tabpanel"></div>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<canvas id="cardCanvas" hidden></canvas>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'pl_portal_pw';
+  var SECTIONS = [
+    { id: 'home', label: 'Home', blurb: 'Announcements from the office.' },
+    { id: 'production', label: 'Production', blurb: 'GCI, deals and volume by agent, month and lead source.' },
+    { id: 'cards', label: 'Success Cards', blurb: 'Make a Just Sold or Under Contract graphic from any deal you submitted.' },
+    { id: 'submit', label: 'Submit a Deal', blurb: 'The Transaction Submission Form. Log every deal once it is under contract.' },
+    { id: 'onboarding', label: 'Onboarding', blurb: 'Everything a new ProLegacy agent needs to get set up.' },
+    { id: 'training', label: 'Training', blurb: 'Videos and how-tos.' },
+    { id: 'resources', label: 'Resources', blurb: 'Forms, documents and brand files.' }
+  ];
+  // The data API (Code.gs doPost). The page is hosted on GitHub Pages and calls it with no cookies, so being
+  // signed into several Google accounts can't break it. Inside Apps Script (doGet) it uses google.script.run instead.
+  var API = 'https://script.google.com/macros/s/AKfycbw-C82ib_ygy3jmAQ3tV4B0bw4Re8XA714igd06BfnEWFG1if3Te7IKDcpO8Igznj5dKg/exec';
+  var startTab = document.body.getAttribute('data-tab');
+  var tabParam = (location.search.match(/[?&]tab=([a-z]+)/) || [])[1];
+  if (tabParam) startTab = tabParam;
+  if (!SECTIONS.some(function (s) { return s.id === startTab; })) startTab = 'home';
+  var state = { data: null, tab: startTab, year: '2027', agent: '', cardAgent: '', pw: '', card: null };
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---------- formatting ----------
+  function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function usdShort(n) {
+    var a = Math.abs(n);
+    if (a >= 1e6) return '$' + (n / 1e6).toFixed(a >= 1e7 ? 1 : 2).replace(/\.?0+$/, '') + 'M';
+    if (a >= 1e4) return '$' + Math.round(n / 1e3) + 'K';
+    return usd(n);
+  }
+  function parseDate(s) { // "1/4/2027" (sheet display format)
+    var m = String(s || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    return m ? new Date(+m[3], +m[1] - 1, +m[2]) : null;
+  }
+  function fmtDate(d) { return d ? MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear() : ''; }
+  function daysFromToday(d) { var t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((d - t) / 864e5); }
+  function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text; // everything shown comes from sheets: always textContent
+    return e;
+  }
+  function safeLink(a, url) { // only https links ever become hrefs
+    if (/^https:\/\//i.test(url || '')) { a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return true; }
+    return false;
+  }
+
+  // ---------- tooltip (enhances; every value is also in the labels or the table) ----------
+  var tip = $('tip');
+  function showTip(target, lines, ev) {
+    tip.textContent = '';
+    tip.appendChild(el('b', null, lines[0]));
+    for (var i = 1; i < lines.length; i++) { tip.appendChild(el('span', null, lines[i])); tip.appendChild(document.createElement('br')); }
+    tip.hidden = false;
+    var x, y;
+    if (ev && ev.clientX != null) { x = ev.clientX + 14; y = ev.clientY + 14; }
+    else { var r = target.getBoundingClientRect(); x = r.left + 10; y = r.bottom + 8; }
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    if (x + w > window.innerWidth - 8) x = window.innerWidth - w - 8;
+    if (y + h > window.innerHeight - 8) y = Math.max(8, y - h - 28);
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  function hideTip() { tip.hidden = true; }
+  function hover(node, linesFn) {
+    node.tabIndex = 0;
+    node.addEventListener('pointermove', function (e) { showTip(node, linesFn(), e); });
+    node.addEventListener('pointerleave', hideTip);
+    node.addEventListener('focus', function () { showTip(node, linesFn()); });
+    node.addEventListener('blur', hideTip);
+  }
+
+  // ---------- shared pieces ----------
+  function sechead(title, text) {
+    var h = el('div', 'sechead');
+    h.appendChild(el('h2', null, title));
+    if (text) h.appendChild(el('p', null, text));
+    return h;
+  }
+  function card(title, cap) {
+    var c = el('section', 'card');
+    if (title) c.appendChild(el('h2', null, title));
+    if (cap) c.appendChild(el('p', 'cap', cap));
+    return c;
+  }
+  function tile(label, value, sub, hero) {
+    var t = el('div', 'tile' + (hero ? ' hero' : ''));
+    t.appendChild(el('div', 'lab', label));
+    t.appendChild(el('div', 'val', value));
+    if (sub) t.appendChild(el('div', 'sub', sub));
+    return t;
+  }
+  function hbars(rows) {
+    var box = el('div', 'hbars');
+    var max = Math.max.apply(null, rows.map(function (r) { return r.value; }).concat([1]));
+    rows.forEach(function (r) {
+      var row = el('div', 'hrow');
+      row.setAttribute('aria-label', r.name + ': ' + r.label);
+      row.appendChild(el('div', 'hname', r.name));
+      var track = el('div', 'htrack');
+      var bar = el('div', 'hbar');
+      bar.style.width = r.value > 0 ? 'calc((100% - 92px) * ' + (r.value / max) + ')' : '0';
+      track.appendChild(bar);
+      track.appendChild(el('span', 'hval', r.label));
+      row.appendChild(track);
+      hover(row, function () { return r.tip; });
+      box.appendChild(row);
+    });
+    return box;
+  }
+  function columns(values, tipFn) {
+    var wrap = el('div');
+    var cols = el('div', 'cols');
+    var max = Math.max.apply(null, values.concat([1]));
+    values.forEach(function (v, i) {
+      var c = el('div', 'col');
+      c.setAttribute('aria-label', MONTHS[i] + ': ' + usd(v));
+      if (v > 0) {
+        c.appendChild(el('div', 'cval', usdShort(v)));
+        var b = el('div', 'cbar'); b.style.height = 'calc((100% - 22px) * ' + (v / max) + ')';
+        c.appendChild(b);
+      }
+      hover(c, function () { return tipFn(i, v); });
+      cols.appendChild(c);
+    });
+    wrap.appendChild(cols);
+    var labs = el('div', 'mlabs');
+    MONTHS.forEach(function (m) { labs.appendChild(el('span', null, m)); });
+    wrap.appendChild(labs);
+    return wrap;
+  }
+  function segbar(title, parts, fmt) {
+    var box = el('div', 'split');
+    box.appendChild(el('h3', null, title));
+    var total = parts.reduce(function (s, p) { return s + p.value; }, 0);
+    if (!total) { box.appendChild(el('p', 'empty', 'Nothing yet.')); return box; }
+    var bar = el('div', 'segbar');
+    var shown = parts.filter(function (p) { return p.value > 0; });
+    shown.forEach(function (p) {
+      var share = Math.round(p.value / total * 100);
+      var b = el('div');
+      b.style.flex = String(p.value);
+      b.style.background = p.color;
+      b.dataset.label = share + '%';
+      b.setAttribute('aria-label', p.name + ': ' + fmt(p.value) + ' (' + share + '%)');
+      hover(b, function () { return [fmt(p.value), p.name + ' · ' + share + '%']; });
+      bar.appendChild(b);
+    });
+    box.appendChild(bar);
+    var lg = el('div', 'legend');
+    shown.forEach(function (p) {
+      var s = el('span'); var i = el('i'); i.style.background = p.color; s.appendChild(i);
+      s.appendChild(document.createTextNode(p.name + ' (' + fmt(p.value) + ')'));
+      lg.appendChild(s);
+    });
+    box.appendChild(lg);
+    return box;
+  }
+  function fitSegLabels(root) { // print the share inside a block only where it fits with padding
+    root.querySelectorAll('.segbar div').forEach(function (b) {
+      b.textContent = '';
+      var probe = el('span', null, b.dataset.label);
+      probe.style.visibility = 'hidden'; probe.style.position = 'absolute';
+      b.appendChild(probe);
+      var fits = probe.offsetWidth + 16 <= b.offsetWidth;
+      b.textContent = fits ? b.dataset.label : '';
+    });
+  }
+  function table(headers, rows, numericCols, rowClass) {
+    var w = el('div', 'tablewrap');
+    var t = el('table');
+    var thead = el('thead'); var tr = el('tr');
+    headers.forEach(function (h, i) { tr.appendChild(el('th', numericCols.indexOf(i) >= 0 ? 'num' : null, h)); });
+    thead.appendChild(tr); t.appendChild(thead);
+    var tb = el('tbody');
+    rows.forEach(function (r, ri) {
+      var row = el('tr', rowClass ? rowClass(ri) : null);
+      r.forEach(function (c, i) {
+        var td = el('td', numericCols.indexOf(i) >= 0 ? 'num' : null);
+        if (c && typeof c === 'object') { td.appendChild(el('div', null, c.main)); if (c.sub) td.appendChild(el('div', 'when', c.sub)); }
+        else td.textContent = c;
+        row.appendChild(td);
+      });
+      tb.appendChild(row);
+    });
+    t.appendChild(tb); w.appendChild(t);
+    return w;
+  }
+  function groupSum(list, keyFn) {
+    var m = {};
+    list.forEach(function (d) {
+      var k = keyFn(d) || 'Not given';
+      m[k] = m[k] || { name: k, gci: 0, deals: 0, volume: 0 };
+      m[k].gci += d.gci; m[k].deals += 1; m[k].volume += d.price;
+    });
+    return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return b.gci - a.gci || b.deals - a.deals; });
+  }
+  function agentSelect(names, value, onChange, allLabel) {
+    var lab = el('label', null, 'Agent');
+    var sel = el('select');
+    var o0 = el('option', null, allLabel || 'All agents'); o0.value = ''; sel.appendChild(o0);
+    names.forEach(function (n) { var o = el('option', null, n); o.value = n; sel.appendChild(o); });
+    sel.value = names.indexOf(value) >= 0 ? value : '';
+    sel.addEventListener('change', function () { onChange(sel.value); });
+    lab.appendChild(sel);
+    return lab;
+  }
+  function uniq(list) { var m = {}; list.forEach(function (x) { if (x) m[x] = 1; }); return Object.keys(m).sort(); }
+
+  // ---------- Home ----------
+  function viewHome() {
+    var v = el('div');
+    v.appendChild(sechead('Welcome to the ProLegacy Agent Portal', 'Pick a section below or use the tabs above.'));
+    var news = (state.data.content || []).filter(function (c) { return c.section === 'announcements' || c.section === 'announcement'; })
+      .sort(function (a, b) { return (parseDate(b.date) || 0) - (parseDate(a.date) || 0); });
+    var cN = card('Announcements', null);
+    if (!news.length) cN.appendChild(el('p', 'empty', 'No announcements right now.'));
+    else {
+      var list = el('div', 'news');
+      news.forEach(function (n) {
+        var a = el('article');
+        var h = el('h3');
+        var link = el('a', null, n.title);
+        if (safeLink(link, n.link)) h.appendChild(link); else h.textContent = n.title;
+        a.appendChild(h);
+        if (n.date) a.appendChild(el('div', 'date', fmtDate(parseDate(n.date)) || n.date));
+        if (n.details) a.appendChild(el('p', null, n.details));
+        list.appendChild(a);
+      });
+      cN.appendChild(list);
+    }
+    v.appendChild(cN);
+    var q = el('div', 'quick');
+    SECTIONS.slice(1).forEach(function (s) {
+      var b = el('button'); b.type = 'button';
+      b.appendChild(el('b', null, s.label));
+      b.appendChild(el('span', null, s.blurb));
+      b.addEventListener('click', function () { go(s.id); });
+      q.appendChild(b);
+    });
+    v.appendChild(q);
+    return v;
+  }
+
+  // ---------- Production ----------
+  function viewProduction() {
+    var v = el('div');
+    v.appendChild(sechead('Production', 'From the Transaction Submission Form. GCI is each agent’s check before splits, as entered on the form.'));
+    var f = el('div', 'filters');
+    var seg = el('div', 'seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Year');
+    ['2027', '2026'].forEach(function (y) {
+      var b = el('button', null, y); b.type = 'button'; b.setAttribute('aria-pressed', String(state.year === y));
+      b.addEventListener('click', function () { state.year = y; render(); });
+      seg.appendChild(b);
+    });
+    f.appendChild(seg);
+    if (state.year === '2027') {
+      f.appendChild(agentSelect(uniq((state.data.deals || []).map(function (d) { return d.agent; })), state.agent, function (a) { state.agent = a; render(); }));
+    }
+    v.appendChild(f);
+    v.appendChild(state.year === '2027' ? production2027() : production2026());
+    return v;
+  }
+  function production2027() {
+    var all = (state.data.deals || []).map(function (d) {
+      return Object.assign({}, d, { closeDate: parseDate(d.close) });
+    }).filter(function (d) { return d.closeDate && d.closeDate.getFullYear() === 2027; });
+    var deals = state.agent ? all.filter(function (d) { return d.agent === state.agent; }) : all;
+    var v = el('div');
+    var scope = state.agent ? state.agent + ', deals closing in 2027' : 'Deals closing in 2027';
+    var gci = deals.reduce(function (s, d) { return s + d.gci; }, 0);
+    var vol = deals.reduce(function (s, d) { return s + d.price; }, 0);
+    var soon = deals.filter(function (d) { var n = daysFromToday(d.closeDate); return n >= 0 && n <= 30; }).length;
+    var broker = deals.filter(function (d) { return /broker/i.test(d.leadType); }).reduce(function (s, d) { return s + d.gci; }, 0);
+    var k = el('div', 'kpis');
+    k.appendChild(tile('Total GCI', usd(gci), scope, true));
+    k.appendChild(tile('Deals', String(deals.length), 'Under contract or closed'));
+    k.appendChild(tile('Sales volume', usdShort(vol), deals.length ? 'Avg price ' + usdShort(vol / deals.length) : ''));
+    k.appendChild(tile('Avg GCI per deal', deals.length ? usd(gci / deals.length) : '$0', ''));
+    k.appendChild(tile('Closing in 30 days', String(soon), gci ? 'Broker-supplied GCI ' + Math.round(broker / gci * 100) + '%' : ''));
+    v.appendChild(k);
+    if (!deals.length) {
+      var c0 = card('No deals yet', null);
+      c0.appendChild(el('p', 'empty', state.agent ? 'No deals closing in 2027 for ' + state.agent + ' yet.' : 'No deals closing in 2027 have been submitted yet.'));
+      v.appendChild(c0);
+      return v;
+    }
+    var g1 = el('div', 'grid2');
+    if (!state.agent) {
+      var cA = card('GCI by agent', scope + '.');
+      cA.appendChild(hbars(groupSum(deals, function (d) { return d.agent; }).map(function (r) {
+        return { name: r.name, value: r.gci, label: usdShort(r.gci), tip: [usd(r.gci), r.name, plural(r.deals, 'deal') + ' · ' + usdShort(r.volume) + ' volume'] };
+      })));
+      g1.appendChild(cA);
+    }
+    var months = MONTHS.map(function () { return 0; }), mdeals = MONTHS.map(function () { return 0; });
+    deals.forEach(function (d) { months[d.closeDate.getMonth()] += d.gci; mdeals[d.closeDate.getMonth()] += 1; });
+    var cM = card('GCI by projected closing month', scope + '. Uses the projected closing date on the form.');
+    cM.appendChild(columns(months, function (i, val) { return [usd(val), MONTHS[i] + ' 2027', plural(mdeals[i], 'deal')]; }));
+    g1.appendChild(cM);
+    v.appendChild(g1);
+
+    var g2 = el('div', 'grid2');
+    var src = groupSum(deals, function (d) { return d.source; });
+    if (src.length > 8) {
+      var rest = src.slice(7).reduce(function (o, r) { o.gci += r.gci; o.deals += r.deals; o.volume += r.volume; return o; }, { name: 'Other sources', gci: 0, deals: 0, volume: 0 });
+      src = src.slice(0, 7).concat([rest]);
+    }
+    var cS = card('GCI by lead source', scope + '.');
+    cS.appendChild(hbars(src.map(function (r) {
+      return { name: r.name, value: r.gci, label: usdShort(r.gci), tip: [usd(r.gci), r.name, plural(r.deals, 'deal')] };
+    })));
+    g2.appendChild(cS);
+    var cP = card('How the deals split', scope + '.');
+    var sides = ['Buyer', 'Seller', 'Dual Agency'], colors = ['var(--s1)', 'var(--s2)', 'var(--s3)'];
+    cP.appendChild(segbar('Deals by side', sides.map(function (s, i) {
+      return { name: s, color: colors[i], value: deals.filter(function (d) { return d.side.toLowerCase() === s.toLowerCase(); }).length };
+    }), function (n) { return plural(n, 'deal'); }));
+    cP.appendChild(segbar('GCI by lead type', [
+      { name: 'Broker supplied', color: colors[0], value: broker },
+      { name: 'Personal', color: colors[1], value: gci - broker }
+    ], usdShort));
+    g2.appendChild(cP);
+    v.appendChild(g2);
+
+    var cT = card('Deals', scope + ', soonest closing first. Gray rows are past their projected closing date.');
+    var sorted = deals.slice().sort(function (a, b) { return a.closeDate - b.closeDate; });
+    var rows = sorted.map(function (d) {
+      var n = daysFromToday(d.closeDate);
+      var when = n === 0 ? 'today' : n > 0 ? 'in ' + plural(n, 'day') : plural(-n, 'day') + ' ago';
+      return [{ main: fmtDate(d.closeDate), sub: when }, d.agent, d.address, d.town, d.side, usd(d.price), usd(d.gci), d.source || '', d.leadType || ''];
+    });
+    cT.appendChild(table(['Projected close', 'Agent', 'Address', 'Town', 'Side', 'Sale price', 'GCI', 'Lead source', 'Lead type'], rows, [5, 6],
+      function (ri) { return daysFromToday(sorted[ri].closeDate) < 0 ? 'past' : null; }));
+    v.appendChild(cT);
+    return v;
+  }
+  function production2026() {
+    var s = state.data.summary2026;
+    var v = el('div');
+    if (!s || !s.agents.length) { var c0 = card('2026', null); c0.appendChild(el('p', 'empty', 'The 2026 Summary tab could not be read.')); v.appendChild(c0); return v; }
+    var agents = s.agents.slice().sort(function (a, b) { return b.volume - a.volume; });
+    var tot = s.total || agents.reduce(function (o, a) { o.deals += a.deals; o.volume += a.volume; return o; }, { deals: 0, volume: 0 });
+    var k = el('div', 'kpis');
+    k.appendChild(tile('2026 sales volume', usdShort(tot.volume), 'All agents, from the 2026 Summary tab', true));
+    k.appendChild(tile('Transactions', String(tot.deals), ''));
+    k.appendChild(tile('Avg sale price', tot.deals ? usdShort(tot.volume / tot.deals) : '', ''));
+    k.appendChild(tile('Agents with sales', String(agents.length), ''));
+    k.appendChild(tile('Top agent by volume', agents[0].agent, usdShort(agents[0].volume)));
+    v.appendChild(k);
+    var g = el('div', 'grid2');
+    var cV = card('2026 sales volume by agent', 'Source: 2026 Summary tab. Jamie’s deals were entered by hand; the rest come from form submissions.');
+    cV.appendChild(hbars(agents.map(function (a) {
+      return { name: a.agent, value: a.volume, label: usdShort(a.volume), tip: [usd(a.volume), a.agent, plural(a.deals, 'transaction') + ' · avg ' + usdShort(a.avg)] };
+    })));
+    g.appendChild(cV);
+    var cD = card('2026 transactions by agent', 'Same source.');
+    cD.appendChild(hbars(agents.slice().sort(function (a, b) { return b.deals - a.deals; }).map(function (a) {
+      return { name: a.agent, value: a.deals, label: String(a.deals), tip: [plural(a.deals, 'transaction'), a.agent, usdShort(a.volume) + ' volume'] };
+    })));
+    g.appendChild(cD);
+    v.appendChild(g);
+    var cT = card('2026 by agent', null);
+    cT.appendChild(table(['Agent', 'Transactions', 'Sales volume', 'Avg sale price', 'Share of volume'],
+      agents.map(function (a) { return [a.agent, String(a.deals), usd(a.volume), usd(a.avg), (tot.volume ? (a.volume / tot.volume * 100).toFixed(1) : '0') + '%']; })
+        .concat([['Total', String(tot.deals), usd(tot.volume), tot.deals ? usd(tot.volume / tot.deals) : '', '100%']]),
+      [1, 2, 3, 4]));
+    v.appendChild(cT);
+    return v;
+  }
+
+  // ---------- Success Cards ----------
+  var STATUSES = ['Just Sold', 'Under Contract', 'Just Closed', 'Welcome Home'];
+  var photo = null; // the agent's own photo for the card; stays in this browser, never uploaded
+  function tidyAddress(c) {
+    var addr = String(c.address || '').replace(/\s+/g, ' ').trim().replace(/[,\s]+$/, '');
+    var town = String(c.town || '').trim();
+    if (!town && addr.indexOf(',') > 0) { // older form rows: "16 Portland Ave, Fanwood Boro, NJ 07023"
+      var parts = addr.split(',');
+      addr = parts.shift().trim();
+      town = parts.join(',').replace(/\bNJ\b/i, '').replace(/\b\d{5}\b/, '').replace(/[,\s]+$/, '').replace(/^[,\s]+/, '').trim();
+    }
+    var title = function (x) { return x === x.toUpperCase() ? x.toLowerCase().replace(/\b[a-z]/g, function (ch) { return ch.toUpperCase(); }) : x; };
+    addr = title(addr); town = title(town);
+    return { street: addr, town: town ? town.replace(/,?\s*NJ$/i, '') + ', NJ' : '' };
+  }
+  function cardKey(c) { return [c.agent, c.address, c.close].join("|"); }
+  function sideLine(side, agent) {
+    var s = String(side || '').toLowerCase();
+    var who = /dual/.test(s) ? 'Represented the buyer and the seller' : /seller/.test(s) ? 'Represented the seller' : /buyer/.test(s) ? 'Represented the buyer' : '';
+    return (who ? who + ' · ' : '') + agent;
+  }
+  function openCard(c) {
+    var t = tidyAddress(c);
+    var close = parseDate(c.close);
+    var past = close && daysFromToday(close) < 0;
+    state.card = {
+      key: cardKey(c), status: past ? 'Just Sold' : 'Under Contract', street: t.street, town: t.town,
+      price: c.price ? usd(c.price) : '', showPrice: !!past && !!c.price, bottom: sideLine(c.side, c.agent),
+      format: 'square', photoY: 50
+    };
+    photo = null;
+    render();
+    var m = document.querySelector('.maker');
+    if (m && window.innerWidth <= 980) m.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function viewCards() {
+    var v = el('div');
+    v.appendChild(sechead('Agent Success Cards', 'Every deal you submit on the Transaction Submission Form gets a card. Pick a deal, add a photo of the house if you have one, and download a graphic for Instagram, Facebook or a text. Client names are never on the card.'));
+    var all = (state.data.cards || []).map(function (c) { return Object.assign({ closeDate: parseDate(c.close) }, c); })
+      .sort(function (a, b) { return b.closeDate - a.closeDate; });
+    var f = el('div', 'filters');
+    f.appendChild(agentSelect(uniq(all.map(function (c) { return c.agent; })), state.cardAgent, function (a) { state.cardAgent = a; render(); }, 'Everyone'));
+    v.appendChild(f);
+    var list = state.cardAgent ? all.filter(function (c) { return c.agent === state.cardAgent; }) : all;
+    var grid = el('div', 'cardsgrid');
+    var left = el('div', 'deallist');
+    if (!list.length) left.appendChild(el('p', 'empty', 'No deals closed in the last 6 months or still to close. Cards appear here once a deal is submitted on the form.'));
+    list.forEach(function (c) {
+      var t = tidyAddress(c);
+      var row = el('div', 'deal');
+      if (state.card && state.card.key === cardKey(c)) row.setAttribute('aria-current', 'true');
+      var info = el('div');
+      info.appendChild(el('b', null, t.street + (t.town ? ', ' + t.town.replace(/, NJ$/, '') : '')));
+      var n = c.closeDate ? daysFromToday(c.closeDate) : null;
+      var when = n == null ? '' : n < 0 ? 'Closed ' + fmtDate(c.closeDate) : 'Closing ' + fmtDate(c.closeDate);
+      info.appendChild(el('span', null, c.agent + ' · ' + (c.side || 'Side not given') + ' · ' + when));
+      row.appendChild(info);
+      var b = el('button', 'btn btn--line', state.card && state.card.key === cardKey(c) ? 'Editing' : 'Make card'); b.type = 'button';
+      b.addEventListener('click', function () { openCard(c); });
+      row.appendChild(b);
+      left.appendChild(row);
+    });
+    grid.appendChild(left);
+    var right = el('div', 'maker');
+    var mk = card(null, null);
+    if (!state.card) {
+      mk.appendChild(el('h2', null, 'Card maker'));
+      mk.appendChild(el('p', 'empty', 'Choose a deal on the left and select Make card.'));
+    } else buildMaker(mk);
+    right.appendChild(mk);
+    grid.appendChild(right);
+    v.appendChild(grid);
+    return v;
+  }
+  function field(label, input, wide) {
+    var f = el('div', 'field' + (wide ? ' wide' : ''));
+    var l = el('label', null, label);
+    var id = 'f' + Math.random().toString(36).slice(2, 8);
+    input.id = id; l.htmlFor = id;
+    f.appendChild(l); f.appendChild(input);
+    return f;
+  }
+  function buildMaker(mk) {
+    var s = state.card;
+    mk.appendChild(el('h2', null, 'Card maker'));
+    var pv = el('div', 'preview');
+    var img = el('img'); img.alt = 'Preview of the Success Card'; img.id = 'cardImg';
+    pv.appendChild(img);
+    mk.appendChild(pv);
+    var fs = el('div', 'fields');
+    function text(key, label, wide) {
+      var i = el('input'); i.type = 'text'; i.value = s[key];
+      i.addEventListener('input', function () { s[key] = i.value; drawSoon(); });
+      fs.appendChild(field(label, i, wide));
+    }
+    var st = el('select');
+    STATUSES.forEach(function (x) { var o = el('option', null, x); o.value = x; st.appendChild(o); });
+    st.value = s.status;
+    st.addEventListener('change', function () { s.status = st.value; drawSoon(); });
+    fs.appendChild(field('Headline', st));
+    var fm = el('select');
+    [['square', 'Square post (1080 × 1080)'], ['story', 'Story (1080 × 1920)']].forEach(function (x) { var o = el('option', null, x[1]); o.value = x[0]; fm.appendChild(o); });
+    fm.value = s.format;
+    fm.addEventListener('change', function () { s.format = fm.value; drawSoon(); });
+    fs.appendChild(field('Size', fm));
+    text('street', 'Street address', true);
+    text('town', 'Town', false);
+    text('price', 'Price', false);
+    text('bottom', 'Bottom line', true);
+    var pc = el('label', 'check field wide');
+    var cb = el('input'); cb.type = 'checkbox'; cb.checked = s.showPrice;
+    cb.addEventListener('change', function () { s.showPrice = cb.checked; drawSoon(); });
+    pc.appendChild(cb); pc.appendChild(document.createTextNode('Show the price on the card'));
+    fs.appendChild(pc);
+    var ph = el('input'); ph.type = 'file'; ph.accept = 'image/*';
+    ph.addEventListener('change', function () {
+      var file = ph.files && ph.files[0];
+      if (!file) return;
+      var r = new FileReader();
+      r.onload = function () { var im = new Image(); im.onload = function () { photo = im; posWrap.hidden = false; drawSoon(); }; im.src = r.result; };
+      r.readAsDataURL(file);
+    });
+    fs.appendChild(field('House photo (optional)', ph, true));
+    var pos = el('input'); pos.type = 'range'; pos.min = '0'; pos.max = '100'; pos.value = String(s.photoY);
+    pos.addEventListener('input', function () { s.photoY = +pos.value; drawSoon(); });
+    var posWrap = field('Photo position (slide to move it up or down)', pos, true);
+    posWrap.hidden = !photo;
+    fs.appendChild(posWrap);
+    mk.appendChild(fs);
+    var act = el('div', 'actions');
+    var dl = el('a', 'btn btn--dark', 'Download image');
+    dl.id = 'cardDl'; dl.setAttribute('role', 'button');
+    act.appendChild(dl);
+    mk.appendChild(act);
+    mk.appendChild(el('p', 'hint', 'On a phone, press and hold the image above and choose Save. Check with your client before posting their address. The brokerage name and office number are on every card, as New Jersey advertising rules require.'));
+    drawSoon();
+  }
+
+  var drawTimer = null;
+  function drawSoon() { clearTimeout(drawTimer); drawTimer = setTimeout(drawCard, 60); }
+  var fontsReady = null;
+  function loadFonts() {
+    if (!fontsReady) {
+      fontsReady = document.fonts && document.fonts.load ? Promise.all([
+        document.fonts.load('600 64px "Playfair Display"'), document.fonts.load('900 40px Lato'),
+        document.fonts.load('700 40px Lato'), document.fonts.load('400 40px Lato')
+      ]).catch(function () {}) : Promise.resolve();
+    }
+    return fontsReady;
+  }
+  function wrapText(ctx, text, maxW) {
+    var words = String(text).split(/\s+/).filter(Boolean), lines = [], line = '';
+    words.forEach(function (w) {
+      var t = line ? line + ' ' + w : w;
+      if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t;
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+  function slugify(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'card'; }
+  function drawCard() {
+    var s = state.card; if (!s) return;
+    loadFonts().then(function () {
+      var cv = $('cardCanvas'), ctx = cv.getContext('2d');
+      var story = s.format === 'story';
+      var W = 1080, H = story ? 1920 : 1080, pad = story ? 96 : 76, k = story ? 1.18 : 1;
+      cv.width = W; cv.height = H;
+      ctx.fillStyle = '#101012'; ctx.fillRect(0, 0, W, H);
+      // the text block, measured first so it can sit at the bottom (photo) or be centred (no photo)
+      var maxW = W - pad * 2;
+      var items = [];
+      function add(font, color, txt, size, lh, gapAfter, maxLines) {
+        ctx.font = font.replace('{s}', size);
+        var lines = wrapText(ctx, txt, maxW);
+        while (maxLines && lines.length > maxLines && size > 30) { size -= 4; ctx.font = font.replace('{s}', size); lines = wrapText(ctx, txt, maxW); }
+        items.push({ font: font.replace('{s}', size), color: color, lines: lines, lh: Math.round(size * lh), gap: gapAfter });
+      }
+      add('900 {s}px Lato', '#D3B36F', s.status.toUpperCase(), Math.round(40 * k), 1.1, Math.round(26 * k), 1);
+      add('600 {s}px "Playfair Display"', '#ffffff', s.street || ' ', Math.round((photo ? 70 : 92) * k), 1.12, Math.round(16 * k), 2);
+      if (s.town) add('700 {s}px Lato', '#f4f1ea', s.town, Math.round(36 * k), 1.2, Math.round(22 * k), 1);
+      if (s.showPrice && s.price) add('400 {s}px Lato', '#f4f1ea', s.price, Math.round(36 * k), 1.2, Math.round(22 * k), 1);
+      if (s.bottom) add('400 {s}px Lato', '#cfc9bc', s.bottom, Math.round(30 * k), 1.25, 0, 2);
+      var blockH = items.reduce(function (h, it) { return h + it.lines.length * it.lh + it.gap; }, 0);
+      var footH = Math.round(96 * k);
+      var footTop = H - (story ? 250 : pad) - footH; // stories: keep clear of Instagram's reply bar
+      var textTop;
+      if (photo) {
+        var panelTop = Math.max(Math.round(H * 0.42), footTop - pad - blockH - Math.round(pad * 0.7));
+        var r = Math.max(W / photo.width, panelTop / photo.height); // cover-crop into the area above the panel
+        var dw = photo.width * r, dh = photo.height * r;
+        ctx.drawImage(photo, (W - dw) / 2, (panelTop - dh) * (s.photoY / 100), dw, dh);
+        ctx.fillStyle = '#101012'; ctx.fillRect(0, panelTop, W, H - panelTop);
+        textTop = panelTop + pad;
+      } else {
+        textTop = Math.max(pad, Math.round((footTop - blockH) / 2));
+      }
+      ctx.textBaseline = 'top';
+      var y = textTop;
+      items.forEach(function (it) {
+        ctx.font = it.font; ctx.fillStyle = it.color;
+        it.lines.forEach(function (ln) { ctx.fillText(ln, pad, y + (it.lh - parseInt(it.font.match(/(\d+)px/)[1], 10)) / 2); y += it.lh; });
+        y += it.gap;
+      });
+      // footer: brokerage name and office number (NJ advertising rules)
+      ctx.fillStyle = 'rgba(211,179,111,.45)'; ctx.fillRect(pad, footTop, maxW, 2);
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 ' + Math.round(30 * k) + 'px Lato';
+      if ('letterSpacing' in ctx) ctx.letterSpacing = Math.round(6 * k) + 'px';
+      ctx.fillText('PROLEGACY REALTY', pad, footTop + Math.round(24 * k));
+      if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+      ctx.fillStyle = '#a9a398'; ctx.font = '400 ' + Math.round(22 * k) + 'px Lato';
+      ctx.fillText('ProLegacy Realty, LLC, Real Estate Broker · Office 732.790.1781', pad, footTop + Math.round(64 * k));
+      var url = cv.toDataURL('image/png');
+      var img = $('cardImg'); if (img) img.src = url;
+      var dl = $('cardDl');
+      if (dl) { dl.href = url; dl.download = 'prolegacy-' + slugify(s.status + ' ' + s.street) + (story ? '-story' : '') + '.png'; }
+    });
+  }
+
+  // ---------- Submit a Deal ----------
+  function viewSubmit() {
+    var v = el('div');
+    v.appendChild(sechead('Submit a Deal', 'Log every deal on the Transaction Submission Form as soon as it is under contract. It feeds Production and your Success Cards.'));
+    var url = state.data.formUrl || '';
+    var act = el('div', 'actions'); act.style.marginBottom = '14px';
+    var a = el('a', 'btn btn--dark', 'Open the form in a new tab');
+    if (safeLink(a, url)) act.appendChild(a);
+    v.appendChild(act);
+    if (/^https:\/\/docs\.google\.com\/forms\//.test(url)) {
+      var fr = el('iframe', 'formframe');
+      fr.title = 'Transaction Submission Form';
+      fr.src = url + (url.indexOf('?') > 0 ? '&' : '?') + 'embedded=true';
+      fr.loading = 'lazy';
+      v.appendChild(fr);
+    }
+    return v;
+  }
+
+  // ---------- Onboarding, Training, Resources (from the portal content sheet) ----------
+  function viewLinks(sectionId, title, intro, emptyText) {
+    var v = el('div');
+    v.appendChild(sechead(title, intro));
+    var items = (state.data.content || []).filter(function (c) {
+      return sectionId === 'resources'
+        ? (c.section === 'resources' || ['announcements', 'announcement', 'onboarding', 'training'].indexOf(c.section) < 0)
+        : c.section === sectionId;
+    });
+    var c = card(null, null);
+    if (!items.length) c.appendChild(el('p', 'empty', emptyText));
+    else {
+      var list = el('div', 'links');
+      items.forEach(function (it) {
+        var row = el('div', 'item');
+        var info = el('div');
+        info.appendChild(el('h3', null, it.title));
+        if (it.details) info.appendChild(el('p', null, it.details));
+        row.appendChild(info);
+        var a = el('a', 'btn btn--line', 'Open');
+        if (safeLink(a, it.link)) row.appendChild(a);
+        list.appendChild(row);
+      });
+      c.appendChild(list);
+    }
+    v.appendChild(c);
+    return v;
+  }
+
+  // ---------- shell ----------
+  function buildTabs() {
+    var nav = $('tabs'); nav.textContent = '';
+    SECTIONS.forEach(function (s) {
+      var b = el('button', null, s.label); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.tab = s.id;
+      b.addEventListener('click', function () { go(s.id); });
+      nav.appendChild(b);
+    });
+  }
+  function go(id) { state.tab = id; hideTip(); render(); window.scrollTo(0, 0); }
+  function render() {
+    document.querySelectorAll('#tabs button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)); });
+    var box = $('view'); box.textContent = '';
+    var t = state.tab;
+    box.appendChild(
+      t === 'production' ? viewProduction() :
+      t === 'cards' ? viewCards() :
+      t === 'submit' ? viewSubmit() :
+      t === 'onboarding' ? viewLinks('onboarding', 'Onboarding', 'Your setup steps and accounts as a new ProLegacy agent. These links are listed only inside the portal; please don’t share them outside the office.', 'Onboarding links will appear here soon.') :
+      t === 'training' ? viewLinks('training', 'Training', 'Videos and how-tos from the office.', 'Training will appear here soon.') :
+      t === 'resources' ? viewLinks('resources', 'Resources', 'Forms, documents and brand files.', 'Resources will appear here soon.') :
+      viewHome());
+    fitSegLabels(box);
+    var d = new Date(state.data.asOf);
+    $('asof').textContent = 'Updated ' + d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  }
+
+  // ---------- data ----------
+  function fetchData(pw, done) {
+    if (window.google && google.script && google.script.run) {
+      google.script.run.withSuccessHandler(done).withFailureHandler(function (e) { done({ ok: false, error: String(e && e.message || e) }); }).getPortal(pw);
+    } else if (window.__MOCK__) { // local preview only
+      setTimeout(function () { done(pw && pw === window.__MOCK__.previewPassword ? window.__MOCK__ : { ok: false }); }, 150);
+    } else {
+      fetch(API, { method: 'POST', body: JSON.stringify({ password: pw }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', cache: 'no-store', redirect: 'follow' })
+        .then(function (r) { return r.json(); })
+        .then(done)
+        .catch(function () { done({ ok: false, error: 'the server did not answer. Check your connection and try again.' }); });
+    }
+  }
+  function showLogin(msg) {
+    $('login').hidden = false; $('portal').hidden = true; $('meta').hidden = true; $('tabs').hidden = true;
+    $('err').textContent = msg || '';
+  }
+  function load(pw, fromSaved) {
+    $('go').disabled = true; $('err').textContent = '';
+    $('portal').classList.add('loading');
+    fetchData(pw, function (res) {
+      $('go').disabled = false; $('portal').classList.remove('loading');
+      if (!res || !res.ok) {
+        try { sessionStorage.removeItem(KEY); } catch (e) {}
+        showLogin(res && res.error ? 'Could not load the portal: ' + res.error : (fromSaved ? '' : 'That password is not right.'));
+        return;
+      }
+      state.pw = pw; state.data = res;
+      try { sessionStorage.setItem(KEY, pw); } catch (e) {}
+      $('login').hidden = true; $('portal').hidden = false; $('meta').hidden = false; $('tabs').hidden = false;
+      render();
+    });
+  }
+
+  buildTabs();
+  $('loginForm').addEventListener('submit', function (e) { e.preventDefault(); load($('pw').value, false); });
+  $('pwshow').addEventListener('click', function () {
+    var show = $('pw').type === 'password';
+    $('pw').type = show ? 'text' : 'password';
+    this.textContent = show ? 'Hide' : 'Show';
+    this.setAttribute('aria-pressed', String(show));
+    $('pw').focus();
+  });
+  $('refresh').addEventListener('click', function () { load(state.pw, true); });
+  $('lock').addEventListener('click', function () {
+    try { sessionStorage.removeItem(KEY); } catch (e) {}
+    state = { data: null, tab: 'home', year: '2027', agent: '', cardAgent: '', pw: '', card: null };
+    photo = null; $('pw').value = ''; $('pw').type = 'password'; $('pwshow').textContent = 'Show'; $('pwshow').setAttribute('aria-pressed', 'false'); $('view').textContent = '';
+    showLogin('');
+  });
+  window.addEventListener('resize', function () { if (state.data) fitSegLabels($('view')); });
+
+  var saved = null;
+  try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+  if (saved) load(saved, true); else $('pw').focus();
+})();
+</script>
+</body>
+</html>
