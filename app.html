@@ -188,6 +188,100 @@ tr.past td{color:var(--ink2)}
 
 .formframe{width:100%;height:2200px;border:1px solid var(--line);border-radius:8px;background:#fff}
 
+/* onboarding checklist */
+.field input,.field select{width:100%;min-height:44px;padding:8px 10px;border:1px solid #d9d4c9;border-radius:6px;background:#fff;font-size:16px}
+.field input:focus-visible,.field select:focus-visible{outline:2px solid var(--goldink);outline-offset:1px}
+.onb-cardhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px}
+.onb-cardhead > div{margin-right:auto}
+.onb-status{font-size:13px;color:var(--ink2);font-weight:700}
+.onb-status.bad{color:#b3261e}
+.onb-info{background:#fbf8f1;border:1px solid #eadfc6;border-radius:8px;padding:16px;margin-bottom:14px}
+.onb-info .fields{margin-top:0}
+.onb-list{display:grid;gap:10px}
+.onb-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(150px,.9fr) minmax(0,1.1fr);gap:18px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.onb-row:hover,.onb-row:focus-visible{border-color:var(--gold);box-shadow:inset 3px 0 0 var(--gold);outline:none}
+.onb-row b{display:block;font-size:16px}
+.onb-row span{display:block;font-size:13px;color:var(--ink2)}
+.onb-row .onb-next span:last-child{color:var(--ink);font-weight:700}
+.onb-k{font-size:11px!important;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--goldink)!important;margin-bottom:2px}
+.prog{height:8px;background:#efebe2;border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--gold);border-radius:4px;transition:width .3s}
+.prog--dark{background:rgba(255,255,255,.14)}
+.prog-l{display:block;font-size:12.5px;color:var(--ink2);margin-top:6px;font-variant-numeric:tabular-nums}
+.onb-textbtn{border:0;background:none;padding:10px 0;min-height:44px;color:var(--goldink);font-weight:700;font-size:14px;cursor:pointer}
+.onb-textbtn:hover,.onb-textbtn:focus-visible{text-decoration:underline;outline:none}
+.onb-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin:-6px 0 8px}
+.onb-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px 40px;background:var(--black);color:#f4f1ea;border-radius:10px;padding:clamp(20px,3vw,34px);margin-bottom:14px;border:1px solid rgba(211,179,111,.35)}
+.onb-eyebrow{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--gold)}
+.onb-hero h2{font:600 clamp(28px,3.2vw,40px)/1.1 'Playfair Display',Georgia,serif;margin:8px 0 6px;color:#fff}
+.onb-sub{margin:0 0 16px;color:#cfc9bc;font-size:14.5px}
+.onb-mentor{border-left:2px solid var(--gold);padding-left:clamp(16px,2vw,28px)}
+.onb-mentor__name{font-size:19px;font-weight:900;color:#fff;margin-top:8px}
+.onb-mentor p{margin:6px 0 0;color:#cfc9bc;font-size:14px;max-width:46ch}
+.onb-contact{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.onb-contact .btn,.onb-hero__main .btn{min-height:40px}
+.onb-hero__prog{grid-column:1 / -1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;border-top:1px solid rgba(211,179,111,.25);padding-top:18px}
+.onb-pct{font:600 clamp(34px,3.6vw,46px)/1 'Playfair Display',Georgia,serif;color:var(--gold);font-variant-numeric:lining-nums tabular-nums}
+.onb-hero .prog-l{color:#cfc9bc}
+.onb-done{display:flex;gap:14px;align-items:center;background:#f7f1e2;border:1px solid var(--gold);border-radius:8px;padding:14px 18px;margin-bottom:14px}
+.onb-done b{display:block;font-size:16px}
+.onb-done span{font-size:14px;color:var(--ink2)}
+.onb-ico{width:44px;height:44px;border-radius:50%;background:var(--gold);color:#101012;display:grid;place-items:center;flex:none;box-shadow:0 0 0 4px #f7f1e2}
+.onb-ico svg{width:23px;height:23px}
+.onb-sec{padding:20px 22px 12px}
+.onb-sec header{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--gold);margin-bottom:4px}
+.onb-sec h3{margin:0;font-size:14.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--goldink);font-weight:900}
+.onb-cnt{margin-left:auto;font-size:13px;font-weight:700;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.onb-sec.is-done .onb-cnt{color:#0a7a5a}
+.onb-groups{display:grid;gap:0 32px}
+.onb-groups.multi{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.onb-group h4{margin:16px 0 2px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:var(--ink)}
+.onb-items{list-style:none;margin:0;padding:0}
+.onb-li{border-bottom:1px solid var(--line)}
+.onb-li:last-child{border-bottom:0}
+.onb-item{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:9px 4px;border:0;background:none;text-align:left;cursor:pointer;border-radius:6px}
+.onb-item:hover{background:#faf7f0}
+.onb-item:focus-visible{outline:2px solid var(--goldink);outline-offset:-2px}
+.onb-box{width:24px;height:24px;flex:none;border:1.5px solid #b9b2a4;border-radius:5px;display:grid;place-items:center;background:#fff;color:#101012;font-weight:900}
+.onb-box svg{width:16px;height:16px}
+.is-done .onb-box{background:var(--gold);border-color:var(--gold)}
+.is-na .onb-box{background:#efebe2;border-color:#cfc9bc;color:var(--ink2)}
+.onb-lbl{flex:1;font-size:15px;line-height:1.4}
+.is-done .onb-lbl,.is-na .onb-lbl{color:var(--ink2)}
+.onb-meta{display:flex;align-items:center;gap:8px;flex:none}
+.onb-init{display:inline-block;min-width:34px;text-align:center;font-size:12px;font-weight:900;letter-spacing:.06em;background:#101012;color:var(--gold);border-radius:4px;padding:3px 7px}
+.onb-na{font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--ink2);border:1px solid #cfc9bc;border-radius:4px;padding:2px 6px}
+.onb-when{font-size:12.5px;color:var(--ink2);white-space:nowrap}
+.onb-form{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;background:#fbf8f1;border:1px solid #eadfc6;border-radius:8px;padding:12px 14px;margin:2px 0 12px}
+.onb-form label{font-size:13px;font-weight:700}
+.onb-form input[type=text]{width:104px;height:44px;text-align:center;text-transform:uppercase;letter-spacing:.1em;font-size:17px;font-weight:900;border:1px solid #cfcac0;border-radius:6px;background:#fff}
+.onb-form input[type=text]:focus{outline:none;border-color:var(--goldink);box-shadow:0 0 0 3px rgba(211,179,111,.35)}
+.onb-form input[type=checkbox]{width:20px;height:20px;accent-color:#7E5C22}
+.onb-form .btn{min-height:44px}
+.onb-err{color:#b3261e;font-size:13px;font-weight:700}
+.onb-by{font-size:14px;flex:1 1 220px}
+.onb-pathhint{margin:14px 0 0;padding:8px 12px;background:#fbf8f1;border-left:2px solid var(--gold);border-radius:0 4px 4px 0}
+.onb-cost{display:inline-block;margin:12px 0 6px;border:1px solid var(--gold);color:var(--goldink);border-radius:4px;padding:5px 12px;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.onb-activity{list-style:none;margin:6px 0 0;padding:0}
+.onb-activity li{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.onb-activity li:last-child{border-bottom:0}
+.onb-act{flex:1}
+.onb-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:6px;font-size:14px}
+@media (max-width:980px){.onb-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:760px){
+  .onb-hero{grid-template-columns:1fr}
+  .onb-mentor{border-left:0;border-top:1px solid rgba(211,179,111,.25);padding:16px 0 0}
+  .onb-hero__prog{grid-template-columns:1fr;gap:10px}
+  .onb-row{grid-template-columns:1fr;gap:10px}
+  .onb-sec{padding:16px 14px 8px}
+  .onb-groups.multi{grid-template-columns:1fr}
+  .onb-item{flex-wrap:wrap;row-gap:4px}
+  .onb-lbl{flex:1 1 calc(100% - 40px)}
+  .onb-meta{margin-left:36px}
+  .onb-activity li{flex-wrap:wrap}
+  .onb-act{flex:1 1 calc(100% - 50px)}
+  .onb-activity .onb-when{margin-left:46px}
+}
 #tip{position:fixed;z-index:10;pointer-events:none;background:#101012;color:#fff;border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.18);max-width:260px}
 #tip b{display:block;font-size:15px}
 #tip span{color:#cfc9bc}
@@ -258,7 +352,7 @@ tr.past td{color:var(--ink2)}
     { id: 'cards', label: 'Success Cards', blurb: 'Make a Just Sold or Under Contract graphic from any deal you submitted.' },
     { id: 'submit', label: 'Submit a Deal', blurb: 'The Transaction Submission Form. Log every deal once it is under contract.' },
     { id: 'links', label: 'Useful Links', blurb: 'Office forms, MLS, mortgage tools and license logins.' },
-    { id: 'onboarding', label: 'Onboarding', blurb: 'Everything a new ProLegacy agent needs to get set up.' },
+    { id: 'onboarding', label: 'Onboarding', blurb: 'Each new agent’s onboarding checklist, initialed as you go.' },
     { id: 'training', label: 'Training', blurb: 'Videos and how-tos.' },
     { id: 'resources', label: 'Resources', blurb: 'Forms, documents and brand files.' }
   ];
@@ -918,6 +1012,412 @@ tr.past td{color:var(--ink2)}
     return v;
   }
 
+  // ---------- Onboarding checklist ----------
+  // A working document: every tick, initial and detail saves to the content sheet ("Onboarding" tab) through
+  // Code.gs portalAction, and the page re-reads the list every 30 seconds so everyone sees each other's changes.
+  var ONB_ICONS = {
+    doc: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 3.5h6v3H9zM9 11h6M9 15h6"/>',
+    people: '<circle cx="9" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M14.5 15.2c2.6-.4 4.8.9 5.5 3.8"/>',
+    screen: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/>',
+    card: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
+    cap: '<path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c1.6 1.6 3.4 2.3 5.5 2.3s3.9-.7 5.5-2.3v-4.5M21.5 9.5v5"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7 5.6-5.5"/>',
+    pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'
+  };
+  var TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var INI_KEY = 'pl_onb_initials';
+  var onb = { open: null, form: null, item: null, todo: false, archived: false, status: '', err: '', confirmArchive: false, pending: 0 };
+
+  function icon(name) {
+    var s = el('span', 'onb-ico');
+    s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (ONB_ICONS[name] || ONB_ICONS.check) + '</svg>';
+    return s;
+  }
+  function onbList() { return (state.data && state.data.onboarding) || []; }
+  function onbGet(id) { return onbList().filter(function (c) { return c.id === id; })[0] || null; }
+  function onbTemplate() { return (state.data && state.data.onbTemplate) || null; }
+  function onbGroups(sec, c) { return sec.groups.filter(function (g) { return !g.path || !c.path || g.path === c.path; }); }
+  function onbIds(c) {
+    var ids = [];
+    (onbTemplate() || []).forEach(function (s) { onbGroups(s, c).forEach(function (g) { g.items.forEach(function (it) { ids.push(it[0]); }); }); });
+    return ids;
+  }
+  function onbLabel(id) {
+    var out = id;
+    (onbTemplate() || []).forEach(function (s) { s.groups.forEach(function (g) { g.items.forEach(function (it) { if (it[0] === id) out = it[1]; }); }); });
+    return out;
+  }
+  function onbCount(c) {
+    var ids = onbIds(c), done = ids.filter(function (id) { return c.items[id]; }).length;
+    return { done: done, total: ids.length, pct: ids.length ? Math.round(done * 100 / ids.length) : 0, next: ids.filter(function (id) { return !c.items[id]; })[0] };
+  }
+  function isoDay(s) { var m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+  function dayText(c) {
+    var d = isoDay(c.start); if (!d) return '';
+    var n = daysFromToday(d);
+    return n > 0 ? 'Starts in ' + plural(n, 'day') : 'Day ' + (1 - n);
+  }
+  function whenText(iso) {
+    var d = new Date(iso); if (isNaN(d)) return '';
+    var h = d.getHours(), m = d.getMinutes();
+    return fmtDate(d) + ', ' + ((h + 11) % 12 + 1) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? ' AM' : ' PM');
+  }
+  function shortDay(iso) { var d = new Date(iso); return isNaN(d) ? '' : MONTHS[d.getMonth()] + ' ' + d.getDate(); }
+  function pathText(p) { return p === 'transfer' ? 'Transferring agent' : p === 'new' ? 'Newly licensed agent' : ''; }
+  function progressBar(pct, cls) {
+    var b = el('div', 'prog' + (cls ? ' ' + cls : '')); b.setAttribute('role', 'progressbar');
+    b.setAttribute('aria-valuemin', '0'); b.setAttribute('aria-valuemax', '100'); b.setAttribute('aria-valuenow', String(pct));
+    var i = el('i'); i.style.width = pct + '%'; b.appendChild(i); return b;
+  }
+  function statusEl() {
+    var s = el('span', 'onb-status' + (onb.status === 'error' ? ' bad' : ''), onb.status === 'saving' ? 'Saving…' : onb.status === 'saved' ? 'All changes saved' : onb.status === 'error' ? onb.err : '');
+    s.setAttribute('role', 'status'); s.setAttribute('aria-live', 'polite');
+    return s;
+  }
+  function onbRender() { if (state.tab === 'onboarding') render(); }
+
+  // ---------- data calls ----------
+  function callApi(payload, done) {
+    var body = { password: state.pw };
+    for (var k in payload) body[k] = payload[k];
+    if (window.google && google.script && google.script.run) {
+      google.script.run.withSuccessHandler(done).withFailureHandler(function (e) { done({ ok: false, error: String(e && e.message || e) }); }).portalAction(state.pw, body);
+    } else if (window.__MOCK__) { // local preview only
+      setTimeout(function () { done(window.__MOCK__.action ? window.__MOCK__.action(body) : { ok: false, error: 'not available in the preview' }); }, 250);
+    } else {
+      fetch(API, { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', cache: 'no-store', redirect: 'follow' })
+        .then(function (r) { return r.json(); })
+        .then(done)
+        .catch(function () { done({ ok: false, error: 'the server did not answer. Check your connection and try again.' }); });
+    }
+  }
+  function onbSave(payload, apply, after) {
+    var before = JSON.stringify(onbList());
+    if (apply) apply();
+    onb.pending++; onb.status = 'saving'; onb.err = '';
+    onbRender();
+    callApi(payload, function (res) {
+      onb.pending--;
+      if (res && res.ok && res.onboarding) {
+        if (!onb.pending) state.data.onboarding = res.onboarding;
+        onb.status = onb.pending ? 'saving' : 'saved';
+        if (after) after(res);
+      } else {
+        if (!onb.pending) state.data.onboarding = JSON.parse(before);
+        onb.status = 'error';
+        onb.err = 'Not saved: ' + (res && res.error ? res.error : res && res.ok ? 'the portal needs its latest update.' : 'please sign in again.');
+      }
+      onbRender();
+    });
+  }
+  function onbPoll() {
+    if (state.tab !== 'onboarding' || !state.pw || onb.pending || document.hidden || $('portal').hidden || !onbTemplate()) return;
+    callApi({ action: 'onbList' }, function (res) {
+      if (!res || !res.ok || !res.onboarding || onb.pending) return;
+      if (JSON.stringify(res.onboarding) === JSON.stringify(onbList())) return;
+      state.data.onboarding = res.onboarding;
+      if (!onb.form && !onb.item && !onb.confirmArchive) onbRender(); // never redraw under someone who is typing
+    });
+  }
+
+  // ---------- list of checklists ----------
+  function viewOnboarding() {
+    var tpl = onbTemplate();
+    if (onb.open && tpl) { var open = onbGet(onb.open); if (open) return viewOnbChecklist(open); onb.open = null; }
+    var v = el('div');
+    v.appendChild(sechead('Onboarding', 'New agent checklists. Everyone in the office works from the same list: tick an item, add your initials, and it saves for everyone.'));
+    var c = card(null, null);
+    var head = el('div', 'onb-cardhead');
+    var ht = el('div'); ht.appendChild(el('h2', null, 'New Agent Onboarding Checklists'));
+    head.appendChild(ht);
+    if (tpl) {
+      head.appendChild(statusEl());
+      var add = el('button', 'btn btn--gold', '+ Start a checklist'); add.type = 'button';
+      add.addEventListener('click', function () { onb.form = onb.form === 'new' ? null : 'new'; render(); var f = document.getElementById('onbAgent'); if (f) f.focus(); });
+      head.appendChild(add);
+    }
+    c.appendChild(head);
+    if (!tpl) {
+      c.appendChild(el('p', 'empty', 'The onboarding checklist is being set up. Check back soon.'));
+    } else {
+      if (onb.form === 'new') c.appendChild(onbInfoForm(null));
+      var all = onbList().slice().sort(function (a, b) { return String(b.created).localeCompare(String(a.created)); });
+      var active = all.filter(function (x) { return !x.archived; }), archived = all.filter(function (x) { return x.archived; });
+      var shown = onb.archived ? archived : active;
+      if (!shown.length) c.appendChild(el('p', 'empty', onb.archived ? 'No archived checklists.' : 'No checklists yet. Start one when a new agent joins.'));
+      else {
+        var list = el('div', 'onb-list');
+        shown.forEach(function (x) {
+          var k = onbCount(x);
+          var b = el('button', 'onb-row'); b.type = 'button';
+          var who = el('div');
+          who.appendChild(el('b', null, x.agent));
+          who.appendChild(el('span', null, [pathText(x.path), x.start ? 'Started ' + fmtDate(isoDay(x.start)) : '', dayText(x)].filter(Boolean).join(' · ') || 'No start date yet'));
+          b.appendChild(who);
+          var men = el('div');
+          men.appendChild(el('span', 'onb-k', 'Mentor'));
+          men.appendChild(el('span', null, x.mentor || 'Not assigned'));
+          b.appendChild(men);
+          var pr = el('div');
+          pr.appendChild(progressBar(k.pct));
+          pr.appendChild(el('span', 'prog-l', k.done + ' of ' + k.total + ' · ' + k.pct + '%'));
+          b.appendChild(pr);
+          var nx = el('div', 'onb-next');
+          nx.appendChild(el('span', 'onb-k', k.next ? 'Next up' : 'Status'));
+          nx.appendChild(el('span', null, k.next ? onbLabel(k.next) : 'Complete'));
+          b.appendChild(nx);
+          b.addEventListener('click', function () { onb.open = x.id; onb.item = null; onb.form = null; onb.confirmArchive = false; render(); window.scrollTo(0, 0); });
+          list.appendChild(b);
+        });
+        c.appendChild(list);
+      }
+      if (archived.length || onb.archived) {
+        var t = el('button', 'onb-textbtn', onb.archived ? '← Back to active checklists' : 'Show archived (' + archived.length + ')'); t.type = 'button';
+        t.addEventListener('click', function () { onb.archived = !onb.archived; render(); });
+        c.appendChild(t);
+      }
+    }
+    v.appendChild(c);
+    // Onboarding documents from the content sheet (Section = Onboarding), as before
+    var docs = (state.data.content || []).filter(function (x) { return x.section === 'onboarding'; });
+    if (docs.length) {
+      var d = card('Onboarding documents', 'Listed only inside the portal; please don’t share them outside the office.');
+      var ul = el('ul', 'ulist');
+      docs.forEach(function (it) { var li = el('li'); var a = el('a', null, it.title); if (safeLink(a, it.link)) { li.appendChild(a); ul.appendChild(li); } });
+      d.appendChild(ul);
+      v.appendChild(d);
+    }
+    return v;
+  }
+
+  // ---------- agent details form (new + edit) ----------
+  function onbInfoForm(c) {
+    var f = el('form', 'onb-info');
+    f.setAttribute('autocomplete', 'off');
+    var grid = el('div', 'fields');
+    function field(id, label, type, val, wide, req) {
+      var w = el('div', 'field' + (wide ? ' wide' : ''));
+      var l = el('label', null, label); l.htmlFor = id; w.appendChild(l);
+      var i = el('input'); i.id = id; i.type = type; i.value = val || '';
+      if (req) i.required = true;
+      if (type === 'text') i.maxLength = 80;
+      w.appendChild(i); grid.appendChild(w); return i;
+    }
+    var agent = field('onbAgent', 'Agent name', 'text', c && c.agent, false, true);
+    var pw = el('div', 'field'); var pl = el('label', null, 'Agent type'); pl.htmlFor = 'onbPath'; pw.appendChild(pl);
+    var path = el('select'); path.id = 'onbPath';
+    [['', 'Not sure yet'], ['transfer', 'Transferring from another brokerage'], ['new', 'Newly licensed agent']].forEach(function (o) {
+      var op = el('option', null, o[1]); op.value = o[0]; if (c && c.path === o[0]) op.selected = true; path.appendChild(op);
+    });
+    pw.appendChild(path); grid.appendChild(pw);
+    var start = field('onbStart', 'Start date', 'date', c && c.start);
+    var mentor = field('onbMentor', 'Assigned mentor / current agent', 'text', c && c.mentor);
+    var phone = field('onbPhone', 'Mentor phone', 'tel', c && c.phone);
+    var email = field('onbEmail', 'Mentor email', 'email', c && c.email);
+    f.appendChild(grid);
+    var act = el('div', 'actions');
+    var save = el('button', 'btn btn--gold', c ? 'Save details' : 'Create checklist'); save.type = 'submit';
+    var cancel = el('button', 'btn btn--line', 'Cancel'); cancel.type = 'button';
+    cancel.addEventListener('click', function () { onb.form = null; render(); });
+    act.appendChild(save); act.appendChild(cancel);
+    f.appendChild(act);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var p = { agent: agent.value.trim(), path: path.value, start: start.value, mentor: mentor.value.trim(), phone: phone.value.trim(), email: email.value.trim() };
+      if (!p.agent) { agent.focus(); return; }
+      onb.form = null;
+      if (c) {
+        onbSave({ action: 'onbInfo', id: c.id, agent: p.agent, path: p.path, start: p.start, mentor: p.mentor, phone: p.phone, email: p.email },
+          function () { for (var k in p) c[k] = p[k]; });
+      } else {
+        onbSave({ action: 'onbCreate', agent: p.agent, path: p.path, start: p.start, mentor: p.mentor, phone: p.phone, email: p.email }, null,
+          function (res) { if (res.id) { onb.open = res.id; window.scrollTo(0, 0); } });
+      }
+    });
+    return f;
+  }
+
+  // ---------- one agent's checklist ----------
+  function viewOnbChecklist(c) {
+    var v = el('div', 'onb');
+    var k = onbCount(c);
+    var bar = el('div', 'onb-bar');
+    var back = el('button', 'onb-textbtn', '← All checklists'); back.type = 'button';
+    back.addEventListener('click', function () { onb.open = null; onb.item = null; onb.form = null; onb.confirmArchive = false; render(); window.scrollTo(0, 0); });
+    bar.appendChild(back); bar.appendChild(statusEl());
+    v.appendChild(bar);
+
+    // header band, after the printed checklist
+    var hero = el('section', 'onb-hero');
+    var left = el('div', 'onb-hero__main');
+    left.appendChild(el('div', 'onb-eyebrow', 'New Agent Onboarding Checklist'));
+    left.appendChild(el('h2', null, c.agent));
+    left.appendChild(el('p', 'onb-sub', [pathText(c.path), c.start ? 'Started ' + fmtDate(isoDay(c.start)) : 'No start date yet', dayText(c), c.archived ? 'Archived' : ''].filter(Boolean).join(' · ')));
+    var edit = el('button', 'btn', onb.form === 'edit' ? 'Close details' : 'Edit details'); edit.type = 'button';
+    edit.addEventListener('click', function () { onb.form = onb.form === 'edit' ? null : 'edit'; render(); var f = document.getElementById('onbAgent'); if (f) f.focus(); });
+    left.appendChild(edit);
+    hero.appendChild(left);
+    var men = el('div', 'onb-mentor');
+    men.appendChild(el('div', 'onb-eyebrow', 'Your mentor'));
+    men.appendChild(el('div', 'onb-mentor__name', c.mentor || 'Not assigned yet'));
+    if (c.mentor) men.appendChild(el('p', null, 'Here to walk you through our systems, answer your questions and help you succeed at ProLegacy Realty.'));
+    var links = el('div', 'onb-contact');
+    var digits = String(c.phone || '').replace(/[^\d+]/g, '');
+    if (digits.length >= 7) {
+      var call = el('a', 'btn', 'Call ' + c.phone); call.href = 'tel:' + digits; links.appendChild(call);
+      var txt = el('a', 'btn', 'Text'); txt.href = 'sms:' + digits; links.appendChild(txt);
+    }
+    if (/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(c.email || '')) { var em = el('a', 'btn', 'Email'); em.href = 'mailto:' + c.email; links.appendChild(em); }
+    if (links.childNodes.length) men.appendChild(links);
+    hero.appendChild(men);
+    var prog = el('div', 'onb-hero__prog');
+    prog.appendChild(el('div', 'onb-pct', k.pct + '%'));
+    var pw = el('div'); pw.appendChild(progressBar(k.pct, 'prog--dark'));
+    pw.appendChild(el('span', 'prog-l', k.done + ' of ' + k.total + ' items complete' + (k.next ? ' · Next up: ' + onbLabel(k.next) : '')));
+    prog.appendChild(pw);
+    hero.appendChild(prog);
+    v.appendChild(hero);
+
+    if (k.total && k.done === k.total) {
+      var done = el('div', 'onb-done');
+      done.appendChild(icon('check'));
+      var dt = el('div'); dt.appendChild(el('b', null, 'Onboarding complete.')); dt.appendChild(el('span', null, c.agent + ' is ready to begin accepting clients. Welcome to ProLegacy Realty.'));
+      done.appendChild(dt); v.appendChild(done);
+    }
+    if (onb.form === 'edit') { var ec = card('Agent details', null); ec.appendChild(onbInfoForm(c)); v.appendChild(ec); }
+
+    var filters = el('div', 'filters');
+    var seg = el('div', 'seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Show');
+    [['All items', false], ['To do only', true]].forEach(function (o) {
+      var b = el('button', null, o[0]); b.type = 'button'; b.setAttribute('aria-pressed', String(onb.todo === o[1]));
+      b.addEventListener('click', function () { onb.todo = o[1]; render(); });
+      seg.appendChild(b);
+    });
+    filters.appendChild(seg);
+    filters.appendChild(el('span', 'hint', 'Tap an item, add your initials, and it saves for everyone.'));
+    v.appendChild(filters);
+
+    (onbTemplate() || []).forEach(function (sec) {
+      var groups = onbGroups(sec, c);
+      var ids = []; groups.forEach(function (g) { g.items.forEach(function (it) { ids.push(it[0]); }); });
+      var sd = ids.filter(function (id) { return c.items[id]; }).length;
+      var box = el('section', 'card onb-sec' + (sd === ids.length ? ' is-done' : ''));
+      var h = el('header');
+      h.appendChild(icon(sec.icon));
+      h.appendChild(el('h3', null, sec.title));
+      h.appendChild(el('span', 'onb-cnt', sd === ids.length ? 'Complete' : sd + ' / ' + ids.length));
+      box.appendChild(h);
+      var titled = groups.filter(function (g) { return g.title; }).length;
+      var gw = el('div', 'onb-groups' + (groups.length > 1 && (titled === 0 || titled === groups.length) ? ' multi' : ''));
+      var anyShown = false, hinted = false;
+      groups.forEach(function (g) {
+        var items = g.items.filter(function (it) { return !onb.todo || !c.items[it[0]] || onb.item === it[0]; });
+        if (!items.length && onb.todo) return;
+        var gd = el('div', 'onb-group');
+        if (g.path && !c.path && !hinted) { hinted = true; gd.appendChild(el('p', 'hint onb-pathhint', 'Transferring or newly licensed? Set the agent type under Edit details and only that path will show.')); }
+        if (g.title) gd.appendChild(el('h4', null, g.title));
+        var ul = el('ul', 'onb-items');
+        items.forEach(function (it) { ul.appendChild(onbItem(c, it[0], it[1])); anyShown = true; });
+        gd.appendChild(ul);
+        if (g.cost) gd.appendChild(el('div', 'onb-cost', g.cost));
+        gw.appendChild(gd);
+      });
+      if (!anyShown && onb.todo) return;
+      box.appendChild(gw);
+      v.appendChild(box);
+    });
+
+    // recent activity: who initialed what, newest first
+    var acts = Object.keys(c.items).map(function (id) { return { id: id, it: c.items[id] }; })
+      .sort(function (a, b) { return String(b.it.d).localeCompare(String(a.it.d)); }).slice(0, 8);
+    if (acts.length) {
+      var ac = card('Recent activity', null);
+      var al = el('ul', 'onb-activity');
+      acts.forEach(function (a) {
+        var li = el('li');
+        li.appendChild(el('span', 'onb-init', a.it.i));
+        li.appendChild(el('span', 'onb-act', onbLabel(a.id) + (a.it.na ? ' (not applicable)' : '')));
+        li.appendChild(el('span', 'onb-when', whenText(a.it.d)));
+        al.appendChild(li);
+      });
+      ac.appendChild(al); v.appendChild(ac);
+    }
+
+    var foot = el('div', 'onb-foot');
+    if (onb.confirmArchive) {
+      foot.appendChild(el('span', null, c.archived ? 'Move this checklist back to the active list?' : 'Archive this checklist? It moves to Archived and can be restored any time.'));
+      var yes = el('button', 'btn btn--dark', c.archived ? 'Restore' : 'Archive'); yes.type = 'button';
+      yes.addEventListener('click', function () { onb.confirmArchive = false; var to = !c.archived; onbSave({ action: 'onbArchive', id: c.id, archived: to }, function () { c.archived = to; }); });
+      var no = el('button', 'btn btn--line', 'Cancel'); no.type = 'button';
+      no.addEventListener('click', function () { onb.confirmArchive = false; render(); });
+      foot.appendChild(yes); foot.appendChild(no);
+    } else {
+      var ar = el('button', 'onb-textbtn', c.archived ? 'Restore this checklist' : 'Archive this checklist'); ar.type = 'button';
+      ar.addEventListener('click', function () { onb.confirmArchive = true; render(); });
+      foot.appendChild(ar);
+    }
+    v.appendChild(foot);
+    return v;
+  }
+
+  function onbItem(c, id, label) {
+    var it = c.items[id], open = onb.item === id;
+    var li = el('li', 'onb-li' + (it ? (it.na ? ' is-na' : ' is-done') : '') + (open ? ' is-open' : ''));
+    var b = el('button', 'onb-item'); b.type = 'button'; b.setAttribute('aria-expanded', String(open));
+    var bx = el('span', 'onb-box'); if (it && !it.na) bx.innerHTML = TICK; else if (it) bx.textContent = '–';
+    b.appendChild(bx);
+    b.appendChild(el('span', 'onb-lbl', label));
+    if (it) {
+      var r = el('span', 'onb-meta');
+      if (it.na) r.appendChild(el('span', 'onb-na', 'N/A'));
+      r.appendChild(el('span', 'onb-init', it.i));
+      r.appendChild(el('span', 'onb-when', shortDay(it.d)));
+      b.appendChild(r);
+    }
+    b.addEventListener('click', function () {
+      onb.item = open ? null : id; render();
+      var ini = document.getElementById('onbIni'); if (ini) ini.focus();
+    });
+    li.appendChild(b);
+    if (!open) return li;
+
+    var f;
+    if (!it) {
+      f = el('form', 'onb-form');
+      f.setAttribute('autocomplete', 'off');
+      var l = el('label', null, 'Your initials'); l.htmlFor = 'onbIni';
+      var ini = el('input'); ini.id = 'onbIni'; ini.type = 'text'; ini.maxLength = 8; ini.required = true;
+      ini.setAttribute('autocapitalize', 'characters'); ini.setAttribute('spellcheck', 'false');
+      try { ini.value = localStorage.getItem(INI_KEY) || ''; } catch (e) {}
+      var na = el('label', 'check'); var nb = el('input'); nb.type = 'checkbox'; nb.id = 'onbNa';
+      na.appendChild(nb); na.appendChild(document.createTextNode('Not applicable'));
+      var ok = el('button', 'btn btn--gold', 'Initial & complete'); ok.type = 'submit';
+      var x = el('button', 'btn btn--line', 'Cancel'); x.type = 'button';
+      x.addEventListener('click', function () { onb.item = null; render(); });
+      var er = el('span', 'onb-err'); er.setAttribute('role', 'alert');
+      [l, ini, na, ok, x, er].forEach(function (n) { f.appendChild(n); });
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var v = ini.value.trim().toUpperCase();
+        if (!/^[A-Z][A-Z .'\-]{0,7}$/.test(v)) { er.textContent = 'Use letters only, like RD.'; ini.focus(); return; }
+        try { localStorage.setItem(INI_KEY, v); } catch (e2) {}
+        onb.item = null;
+        var mark = { i: v, d: new Date().toISOString() }; if (nb.checked) mark.na = true;
+        onbSave({ action: 'onbMark', id: c.id, item: id, initials: v, na: nb.checked }, function () { c.items[id] = mark; });
+      });
+    } else {
+      f = el('div', 'onb-form');
+      f.appendChild(el('span', 'onb-by', (it.na ? 'Marked not applicable by ' : 'Completed by ') + it.i + ' on ' + whenText(it.d) + '.'));
+      var undo = el('button', 'btn btn--line', 'Undo'); undo.type = 'button';
+      undo.addEventListener('click', function () { onb.item = null; onbSave({ action: 'onbMark', id: c.id, item: id, clear: true }, function () { delete c.items[id]; }); });
+      var cl = el('button', 'btn btn--line', 'Close'); cl.type = 'button';
+      cl.addEventListener('click', function () { onb.item = null; render(); });
+      f.appendChild(undo); f.appendChild(cl);
+    }
+    li.appendChild(f);
+    return li;
+  }
+
   // ---------- shell ----------
   function buildTabs() {
     var nav = $('tabs'); nav.textContent = '';
@@ -927,7 +1427,10 @@ tr.past td{color:var(--ink2)}
       nav.appendChild(b);
     });
   }
-  function go(id) { state.tab = id; hideTip(); render(); window.scrollTo(0, 0); }
+  function go(id) {
+    if (id === 'onboarding') { onb.open = null; onb.item = null; onb.form = null; onb.confirmArchive = false; } // the tab always opens the list
+    state.tab = id; hideTip(); render(); window.scrollTo(0, 0);
+  }
   function render() {
     document.querySelectorAll('#tabs button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)); });
     var box = $('view'); box.textContent = '';
@@ -937,7 +1440,7 @@ tr.past td{color:var(--ink2)}
       t === 'cards' ? viewCards() :
       t === 'submit' ? viewSubmit() :
       t === 'links' ? viewUseful() :
-      t === 'onboarding' ? viewLinks('onboarding', 'Onboarding', 'Your setup steps and accounts as a new ProLegacy agent. These links are listed only inside the portal; please don’t share them outside the office.', 'Onboarding links will appear here soon.') :
+      t === 'onboarding' ? viewOnboarding() :
       t === 'training' ? viewLinks('training', 'Training', 'Videos and how-tos from the office.', 'Training will appear here soon.') :
       t === 'resources' ? viewLinks('resources', 'Resources', 'Forms, documents and brand files.', 'Resources will appear here soon.') :
       viewHome());
@@ -981,6 +1484,8 @@ tr.past td{color:var(--ink2)}
   }
 
   buildTabs();
+  setInterval(onbPoll, 30000); // shows other people's checklist changes while the Onboarding tab is open
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) onbPoll(); });
   $('loginForm').addEventListener('submit', function (e) { e.preventDefault(); load($('pw').value, false); });
   $('pwshow').addEventListener('click', function () {
     var show = $('pw').type === 'password';
