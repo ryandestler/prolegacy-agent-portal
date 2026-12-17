@@ -139,6 +139,15 @@ tr.past td{color:var(--ink2)}
 
 /* home */
 .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ugrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.ugroup{font-size:16px;margin:0 0 6px}
+.ulist{list-style:none;margin:0;padding:0}
+.ulist li{border-top:1px solid var(--line)}
+.ulist li:first-child{border-top:0}
+.ulist a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;min-height:44px;color:var(--ink);text-decoration:none;font-size:15px}
+.ulist a::after{content:"\2197";color:var(--gold);flex:none}
+.ulist a:hover,.ulist a:focus-visible{color:var(--gold);outline:none}
+@media (max-width:760px){.ugrid{grid-template-columns:1fr}}
 .quick button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;cursor:pointer}
 .quick button:hover,.quick button:focus-visible{border-color:var(--gold);outline:none;background:#fffdf8}
 .quick b{display:block;font-size:15px}
@@ -248,6 +257,7 @@ tr.past td{color:var(--ink2)}
     { id: 'production', label: 'Production', blurb: 'GCI, deals and volume by agent, month and lead source.' },
     { id: 'cards', label: 'Success Cards', blurb: 'Make a Just Sold or Under Contract graphic from any deal you submitted.' },
     { id: 'submit', label: 'Submit a Deal', blurb: 'The Transaction Submission Form. Log every deal once it is under contract.' },
+    { id: 'links', label: 'Useful Links', blurb: 'Office forms, MLS, mortgage tools and license logins.' },
     { id: 'onboarding', label: 'Onboarding', blurb: 'Everything a new ProLegacy agent needs to get set up.' },
     { id: 'training', label: 'Training', blurb: 'Videos and how-tos.' },
     { id: 'resources', label: 'Resources', blurb: 'Forms, documents and brand files.' }
@@ -474,7 +484,8 @@ tr.past td{color:var(--ink2)}
     }
     v.appendChild(cN);
     var q = el('div', 'quick');
-    SECTIONS.slice(1).forEach(function (s) {
+    // Ryan 17 Dec 2026: no Success Cards tile on Home (the tab stays in the menu).
+    SECTIONS.slice(1).filter(function (s) { return s.id !== 'cards'; }).forEach(function (s) {
       var b = el('button'); b.type = 'button';
       b.appendChild(el('b', null, s.label));
       b.appendChild(el('span', null, s.blurb));
@@ -855,7 +866,7 @@ tr.past td{color:var(--ink2)}
     v.appendChild(sechead(title, intro));
     var items = (state.data.content || []).filter(function (c) {
       return sectionId === 'resources'
-        ? (c.section === 'resources' || ['announcements', 'announcement', 'onboarding', 'training'].indexOf(c.section) < 0)
+        ? (c.section === 'resources' || ['announcements', 'announcement', 'onboarding', 'training', 'links'].indexOf(c.section) < 0)
         : c.section === sectionId;
     });
     var c = card(null, null);
@@ -878,6 +889,35 @@ tr.past td{color:var(--ink2)}
     return v;
   }
 
+  // ---------- Useful Links (content sheet rows with Section = Links; Details = the group heading) ----------
+  function viewUseful() {
+    var v = el('div');
+    v.appendChild(sechead('Useful Links', 'Office forms, MLS, mortgage tools and license logins in one place.'));
+    var items = (state.data.content || []).filter(function (c) { return c.section === 'links' && c.link; });
+    if (!items.length) { var e = card(null, null); e.appendChild(el('p', 'empty', 'Links will appear here soon.')); v.appendChild(e); return v; }
+    var groups = [], byName = {};
+    items.forEach(function (it) {
+      var g = it.details || 'More';
+      if (!byName[g]) { byName[g] = []; groups.push(g); }
+      byName[g].push(it);
+    });
+    var wrap = el('div', 'ugrid');
+    groups.forEach(function (g) {
+      var c = card(null, null);
+      c.appendChild(el('h3', 'ugroup', g));
+      var ul = el('ul', 'ulist');
+      byName[g].forEach(function (it) {
+        var li = el('li');
+        var a = el('a', null, it.title);
+        if (safeLink(a, it.link)) { li.appendChild(a); ul.appendChild(li); }
+      });
+      c.appendChild(ul);
+      wrap.appendChild(c);
+    });
+    v.appendChild(wrap);
+    return v;
+  }
+
   // ---------- shell ----------
   function buildTabs() {
     var nav = $('tabs'); nav.textContent = '';
@@ -896,6 +936,7 @@ tr.past td{color:var(--ink2)}
       t === 'production' ? viewProduction() :
       t === 'cards' ? viewCards() :
       t === 'submit' ? viewSubmit() :
+      t === 'links' ? viewUseful() :
       t === 'onboarding' ? viewLinks('onboarding', 'Onboarding', 'Your setup steps and accounts as a new ProLegacy agent. These links are listed only inside the portal; please don’t share them outside the office.', 'Onboarding links will appear here soon.') :
       t === 'training' ? viewLinks('training', 'Training', 'Videos and how-tos from the office.', 'Training will appear here soon.') :
       t === 'resources' ? viewLinks('resources', 'Resources', 'Forms, documents and brand files.', 'Resources will appear here soon.') :
