@@ -329,7 +329,6 @@ tr.past td{color:var(--ink2)}
     <h3>Inside the portal</h3>
     <ul>
       <li><b>Production</b>GCI, deals and volume by agent, month and lead source.</li>
-      <li><b>Success Cards</b>Just Sold and Under Contract graphics from your deals, ready to post.</li>
       <li><b>Submit a Deal</b>The Transaction Submission Form.</li>
       <li><b>Onboarding, Training and Resources</b>Setup steps, videos, forms and brand files.</li>
     </ul>
@@ -349,7 +348,6 @@ tr.past td{color:var(--ink2)}
   var SECTIONS = [
     { id: 'home', label: 'Home', blurb: 'Announcements from the office.' },
     { id: 'production', label: 'Production', blurb: 'GCI, deals and volume by agent, month and lead source.' },
-    { id: 'cards', label: 'Success Cards', blurb: 'Make a Just Sold or Under Contract graphic from any deal you submitted.' },
     { id: 'submit', label: 'Submit a Deal', blurb: 'The Transaction Submission Form. Log every deal once it is under contract.' },
     { id: 'links', label: 'Useful Links', blurb: 'Office forms, MLS, mortgage tools and license logins.' },
     { id: 'onboarding', label: 'Onboarding', blurb: 'Each new agent’s onboarding checklist, initialed as you go.' },
@@ -578,7 +576,7 @@ tr.past td{color:var(--ink2)}
     }
     v.appendChild(cN);
     var q = el('div', 'quick');
-    // Ryan 17 Dec 2026: no Success Cards tile on Home (the tab stays in the menu).
+    // Ryan 17 Dec 2026: Success Cards removed from the portal (menu, Home and login page).
     SECTIONS.slice(1).filter(function (s) { return s.id !== 'cards'; }).forEach(function (s) {
       var b = el('button'); b.type = 'button';
       b.appendChild(el('b', null, s.label));
@@ -717,228 +715,10 @@ tr.past td{color:var(--ink2)}
     return v;
   }
 
-  // ---------- Success Cards ----------
-  var STATUSES = ['Just Sold', 'Under Contract', 'Just Closed', 'Welcome Home'];
-  var photo = null; // the agent's own photo for the card; stays in this browser, never uploaded
-  function tidyAddress(c) {
-    var addr = String(c.address || '').replace(/\s+/g, ' ').trim().replace(/[,\s]+$/, '');
-    var town = String(c.town || '').trim();
-    if (!town && addr.indexOf(',') > 0) { // older form rows: "16 Portland Ave, Fanwood Boro, NJ 07023"
-      var parts = addr.split(',');
-      addr = parts.shift().trim();
-      town = parts.join(',').replace(/\bNJ\b/i, '').replace(/\b\d{5}\b/, '').replace(/[,\s]+$/, '').replace(/^[,\s]+/, '').trim();
-    }
-    var title = function (x) { return x === x.toUpperCase() ? x.toLowerCase().replace(/\b[a-z]/g, function (ch) { return ch.toUpperCase(); }) : x; };
-    addr = title(addr); town = title(town);
-    return { street: addr, town: town ? town.replace(/,?\s*NJ$/i, '') + ', NJ' : '' };
-  }
-  function cardKey(c) { return [c.agent, c.address, c.close].join("|"); }
-  function sideLine(side, agent) {
-    var s = String(side || '').toLowerCase();
-    var who = /dual/.test(s) ? 'Represented the buyer and the seller' : /seller/.test(s) ? 'Represented the seller' : /buyer/.test(s) ? 'Represented the buyer' : '';
-    return (who ? who + ' · ' : '') + agent;
-  }
-  function openCard(c) {
-    var t = tidyAddress(c);
-    var close = parseDate(c.close);
-    var past = close && daysFromToday(close) < 0;
-    state.card = {
-      key: cardKey(c), status: past ? 'Just Sold' : 'Under Contract', street: t.street, town: t.town,
-      price: c.price ? usd(c.price) : '', showPrice: !!past && !!c.price, bottom: sideLine(c.side, c.agent),
-      format: 'square', photoY: 50
-    };
-    photo = null;
-    render();
-    var m = document.querySelector('.maker');
-    if (m && window.innerWidth <= 980) m.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-  function viewCards() {
-    var v = el('div');
-    v.appendChild(sechead('Agent Success Cards', 'Every deal you submit on the Transaction Submission Form gets a card. Pick a deal, add a photo of the house if you have one, and download a graphic for Instagram, Facebook or a text. Client names are never on the card.'));
-    var all = (state.data.cards || []).map(function (c) { return Object.assign({ closeDate: parseDate(c.close) }, c); })
-      .sort(function (a, b) { return b.closeDate - a.closeDate; });
-    var f = el('div', 'filters');
-    f.appendChild(agentSelect(uniq(all.map(function (c) { return c.agent; })), state.cardAgent, function (a) { state.cardAgent = a; render(); }, 'Everyone'));
-    v.appendChild(f);
-    var list = state.cardAgent ? all.filter(function (c) { return c.agent === state.cardAgent; }) : all;
-    var grid = el('div', 'cardsgrid');
-    var left = el('div', 'deallist');
-    if (!list.length) left.appendChild(el('p', 'empty', 'No deals closed in the last 6 months or still to close. Cards appear here once a deal is submitted on the form.'));
-    list.forEach(function (c) {
-      var t = tidyAddress(c);
-      var row = el('div', 'deal');
-      if (state.card && state.card.key === cardKey(c)) row.setAttribute('aria-current', 'true');
-      var info = el('div');
-      info.appendChild(el('b', null, t.street + (t.town ? ', ' + t.town.replace(/, NJ$/, '') : '')));
-      var n = c.closeDate ? daysFromToday(c.closeDate) : null;
-      var when = n == null ? '' : n < 0 ? 'Closed ' + fmtDate(c.closeDate) : 'Closing ' + fmtDate(c.closeDate);
-      info.appendChild(el('span', null, c.agent + ' · ' + (c.side || 'Side not given') + ' · ' + when));
-      row.appendChild(info);
-      var b = el('button', 'btn btn--line', state.card && state.card.key === cardKey(c) ? 'Editing' : 'Make card'); b.type = 'button';
-      b.addEventListener('click', function () { openCard(c); });
-      row.appendChild(b);
-      left.appendChild(row);
-    });
-    grid.appendChild(left);
-    var right = el('div', 'maker');
-    var mk = card(null, null);
-    if (!state.card) {
-      mk.appendChild(el('h2', null, 'Card maker'));
-      mk.appendChild(el('p', 'empty', 'Choose a deal on the left and select Make card.'));
-    } else buildMaker(mk);
-    right.appendChild(mk);
-    grid.appendChild(right);
-    v.appendChild(grid);
-    return v;
-  }
-  function field(label, input, wide) {
-    var f = el('div', 'field' + (wide ? ' wide' : ''));
-    var l = el('label', null, label);
-    var id = 'f' + Math.random().toString(36).slice(2, 8);
-    input.id = id; l.htmlFor = id;
-    f.appendChild(l); f.appendChild(input);
-    return f;
-  }
-  function buildMaker(mk) {
-    var s = state.card;
-    mk.appendChild(el('h2', null, 'Card maker'));
-    var pv = el('div', 'preview');
-    var img = el('img'); img.alt = 'Preview of the Success Card'; img.id = 'cardImg';
-    pv.appendChild(img);
-    mk.appendChild(pv);
-    var fs = el('div', 'fields');
-    function text(key, label, wide) {
-      var i = el('input'); i.type = 'text'; i.value = s[key];
-      i.addEventListener('input', function () { s[key] = i.value; drawSoon(); });
-      fs.appendChild(field(label, i, wide));
-    }
-    var st = el('select');
-    STATUSES.forEach(function (x) { var o = el('option', null, x); o.value = x; st.appendChild(o); });
-    st.value = s.status;
-    st.addEventListener('change', function () { s.status = st.value; drawSoon(); });
-    fs.appendChild(field('Headline', st));
-    var fm = el('select');
-    [['square', 'Square post (1080 × 1080)'], ['story', 'Story (1080 × 1920)']].forEach(function (x) { var o = el('option', null, x[1]); o.value = x[0]; fm.appendChild(o); });
-    fm.value = s.format;
-    fm.addEventListener('change', function () { s.format = fm.value; drawSoon(); });
-    fs.appendChild(field('Size', fm));
-    text('street', 'Street address', true);
-    text('town', 'Town', false);
-    text('price', 'Price', false);
-    text('bottom', 'Bottom line', true);
-    var pc = el('label', 'check field wide');
-    var cb = el('input'); cb.type = 'checkbox'; cb.checked = s.showPrice;
-    cb.addEventListener('change', function () { s.showPrice = cb.checked; drawSoon(); });
-    pc.appendChild(cb); pc.appendChild(document.createTextNode('Show the price on the card'));
-    fs.appendChild(pc);
-    var ph = el('input'); ph.type = 'file'; ph.accept = 'image/*';
-    ph.addEventListener('change', function () {
-      var file = ph.files && ph.files[0];
-      if (!file) return;
-      var r = new FileReader();
-      r.onload = function () { var im = new Image(); im.onload = function () { photo = im; posWrap.hidden = false; drawSoon(); }; im.src = r.result; };
-      r.readAsDataURL(file);
-    });
-    fs.appendChild(field('House photo (optional)', ph, true));
-    var pos = el('input'); pos.type = 'range'; pos.min = '0'; pos.max = '100'; pos.value = String(s.photoY);
-    pos.addEventListener('input', function () { s.photoY = +pos.value; drawSoon(); });
-    var posWrap = field('Photo position (slide to move it up or down)', pos, true);
-    posWrap.hidden = !photo;
-    fs.appendChild(posWrap);
-    mk.appendChild(fs);
-    var act = el('div', 'actions');
-    var dl = el('a', 'btn btn--dark', 'Download image');
-    dl.id = 'cardDl'; dl.setAttribute('role', 'button');
-    act.appendChild(dl);
-    mk.appendChild(act);
-    mk.appendChild(el('p', 'hint', 'On a phone, press and hold the image above and choose Save. Check with your client before posting their address. The brokerage name and office number are on every card, as New Jersey advertising rules require.'));
-    drawSoon();
-  }
-
-  var drawTimer = null;
-  function drawSoon() { clearTimeout(drawTimer); drawTimer = setTimeout(drawCard, 60); }
-  var fontsReady = null;
-  function loadFonts() {
-    if (!fontsReady) {
-      fontsReady = document.fonts && document.fonts.load ? Promise.all([
-        document.fonts.load('600 64px "Playfair Display"'), document.fonts.load('900 40px Lato'),
-        document.fonts.load('700 40px Lato'), document.fonts.load('400 40px Lato')
-      ]).catch(function () {}) : Promise.resolve();
-    }
-    return fontsReady;
-  }
-  function wrapText(ctx, text, maxW) {
-    var words = String(text).split(/\s+/).filter(Boolean), lines = [], line = '';
-    words.forEach(function (w) {
-      var t = line ? line + ' ' + w : w;
-      if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t;
-    });
-    if (line) lines.push(line);
-    return lines;
-  }
-  function slugify(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'card'; }
-  function drawCard() {
-    var s = state.card; if (!s) return;
-    loadFonts().then(function () {
-      var cv = $('cardCanvas'), ctx = cv.getContext('2d');
-      var story = s.format === 'story';
-      var W = 1080, H = story ? 1920 : 1080, pad = story ? 96 : 76, k = story ? 1.18 : 1;
-      cv.width = W; cv.height = H;
-      ctx.fillStyle = '#101012'; ctx.fillRect(0, 0, W, H);
-      // the text block, measured first so it can sit at the bottom (photo) or be centred (no photo)
-      var maxW = W - pad * 2;
-      var items = [];
-      function add(font, color, txt, size, lh, gapAfter, maxLines) {
-        ctx.font = font.replace('{s}', size);
-        var lines = wrapText(ctx, txt, maxW);
-        while (maxLines && lines.length > maxLines && size > 30) { size -= 4; ctx.font = font.replace('{s}', size); lines = wrapText(ctx, txt, maxW); }
-        items.push({ font: font.replace('{s}', size), color: color, lines: lines, lh: Math.round(size * lh), gap: gapAfter });
-      }
-      add('900 {s}px Lato', '#D3B36F', s.status.toUpperCase(), Math.round(40 * k), 1.1, Math.round(26 * k), 1);
-      add('600 {s}px "Playfair Display"', '#ffffff', s.street || ' ', Math.round((photo ? 70 : 92) * k), 1.12, Math.round(16 * k), 2);
-      if (s.town) add('700 {s}px Lato', '#f4f1ea', s.town, Math.round(36 * k), 1.2, Math.round(22 * k), 1);
-      if (s.showPrice && s.price) add('400 {s}px Lato', '#f4f1ea', s.price, Math.round(36 * k), 1.2, Math.round(22 * k), 1);
-      if (s.bottom) add('400 {s}px Lato', '#cfc9bc', s.bottom, Math.round(30 * k), 1.25, 0, 2);
-      var blockH = items.reduce(function (h, it) { return h + it.lines.length * it.lh + it.gap; }, 0);
-      var footH = Math.round(96 * k);
-      var footTop = H - (story ? 250 : pad) - footH; // stories: keep clear of Instagram's reply bar
-      var textTop;
-      if (photo) {
-        var panelTop = Math.max(Math.round(H * 0.42), footTop - pad - blockH - Math.round(pad * 0.7));
-        var r = Math.max(W / photo.width, panelTop / photo.height); // cover-crop into the area above the panel
-        var dw = photo.width * r, dh = photo.height * r;
-        ctx.drawImage(photo, (W - dw) / 2, (panelTop - dh) * (s.photoY / 100), dw, dh);
-        ctx.fillStyle = '#101012'; ctx.fillRect(0, panelTop, W, H - panelTop);
-        textTop = panelTop + pad;
-      } else {
-        textTop = Math.max(pad, Math.round((footTop - blockH) / 2));
-      }
-      ctx.textBaseline = 'top';
-      var y = textTop;
-      items.forEach(function (it) {
-        ctx.font = it.font; ctx.fillStyle = it.color;
-        it.lines.forEach(function (ln) { ctx.fillText(ln, pad, y + (it.lh - parseInt(it.font.match(/(\d+)px/)[1], 10)) / 2); y += it.lh; });
-        y += it.gap;
-      });
-      // footer: brokerage name and office number (NJ advertising rules)
-      ctx.fillStyle = 'rgba(211,179,111,.45)'; ctx.fillRect(pad, footTop, maxW, 2);
-      ctx.fillStyle = '#ffffff'; ctx.font = '900 ' + Math.round(30 * k) + 'px Lato';
-      if ('letterSpacing' in ctx) ctx.letterSpacing = Math.round(6 * k) + 'px';
-      ctx.fillText('PROLEGACY REALTY', pad, footTop + Math.round(24 * k));
-      if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-      ctx.fillStyle = '#a9a398'; ctx.font = '400 ' + Math.round(22 * k) + 'px Lato';
-      ctx.fillText('ProLegacy Realty, LLC, Real Estate Broker · Office 732.790.1781', pad, footTop + Math.round(64 * k));
-      var url = cv.toDataURL('image/png');
-      var img = $('cardImg'); if (img) img.src = url;
-      var dl = $('cardDl');
-      if (dl) { dl.href = url; dl.download = 'prolegacy-' + slugify(s.status + ' ' + s.street) + (story ? '-story' : '') + '.png'; }
-    });
-  }
-
   // ---------- Submit a Deal ----------
   function viewSubmit() {
     var v = el('div');
-    v.appendChild(sechead('Submit a Deal', 'Log every deal on the Transaction Submission Form as soon as it is under contract. It feeds Production and your Success Cards.'));
+    v.appendChild(sechead('Submit a Deal', 'Log every deal on the Transaction Submission Form as soon as it is under contract. It feeds Production.'));
     var url = state.data.formUrl || '';
     var act = el('div', 'actions'); act.style.marginBottom = '14px';
     var a = el('a', 'btn btn--dark', 'Open the form in a new tab');
@@ -1438,7 +1218,6 @@ tr.past td{color:var(--ink2)}
     var t = state.tab;
     box.appendChild(
       t === 'production' ? viewProduction() :
-      t === 'cards' ? viewCards() :
       t === 'submit' ? viewSubmit() :
       t === 'links' ? viewUseful() :
       t === 'onboarding' ? viewOnboarding() :
