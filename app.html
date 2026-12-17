@@ -1297,6 +1297,7 @@ tr.past td{color:var(--ink2)}
     filters.appendChild(el('span', 'hint', 'Tap an item, add your initials, and it saves for everyone.'));
     v.appendChild(filters);
 
+    var hinted = false;
     (onbTemplate() || []).forEach(function (sec) {
       var groups = onbGroups(sec, c);
       var ids = []; groups.forEach(function (g) { g.items.forEach(function (it) { ids.push(it[0]); }); });
@@ -1309,7 +1310,7 @@ tr.past td{color:var(--ink2)}
       box.appendChild(h);
       var titled = groups.filter(function (g) { return g.title; }).length;
       var gw = el('div', 'onb-groups' + (groups.length > 1 && (titled === 0 || titled === groups.length) ? ' multi' : ''));
-      var anyShown = false, hinted = false;
+      var anyShown = false;
       groups.forEach(function (g) {
         var items = g.items.filter(function (it) { return !onb.todo || !c.items[it[0]] || onb.item === it[0]; });
         if (!items.length && onb.todo) return;
