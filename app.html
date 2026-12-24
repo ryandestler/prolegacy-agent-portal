@@ -157,6 +157,10 @@ select:focus-visible,.field input:focus-visible{outline:2px solid var(--focus);o
 .kpis{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow)}
 @media (min-width:900px) and (max-width:1199px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.kpis .tile.hero{grid-column:1 / -1}}
+/* six tiles (with Lead to Close): hero + 5 on wide screens; hero spans 3 of 4 on small desktops; Lead to Close spans the row on phone/iPad */
+.kpis.six{grid-template-columns:minmax(0,1.3fr) repeat(5,minmax(0,1fr))}
+@media (min-width:900px) and (max-width:1199px){.kpis.six{grid-template-columns:repeat(4,minmax(0,1fr))}.kpis.six .tile.hero{grid-column:1 / span 3}}
+@media (max-width:899px){.kpis.six{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis.six .tile.hero,.kpis.six .tile.lead{grid-column:1 / -1}.kpis.six .tile.lead .lab{min-height:0}}
 .tile .val{font-size:clamp(23px,2.1vw,30px);font-weight:900;line-height:1.15;margin-top:10px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .tile .sub{font-size:13px;color:var(--ink2);margin-top:4px}
 .tile.hero{background:var(--black);border-color:var(--black);color:#fff}
@@ -1080,6 +1084,22 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     k.appendChild(tile('Sales Volume', usdShort(vol), deals.length ? 'Avg price ' + usdShort(vol / deals.length) : ''));
     k.appendChild(tile('Avg GCI per Deal', deals.length ? usd(gci / deals.length) : '$0', deals.length ? 'Across ' + plural(deals.length, 'deal') : 'No deals yet'));
     k.appendChild(tile('Closing in 30 Days', String(soon), soon ? usdShort(soonGci) + ' GCI' : 'Nothing in the next 30 days'));
+    // Lead to Close (Ryan 24 Dec 2026): days from "Date Lead Was Received" to the projected closing date, averaged over
+    // the deals that have a lead date. Shown only once Code.gs sends leadDate (older rows have no lead date).
+    if ((state.data.deals || []).some(function (d) { return d.leadDate !== undefined; })) {
+      var spans = deals.map(function (d) {
+        var ld = parseDate(d.leadDate); if (!ld) return null;
+        var n = Math.round((d.closeDate - ld) / 864e5);
+        return n >= 0 && n <= 1500 ? n : null; // a lead date after the close, or years off, is a typo: leave it out
+      }).filter(function (n) { return n !== null; }).sort(function (x, y) { return x - y; });
+      var mid = spans.length ? (spans.length % 2 ? spans[(spans.length - 1) / 2] : Math.round((spans[spans.length / 2 - 1] + spans[spans.length / 2]) / 2)) : 0;
+      var avgDays = spans.length ? Math.round(spans.reduce(function (s2, n) { return s2 + n; }, 0) / spans.length) : 0;
+      var lt = tile('Avg Lead to Close', spans.length ? plural(avgDays, 'day') : 'No data yet',
+        spans.length ? 'Median ' + mid + ' · ' + plural(spans.length, 'deal') : 'No lead dates yet');
+      lt.className += ' lead';
+      lt.title = 'From the date the lead was received to the projected closing date. Only deals with a lead date on the form count.';
+      k.appendChild(lt); k.className += ' six';
+    }
     v.appendChild(k);
     if (other.length) {
       var allBefore = other.every(function (d) { return d.closeDate.getFullYear() < 2027; });
