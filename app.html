@@ -48,6 +48,9 @@ body.signed-in .top{padding-bottom:0}
 .brand-sub{font:600 11px/1 var(--label);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
 .top .meta{grid-area:meta;display:flex;align-items:center;gap:10px;font-size:13px;color:#bdb6a8}
 .top .meta .btn{white-space:nowrap}
+.meta-txt{display:flex;flex-direction:column;align-items:flex-end;line-height:1.3;text-align:right}
+.meta-txt b{color:#fff;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+.meta-txt #asof{font-size:12.5px}
 
 /* buttons: the site's label type (Montserrat caps) */
 .btn{font:600 11.5px/1.2 var(--label);letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(211,179,111,.5);background:transparent;color:#f4f1ea;border-radius:4px;padding:8px 16px;min-height:38px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;transition:background .15s,border-color .15s,color .15s}
@@ -98,13 +101,14 @@ body.signed-in .top{padding-bottom:0}
   .tabs .ti{display:inline-flex;color:var(--gold);flex:none}
   .tabs .ti svg{width:20px;height:20px}
   .top .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 6px;margin-top:10px;padding-top:12px;border-top:1px solid rgba(211,179,111,.2)}
-  .top .meta #asof{grid-column:1 / -1;font-size:13px}
+  .top .meta .meta-txt{grid-column:1 / -1;align-items:flex-start;text-align:left}
+  .meta-txt b{max-width:100%}
   .top .meta .btn{min-height:46px}
   .btn{min-height:44px}
   /* headings scrolled into view never end up under the pinned section bar */
   body.signed-in #view *{scroll-margin-top:84px}
 }
-@media (min-width:600px) and (max-width:899px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.top .meta{grid-template-columns:minmax(0,1fr) auto auto;align-items:center}.top .meta #asof{grid-column:auto}.top .meta .btn{min-width:120px}}
+@media (min-width:600px) and (max-width:899px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.top .meta{grid-template-columns:minmax(0,1fr) auto auto;align-items:center}.top .meta .meta-txt{grid-column:auto}.top .meta .btn{min-width:120px}}
 @media (max-width:420px){.brand{gap:11px}.brand-name{font-size:21px}.brand-sep{height:24px}.brand-sub{font-size:10px;letter-spacing:.2em}}
 
 /* ---------- page ---------- */
@@ -125,6 +129,11 @@ h2,h3,h4,.launch b,.lab,.tile .sub,.sechead p,.card .cap,.onb-sub{text-wrap:bala
 .login-main h2{font:600 clamp(26px,2.6vw,32px)/1.2 var(--display);margin:10px 0 8px}
 .login-main p{margin:0 0 26px;color:var(--ink2);font-size:15.5px}
 .login-main label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.namerow{margin-bottom:18px}
+.namerow select{width:100%;height:52px;padding:0 14px;border:1px solid #cfcac0;border-radius:4px;background:#fff;font-size:16px;cursor:pointer}
+.namerow select:focus{outline:none;border-color:var(--goldink);box-shadow:inset 0 0 0 1px var(--goldink)}
+.namefail{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:18px;padding:12px 14px;border:1px solid #eadfc6;border-radius:4px;background:var(--tint);font-size:14px}
+.namefail span{flex:1 1 200px}
 .pwrow{position:relative}
 .pwrow input{width:100%;height:52px;padding:0 76px 0 16px;border:1px solid #cfcac0;border-radius:4px;background:#fff;font-size:16px;transition:border-color .15s,box-shadow .15s}
 .pwrow input:focus{outline:none;border-color:var(--goldink);box-shadow:inset 0 0 0 1px var(--goldink)}
@@ -161,6 +170,23 @@ select:focus-visible,.field input:focus-visible{outline:2px solid var(--focus);o
 .kpis.six{grid-template-columns:minmax(0,1.3fr) repeat(5,minmax(0,1fr))}
 @media (min-width:900px) and (max-width:1199px){.kpis.six{grid-template-columns:repeat(4,minmax(0,1fr))}.kpis.six .tile.hero{grid-column:1 / span 3}}
 @media (max-width:899px){.kpis.six{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis.six .tile.hero,.kpis.six .tile.lead{grid-column:1 / -1}.kpis.six .tile.lead .lab{min-height:0}}
+/* seven tiles (an agent's own view): hero spans two rows on the left, the other six sit in a 3 x 2 block; below 900px the
+   hero spans the row and the six pair up, so no width leaves a tile on its own */
+.kpis.seven{grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr))}
+.kpis.seven .tile.hero{grid-row:span 2;grid-column:auto;display:flex;flex-direction:column}
+/* the two-row hero: number right under the label, the self / brokerage split along the bottom */
+.hero-split{margin:auto 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);display:grid;gap:7px}
+.kpis.seven .tile.hero .sub{margin-bottom:16px}
+.hero-split div{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.hero-split dt{font:700 10px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase;color:#cfc9bc}
+.hero-split dd{margin:0;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:899px){.kpis.seven{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis.seven .tile.hero{grid-row:auto;grid-column:1 / -1}.kpis.seven .tile.hero .sub{margin-bottom:0}.hero-split{display:none}}
+/* an agent with no 2027 deals: My GCI and Office GCI 2027 (plus Closing in 30 Days if a deal closes outside 2027) */
+.kpis.few{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.kpis.few.n3{grid-template-columns:minmax(0,1.35fr) repeat(2,minmax(0,1fr))}
+.kpis.few .tile.hero{grid-column:auto}
+@media (max-width:899px){.kpis.few{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis.few .tile.hero,.kpis.few.n2 .tile{grid-column:1 / -1}.kpis.few.n2 .tile .lab{min-height:0}}
+.tile.office{background:var(--tint);border-color:#eadfc6}
 .tile .val{font-size:clamp(23px,2.1vw,30px);font-weight:900;line-height:1.15;margin-top:10px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .tile .sub{font-size:13px;color:var(--ink2);margin-top:4px}
 .tile.hero{background:var(--black);border-color:var(--black);color:#fff}
@@ -210,6 +236,38 @@ select:focus-visible,.field input:focus-visible{outline:2px solid var(--focus);o
 .legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
 .split + .split{margin-top:22px}
 .split h3{font-size:14px;font-weight:700;margin:0 0 6px}
+
+/* Self vs Brokerage: two panels side by side (stacked on phone), then the share bars */
+.svb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.svb-p{border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;background:var(--tint)}
+.svb-h{display:flex;align-items:center;gap:8px}
+.svb-h i{width:10px;height:10px;border-radius:2px;flex:none}
+.svb-h i.is-gold{background:var(--s1)}
+.svb-h i.is-black{background:var(--s2)}
+.svb-gci{font-size:clamp(26px,2.4vw,34px);font-weight:900;line-height:1.15;margin-top:8px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.svb-share{font-size:13px;color:var(--ink2);margin-top:2px}
+.svb-p dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line2)}
+.svb-p dl > div{display:flex;flex-direction:column;justify-content:space-between}
+.svb-p dt{font:700 10px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.svb-p dd{margin:3px 0 0;font-size:15px;font-weight:900;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.svb-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.svb-bars .split + .split{margin-top:0}
+@media (max-width:899px){.svb-bars{grid-template-columns:1fr}.svb-bars .split + .split{margin-top:18px}}
+@media (max-width:640px){.svb{grid-template-columns:1fr;gap:10px}.svb-p{padding:16px 14px}}
+/* GCI by Lead Source (agent view): bars beside a compact table on wide screens, stacked below 1100px */
+.srcgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 40px;align-items:start}
+@media (max-width:1099px){.srcgrid{grid-template-columns:1fr}}
+.mwrap{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.mtable th{position:static}
+.mtable th,.mtable td{padding:9px 12px}
+.mtable td:first-child{white-space:normal;overflow-wrap:anywhere}
+@media (max-width:640px){.mtable{font-size:13.5px}.mtable th,.mtable td{padding:9px 7px}.mtable th{letter-spacing:.06em}}
+/* no deals yet (agent view) */
+.emptycard{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px}
+.emptycard .txt{flex:1 1 300px}
+.emptycard h2{margin-bottom:4px}
+.emptycard p{margin:0;color:var(--ink2);font-size:15px}
+@media (max-width:640px){.emptycard .btn{flex:1 1 100%}}
 
 /* table (desktop) + cards (phone / iPad) from the same rows */
 .tablewrap{max-height:620px;overflow:auto;border:1px solid var(--line);border-radius:var(--r)}
@@ -290,10 +348,10 @@ tr.total td{font-weight:900;background:var(--tint)}
 .news .date{font-size:13px;color:var(--ink2);margin-top:2px}
 .news p{margin:6px 0 0;font-size:15px;color:var(--ink3)}
 .upc{list-style:none;margin:6px 0 0;padding:0}
-.upc li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.upc li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid var(--line)}
 .upc li:first-child{border-top:0}
 .upc .ud b{display:block;font-size:14.5px;font-weight:900}
-.upc .ud span{display:block;font-size:12.5px;color:var(--ink2)}
+.upc .ud span{display:block;font-size:12.5px;color:var(--ink2);white-space:nowrap}
 .upc .ua b{display:block;font-size:15px;font-weight:700;line-height:1.35}
 .upc .ua span{display:block;font-size:13px;color:var(--ink2)}
 .launch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -525,7 +583,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   <div class="navpanel" id="navpanel">
     <nav class="tabs" id="tabs" role="tablist" aria-label="Portal sections" hidden></nav>
     <div class="meta" id="meta" hidden>
-      <span id="asof"></span>
+      <span class="meta-txt"><b id="me"></b><span id="asof"></span></span>
       <button class="btn" id="refresh" type="button">Refresh</button>
       <button class="btn" id="lock" type="button">Lock</button>
     </div>
@@ -536,8 +594,13 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   <div class="login-main">
     <div class="kicker">Agents Only</div>
     <h2 id="login-h">Sign In to the Portal</h2>
-    <p>Enter the ProLegacy agent password.</p>
+    <p>Choose your name and enter your own password.</p>
     <form id="loginForm" autocomplete="off">
+      <label for="who">Your Name</label>
+      <div class="namerow" id="namerow">
+        <select id="who" required><option value="">Loading names…</option></select>
+      </div>
+      <div class="namefail" id="namefail" role="alert" hidden><span>The list of names didn’t load. Check your connection and try again.</span><button type="button" class="btn btn--line" id="nameretry">Try Again</button></div>
       <label for="pw">Password</label>
       <div class="pwrow">
         <input id="pw" type="password" autocomplete="current-password" required>
@@ -546,12 +609,12 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
       <button class="btn btn--gold login-go" type="submit" id="go">Enter the Portal</button>
       <div class="err" id="err" role="alert"></div>
     </form>
-    <p class="help">Need the password? Ask the ProLegacy office.</p>
+    <p class="help">Forgot your password? Ask the ProLegacy office.</p>
   </div>
   <div class="login-aside">
     <h3>Inside the Portal</h3>
     <ul>
-      <li><b>Production</b>GCI, deals and volume by agent, month and lead source.</li>
+      <li><b>Your Production</b>Your deals, GCI, lead sources and self vs brokerage split.</li>
       <li><b>Submit a Deal</b>The Transaction Submission Form.</li>
       <li><b>Onboarding, Training and Resources</b>Setup steps, videos, forms and brand files.</li>
     </ul>
@@ -567,7 +630,8 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
 <script>
 (function () {
   'use strict';
-  var KEY = 'pl_portal_pw';
+  var KEY = 'pl_portal_pw'; // sessionStorage: {"agent","password"} for this tab only (Lock clears it)
+  var NAME_KEY = 'pl_portal_name'; // localStorage: the name last chosen on the sign-in screen (never the password)
   var SECTIONS = [
     { id: 'home', label: 'Home', icon: 'home', blurb: 'Announcements and what is coming up.' },
     { id: 'production', label: 'Production', icon: 'chart', blurb: 'GCI, deals and volume by agent, month and lead source.' },
@@ -584,7 +648,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   var tabParam = (location.search.match(/[?&]tab=([a-z]+)/) || [])[1];
   if (tabParam) startTab = tabParam;
   if (!SECTIONS.some(function (s) { return s.id === startTab; })) startTab = 'home';
-  var state = { data: null, tab: startTab, year: '2027', agent: '', cardAgent: '', pw: '', card: null };
+  var state = { data: null, tab: startTab, year: '2027', agent: '', auth: null };
   var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var MONTHS_FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -713,7 +777,8 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     if (sub) t.appendChild(el('div', 'sub', sub));
     return t;
   }
-  function hbars(rows) {
+  function hbars(rows, room) { // room = px kept free beside the longest bar for its value label
+    room = room || 92;
     var box = el('div', 'hbars');
     var max = Math.max.apply(null, rows.map(function (r) { return r.value; }).concat([1]));
     rows.forEach(function (r) {
@@ -722,7 +787,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
       row.appendChild(el('div', 'hname', r.name));
       var track = el('div', 'htrack');
       var bar = el('div', 'hbar');
-      bar.style.width = r.value > 0 ? 'calc((100% - 92px) * ' + (r.value / max) + ')' : '0';
+      bar.style.width = r.value > 0 ? 'calc((100% - ' + room + 'px) * ' + (r.value / max) + ')' : '0';
       track.appendChild(bar);
       track.appendChild(el('span', 'hval', r.label));
       row.appendChild(track);
@@ -752,6 +817,16 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     wrap.appendChild(labs);
     return wrap;
   }
+  // whole-number shares that add up to exactly 100 (largest remainder), so a bar never reads 36/45/18
+  function shares(values) {
+    var total = values.reduce(function (s, v) { return s + (v > 0 ? v : 0); }, 0);
+    if (!total) return values.map(function () { return 0; });
+    var raw = values.map(function (v) { return (v > 0 ? v : 0) * 100 / total; });
+    var out = raw.map(Math.floor), left = 100 - out.reduce(function (s, v) { return s + v; }, 0);
+    raw.map(function (v, i) { return { i: i, r: v - Math.floor(v) }; }).filter(function (x) { return raw[x.i] > 0; })
+      .sort(function (a, b) { return b.r - a.r || a.i - b.i; }).slice(0, left).forEach(function (x) { out[x.i] += 1; });
+    return out;
+  }
   function segbar(title, parts, fmt) {
     var box = el('div', 'split');
     box.appendChild(el('h3', null, title));
@@ -759,8 +834,9 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     if (!total) { box.appendChild(el('p', 'empty', 'Nothing yet.')); return box; }
     var bar = el('div', 'segbar');
     var shown = parts.filter(function (p) { return p.value > 0; });
-    shown.forEach(function (p) {
-      var share = Math.round(p.value / total * 100);
+    var sh = shares(shown.map(function (p) { return p.value; }));
+    shown.forEach(function (p, pi) {
+      var share = sh[pi];
       var b = el('div');
       b.style.flex = String(p.value);
       b.style.background = 'var(--' + p.color + ')';
@@ -789,6 +865,22 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
       b.appendChild(probe);
       var fits = probe.offsetWidth + 16 <= b.offsetWidth;
       b.textContent = fits ? b.dataset.label : '';
+    });
+  }
+  // GCI by Lead Source on wide screens: each bar sits level with its row in the table beside it (no empty block under
+  // the bars). Stacked (below 1100px) the bars keep their normal spacing.
+  function alignSrc(root) {
+    root.querySelectorAll('.srcgrid').forEach(function (g) {
+      var bars = g.querySelector('.hbars'), t = g.querySelector('.mtable');
+      if (!bars || !t || !t.tHead || !t.tBodies[0]) return;
+      var rows = bars.children, trs = t.tBodies[0].rows, i;
+      bars.style.paddingTop = ''; bars.style.gap = '';
+      for (i = 0; i < rows.length; i++) rows[i].style.height = '';
+      var side = getComputedStyle(g).gridTemplateColumns.split(' ').length > 1;
+      if (!side || trs.length < rows.length) return;
+      bars.style.gap = '0px';
+      bars.style.paddingTop = (t.tHead.getBoundingClientRect().bottom - bars.getBoundingClientRect().top) + 'px';
+      for (i = 0; i < rows.length; i++) rows[i].style.height = trs[i].getBoundingClientRect().height + 'px';
     });
   }
   function cellText(c) { return c && typeof c === 'object' ? c.main + (c.sub ? ' (' + c.sub + ')' : '') : String(c == null ? '' : c); }
@@ -853,6 +945,53 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     lab.appendChild(sel);
     return lab;
   }
+  // Who is signed in. The server already cut the data down: an agent's answer holds only their own deals and 2026 row,
+  // plus office totals (state.data.office). "All Production" logins (Jamie, Ryan) get every deal, as before.
+  function isAdmin() { return !!(state.data && state.data.user && state.data.user.admin); }
+  function userName() { return (state.data && state.data.user && state.data.user.name) || ''; }
+  function firstName() { return userName().split(' ')[0]; }
+  function office() { return (state.data && state.data.office) || { gci2027: 0, deals2027: 0, volume2026: 0, deals2026: 0 }; }
+  function pct(part, whole) { return whole ? Math.round(part / whole * 100) : 0; }
+  function sum(list, k) { return list.reduce(function (s, d) { return s + (d[k] || 0); }, 0); }
+  function isBroker(d) { return /broker/i.test(d.leadType || ''); }
+  // lead sources grouped by trim + lower case only ("Referral " and "referral" are one row). The row shows the spelling
+  // typed most often; on a tie, one with capitals ("Zillow" over "zillow").
+  // The spelling is picked once from every deal this person can see, so the chart, the table and each deal row show
+  // the same name ("zillow" on one deal is shown as "Zillow" everywhere).
+  function srcTyped(d) { return String(d.source || '').replace(/\s+/g, ' ').trim(); }
+  function srcNames() {
+    if (state.data._srcNames) return state.data._srcNames;
+    var sp = {};
+    (state.data.deals || []).forEach(function (d) {
+      var typed = srcTyped(d); if (!typed) return;
+      var k = typed.toLowerCase(); sp[k] = sp[k] || {}; sp[k][typed] = (sp[k][typed] || 0) + 1;
+    });
+    var names = {};
+    Object.keys(sp).forEach(function (k) {
+      var best = null;
+      Object.keys(sp[k]).sort().forEach(function (t) {
+        if (best === null || sp[k][t] > sp[k][best] || (sp[k][t] === sp[k][best] && /[A-Z]/.test(t) && !/[A-Z]/.test(best))) best = t;
+      });
+      names[k] = best;
+    });
+    state.data._srcNames = names;
+    return names;
+  }
+  function srcName(d) { var t = srcTyped(d); return t ? srcNames()[t.toLowerCase()] || t : ''; }
+  // Lead Type in deal rows uses the same words as Self vs Brokerage (the form says "Personal")
+  function leadTypeName(d) { return isBroker(d) ? 'Brokerage Supplied' : String(d.leadType || '').trim() ? 'Self-Generated' : ''; }
+  function groupSource(list) {
+    var m = {}, order = [];
+    list.forEach(function (d) {
+      var name = srcName(d) || 'Not given', k = name.toLowerCase();
+      if (!m[k]) { m[k] = { name: name, gci: 0, deals: 0, volume: 0 }; order.push(k); }
+      m[k].gci += d.gci; m[k].deals += 1; m[k].volume += d.price;
+    });
+    var rows = order.map(function (k) { return m[k]; }).sort(function (a, b) { return b.gci - a.gci || b.deals - a.deals; });
+    var sh = shares(rows.map(function (x) { return x.gci; }));
+    rows.forEach(function (x, i) { x.share = sh[i]; });
+    return rows;
+  }
   function uniq(list) { var m = {}; list.forEach(function (x) { if (x) m[x] = 1; }); return Object.keys(m).sort(); }
   function datedDeals() {
     return (state.data.deals || []).map(function (d) { return Object.assign({}, d, { closeDate: parseDate(d.close) }); })
@@ -908,16 +1047,18 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     var soonGci = soon.reduce(function (s, d) { return s + d.gci; }, 0);
     var onbActive = onbList().filter(function (c) { return !c.archived; }).length;
     var now = new Date();
+    var admin = isAdmin(), off = office();
 
     // welcome band + at-a-glance numbers (all from data already loaded)
     var w = el('section', 'welcome');
     var wm = el('div', 'welcome-main');
     wm.appendChild(el('div', 'eyebrow', DAYS[now.getDay()] + ', ' + MONTHS_FULL[now.getMonth()] + ' ' + now.getDate()));
-    wm.appendChild(el('h2', null, 'Welcome to the Agent Portal'));
-    wm.appendChild(el('p', null, 'Production, deal submission, onboarding, training and office resources for the ProLegacy Realty team, all in one place.'));
+    wm.appendChild(el('h2', null, firstName() ? 'Welcome, ' + firstName() : 'Welcome to the Agent Portal'));
+    wm.appendChild(el('p', null, admin ? 'Production, deal submission, onboarding, training and office resources for the ProLegacy Realty team, all in one place.'
+      : 'Your production, deal submission, onboarding, training and office resources, all in one place.'));
     var act = el('div', 'actions');
     var b1 = el('button', 'btn btn--gold btn--lg', 'Submit a Deal'); b1.type = 'button'; b1.addEventListener('click', function () { go('submit'); });
-    var b2 = el('button', 'btn btn--line btn--lg', 'View Production'); b2.type = 'button'; b2.addEventListener('click', function () { go('production'); });
+    var b2 = el('button', 'btn btn--line btn--lg', admin ? 'View Production' : 'View My Production'); b2.type = 'button'; b2.addEventListener('click', function () { go('production'); });
     act.appendChild(b1); act.appendChild(b2);
     wm.appendChild(act);
     w.appendChild(wm);
@@ -931,9 +1072,15 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
       d.addEventListener('click', onClick);
       gl.appendChild(d);
     }
-    stat('2027 Office GCI', usd(gci), plural(yr.length, 'deal') + ' closing in 2027', goDeals, 'Open Production');
-    stat('Closing in 30 Days', String(soon.length), soon.length ? usdShort(soonGci) + ' GCI' : 'Nothing closing this month', goDeals, 'Open Production');
-    stat('2027 Sales Volume', usdShort(vol), yr.length ? 'Avg price ' + usdShort(vol / yr.length) : 'No deals yet', goDeals, 'Open Production');
+    if (admin) {
+      stat('2027 Office GCI', usd(gci), plural(yr.length, 'deal') + ' closing in 2027', goDeals, 'Open Production');
+      stat('Closing in 30 Days', String(soon.length), soon.length ? usdShort(soonGci) + ' GCI' : 'Nothing closing this month', goDeals, 'Open Production');
+      stat('2027 Sales Volume', usdShort(vol), yr.length ? 'Avg price ' + usdShort(vol / yr.length) : 'No deals yet', goDeals, 'Open Production');
+    } else { // an agent: their own figures (the server sent only their deals) and the office total
+      stat('My GCI 2027', usd(gci), yr.length ? plural(yr.length, 'deal') + ' closing in 2027' : 'No 2027 deals yet', goDeals, 'Open My Production');
+      stat('My Closings in 30 Days', String(soon.length), soon.length ? usdShort(soonGci) + ' GCI' : 'Nothing in the next 30 days', goDeals, 'Open My Production');
+      stat('Office GCI 2027', usd(off.gci2027 || 0), 'All agents · you: ' + pct(gci, off.gci2027) + '%', goDeals, 'Open My Production');
+    }
     stat('Onboarding', String(onbActive), onbActive ? (onbActive === 1 ? 'Active checklist' : 'Active checklists') : 'No active checklists', function () { go('onboarding'); }, 'Open the onboarding checklists');
     w.appendChild(gl);
     v.appendChild(w);
@@ -968,10 +1115,10 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     row.appendChild(cN);
     var cU = el('section', 'card');
     var uh = el('div', 'cardhead');
-    uh.appendChild(el('h2', null, 'Next Closings'));
-    uh.appendChild(textBtn('All Deals', goDeals));
+    uh.appendChild(el('h2', null, admin ? 'Next Closings' : 'My Next Closings'));
+    uh.appendChild(textBtn(admin ? 'All Deals' : 'All My Deals', goDeals));
     cU.appendChild(uh);
-    if (!upcoming.length) cU.appendChild(el('p', 'empty', 'No upcoming closings have been submitted.'));
+    if (!upcoming.length) cU.appendChild(el('p', 'empty', admin ? 'No upcoming closings have been submitted.' : 'You have no upcoming closings submitted yet.'));
     else {
       var ul = el('ul', 'upc');
       upcoming.slice(0, 5).forEach(function (d) {
@@ -982,7 +1129,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
         li.appendChild(a);
         var b = el('div', 'ua');
         b.appendChild(el('b', null, [d.address, d.town].filter(Boolean).join(', ') || 'Address not given'));
-        b.appendChild(el('span', null, [d.agent, d.side].filter(Boolean).join(' · ')));
+        b.appendChild(el('span', null, (admin ? [d.agent, d.side] : [d.side, d.gci ? usdShort(d.gci) + ' GCI' : '']).filter(Boolean).join(' · ')));
         li.appendChild(b);
         ul.appendChild(li);
       });
@@ -1012,7 +1159,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
       b.appendChild(svgIcon(s.icon, 'itile'));
       var t = el('span');
       t.appendChild(el('b', null, s.label));
-      t.appendChild(el('span', 'lb', s.blurb));
+      t.appendChild(el('span', 'lb', s.id === 'production' && !admin ? 'Your GCI, deals, lead sources and self vs brokerage split.' : s.blurb));
       b.appendChild(t);
       b.appendChild(svgIcon('arrow', 'go'));
       b.addEventListener('click', function () { go(s.id); });
@@ -1023,9 +1170,15 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   }
 
   // ---------- Production ----------
+  // Admin logins (All Production) see the whole office with the agent filter, as before. Everyone else sees "My Production":
+  // only their own deals (the server sends nothing else), plus the office GCI total.
   function viewProduction() {
     var v = el('div');
-    v.appendChild(sechead('Production', 'From the Transaction Submission Form. GCI is each agent’s check before splits, as entered on the form.'));
+    var admin = isAdmin();
+    if (!admin) state.agent = '';
+    v.appendChild(admin
+      ? sechead('Production', 'From the Transaction Submission Form. GCI is each agent’s check before splits, as entered on the form.')
+      : sechead('My Production', 'Your deals from the Transaction Submission Form. GCI is your check before splits, as entered on the form.'));
     var f = el('div', 'filters');
     var seg = el('div', 'seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Year');
     ['2027', '2026'].forEach(function (y) {
@@ -1034,11 +1187,11 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
       seg.appendChild(b);
     });
     f.appendChild(seg);
-    if (state.year === '2027') {
+    if (admin && state.year === '2027') {
       f.appendChild(agentSelect(uniq((state.data.deals || []).map(function (d) { return d.agent; })), state.agent, function (a) { state.agent = a; render(); }));
     }
     v.appendChild(f);
-    v.appendChild(state.year === '2027' ? production2027() : production2026());
+    v.appendChild(state.year === '2027' ? production2027() : admin ? production2026() : production2026Mine());
     return v;
   }
   // phone / iPad deal card: address with GCI top right, the date row, then a labelled 2 x 2 grid
@@ -1060,115 +1213,254 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     w.appendChild(el('span', 'dc-rel' + (n >= 0 && n <= 30 ? ' soon' : ''), whenFromToday(n)));
     c.appendChild(w);
     var dl = el('dl', 'dc-kv');
-    [['Agent', d.agent], ['Sale Price', usd(d.price)], ['Lead Source', d.source], ['Lead Type', d.leadType]].forEach(function (p) {
+    var ld = parseDate(d.leadDate);
+    (isAdmin() ? [['Agent', d.agent], ['Sale Price', usd(d.price)], ['Lead Source', srcName(d)], ['Lead Type', leadTypeName(d)]]
+      : [['Sale Price', usd(d.price)], ['Lead Received', ld ? fmtDate(ld) : ''], ['Lead Source', srcName(d)], ['Lead Type', leadTypeName(d)]]).forEach(function (p) {
       var x = el('div'); x.appendChild(el('dt', null, p[0])); x.appendChild(el('dd', null, p[1] || 'Not given')); dl.appendChild(x);
     });
     c.appendChild(dl);
     return c;
   }
+  // Lead to Close (Ryan 24 Dec 2026): days from "Date Lead Was Received" to the projected closing date, averaged over
+  // the deals that have a lead date (older rows have none).
+  function leadTile(deals) {
+    var spans = deals.map(function (d) {
+      var ld = parseDate(d.leadDate); if (!ld) return null;
+      var n = Math.round((d.closeDate - ld) / 864e5);
+      return n >= 0 && n <= 1500 ? n : null; // a lead date after the close, or years off, is a typo: leave it out
+    }).filter(function (n) { return n !== null; }).sort(function (x, y) { return x - y; });
+    var mid = spans.length ? (spans.length % 2 ? spans[(spans.length - 1) / 2] : Math.round((spans[spans.length / 2 - 1] + spans[spans.length / 2]) / 2)) : 0;
+    var avgDays = spans.length ? Math.round(spans.reduce(function (s2, n) { return s2 + n; }, 0) / spans.length) : 0;
+    var lt = tile('Avg Lead to Close', spans.length ? plural(avgDays, 'day') : '—',
+      spans.length ? 'Median ' + mid + ' · ' + plural(spans.length, 'deal') : 'No lead dates yet');
+    lt.className += ' lead';
+    lt.title = 'From the date the lead was received to the projected closing date. Only deals with a lead date on the form count.';
+    return lt;
+  }
+  // Self vs Brokerage: Lead Type on the form. "Brokerage Supplied" (anything with "broker") vs everything else, blank included.
+  function selfVsBroker(deals, scope) {
+    var parts = [
+      { name: 'Self-Generated', color: 's2', sw: 'is-black', list: deals.filter(function (d) { return !isBroker(d); }) },
+      { name: 'Brokerage Supplied', color: 's1', sw: 'is-gold', list: deals.filter(isBroker) }
+    ];
+    var gci = sum(deals, 'gci');
+    var c = card('Self vs Brokerage', scope + '. From Lead Type on the form: Personal counts as Self-Generated, and so does a deal with no lead type.');
+    c.className += ' card--svb';
+    var box = el('div', 'svb');
+    var gsh = shares(parts.map(function (p) { return sum(p.list, 'gci'); }));
+    parts.forEach(function (p, pi) {
+      var g = sum(p.list, 'gci'), vol = sum(p.list, 'price');
+      var pn = el('div', 'svb-p');
+      var h = el('div', 'svb-h'); h.appendChild(el('i', p.sw)); h.appendChild(el('span', 'lab', p.name)); pn.appendChild(h);
+      pn.appendChild(el('div', 'svb-gci', usd(g)));
+      pn.appendChild(el('div', 'svb-share', gci ? gsh[pi] + '% of GCI' : 'No GCI yet'));
+      var dl = el('dl');
+      [['Deals', String(p.list.length)], ['Volume', usdShort(vol)], ['Avg GCI per Deal', p.list.length ? usdShort(g / p.list.length) : '—']].forEach(function (kv) {
+        var x = el('div'); x.appendChild(el('dt', null, kv[0])); x.appendChild(el('dd', null, kv[1])); dl.appendChild(x);
+      });
+      pn.appendChild(dl);
+      box.appendChild(pn);
+    });
+    c.appendChild(box);
+    var bars = el('div', 'svb-bars');
+    bars.appendChild(segbar('Share of GCI', parts.map(function (p) { return { name: p.name, color: p.color, value: sum(p.list, 'gci') }; }), usdShort));
+    bars.appendChild(segbar('Share of Deals', parts.map(function (p) { return { name: p.name, color: p.color, value: p.list.length }; }), function (n) { return plural(n, 'deal'); }));
+    c.appendChild(bars);
+    return c;
+  }
+  // compact Lead Source | Deals | GCI | Share table (stays a table on phone: four short columns fit)
+  function sourceTable(src, total) {
+    var w = el('div', 'mwrap');
+    var t = el('table', 'mtable');
+    var hr = el('tr');
+    [['Lead Source', ''], ['Deals', 'num'], ['GCI', 'num'], ['Share', 'num']].forEach(function (h) { hr.appendChild(el('th', h[1] || null, h[0])); });
+    var th = el('thead'); th.appendChild(hr); t.appendChild(th);
+    var tb = el('tbody');
+    src.concat([{ name: 'Total', deals: src.reduce(function (s, r) { return s + r.deals; }, 0), gci: total, total: true }]).forEach(function (r) {
+      var tr = el('tr', r.total ? 'total' : null);
+      tr.appendChild(el('td', null, r.name));
+      tr.appendChild(el('td', 'num', String(r.deals)));
+      tr.appendChild(el('td', 'num', usd(r.gci)));
+      tr.appendChild(el('td', 'num', total ? (r.total ? '100%' : r.share + '%') : '—'));
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb); w.appendChild(t);
+    return w;
+  }
   function production2027() {
-    var byAgent = function (d) { return !state.agent || d.agent === state.agent; };
+    var admin = isAdmin();
+    var byAgent = function (d) { return !admin || !state.agent || d.agent === state.agent; };
     var deals = datedDeals().filter(function (d) { return d.closeDate.getFullYear() === 2027 && byAgent(d); });
     var other = datedDeals().filter(function (d) { return d.closeDate.getFullYear() !== 2027 && isUpcoming(d) && byAgent(d); })
       .sort(function (a, b) { return a.closeDate - b.closeDate; });
     var v = el('div');
-    var scope = state.agent ? state.agent + ', deals closing in 2027' : 'Deals closing in 2027';
+    var scope = !admin ? 'Your deals closing in 2027' : state.agent ? state.agent + ', deals closing in 2027' : 'Deals closing in 2027';
     var gci = deals.reduce(function (s, d) { return s + d.gci; }, 0);
     var vol = deals.reduce(function (s, d) { return s + d.price; }, 0);
     var soonList = deals.concat(other).filter(isSoon);
     var soon = soonList.length, soonGci = soonList.reduce(function (s, d) { return s + d.gci; }, 0);
-    var broker = deals.filter(function (d) { return /broker/i.test(d.leadType); }).reduce(function (s, d) { return s + d.gci; }, 0);
+    var broker = deals.filter(isBroker).reduce(function (s, d) { return s + d.gci; }, 0);
     var k = el('div', 'kpis');
-    k.appendChild(tile('Total GCI', usd(gci), scope, true));
-    k.appendChild(tile('Deals', String(deals.length), 'Under contract or closed'));
-    k.appendChild(tile('Sales Volume', usdShort(vol), deals.length ? 'Avg price ' + usdShort(vol / deals.length) : ''));
-    k.appendChild(tile('Avg GCI per Deal', deals.length ? usd(gci / deals.length) : '$0', deals.length ? 'Across ' + plural(deals.length, 'deal') : 'No deals yet'));
-    k.appendChild(tile('Closing in 30 Days', String(soon), soon ? usdShort(soonGci) + ' GCI' : 'Nothing in the next 30 days'));
-    // Lead to Close (Ryan 24 Dec 2026): days from "Date Lead Was Received" to the projected closing date, averaged over
-    // the deals that have a lead date. Shown only once Code.gs sends leadDate (older rows have no lead date).
-    if ((state.data.deals || []).some(function (d) { return d.leadDate !== undefined; })) {
-      var spans = deals.map(function (d) {
-        var ld = parseDate(d.leadDate); if (!ld) return null;
-        var n = Math.round((d.closeDate - ld) / 864e5);
-        return n >= 0 && n <= 1500 ? n : null; // a lead date after the close, or years off, is a typo: leave it out
-      }).filter(function (n) { return n !== null; }).sort(function (x, y) { return x - y; });
-      var mid = spans.length ? (spans.length % 2 ? spans[(spans.length - 1) / 2] : Math.round((spans[spans.length / 2 - 1] + spans[spans.length / 2]) / 2)) : 0;
-      var avgDays = spans.length ? Math.round(spans.reduce(function (s2, n) { return s2 + n; }, 0) / spans.length) : 0;
-      var lt = tile('Avg Lead to Close', spans.length ? plural(avgDays, 'day') : 'No data yet',
-        spans.length ? 'Median ' + mid + ' · ' + plural(spans.length, 'deal') : 'No lead dates yet');
-      lt.className += ' lead';
-      lt.title = 'From the date the lead was received to the projected closing date. Only deals with a lead date on the form count.';
-      k.appendChild(lt); k.className += ' six';
+    if (admin) {
+      k.appendChild(tile('Total GCI', usd(gci), scope, true));
+      k.appendChild(tile('Deals', String(deals.length), 'Under contract or closed'));
+      k.appendChild(tile('Sales Volume', usdShort(vol), deals.length ? 'Avg price ' + usdShort(vol / deals.length) : ''));
+      k.appendChild(tile('Avg GCI per Deal', deals.length ? usd(gci / deals.length) : '$0', deals.length ? 'Across ' + plural(deals.length, 'deal') : 'No deals yet'));
+      k.appendChild(tile('Closing in 30 Days', String(soon), soon ? usdShort(soonGci) + ' GCI' : 'Nothing in the next 30 days'));
+      // shown only once Code.gs sends leadDate
+      if ((state.data.deals || []).some(function (d) { return d.leadDate !== undefined; })) { k.appendChild(leadTile(deals)); k.className += ' six'; }
+    } else {
+      var off = office();
+      var hero = tile('My GCI', usd(gci), scope, true);
+      var ot = tile('Office GCI 2027', usd(off.gci2027 || 0), 'All agents · you: ' + pct(gci, off.gci2027) + '%');
+      ot.className += ' office';
+      ot.title = 'Every ProLegacy agent’s GCI on deals closing in 2027. Other agents’ figures are not shown.';
+      if (!deals.length) { // nothing to average yet: no row of zeros
+        k.className += ' few ' + (other.length ? 'n3' : 'n2');
+        k.appendChild(hero);
+        if (other.length) k.appendChild(tile('Closing in 30 Days', String(soon), soon ? usdShort(soonGci) + ' GCI' : 'Nothing in the next 30 days'));
+        k.appendChild(ot);
+      } else {
+        k.className += ' seven';
+        var hs = el('dl', 'hero-split'), hsh = shares([gci - broker, broker]);
+        [['Self-Generated', gci - broker, hsh[0]], ['Brokerage Supplied', broker, hsh[1]]].forEach(function (p) {
+          var x = el('div');
+          x.appendChild(el('dt', null, p[0])); x.appendChild(el('dd', null, usdShort(p[1]) + ' · ' + p[2] + '%')); hs.appendChild(x);
+        });
+        hero.appendChild(hs);
+        k.appendChild(hero);
+        k.appendChild(tile('My Deals', String(deals.length), 'Under contract or closed'));
+        k.appendChild(tile('My Sales Volume', usdShort(vol), 'Avg price ' + usdShort(vol / deals.length)));
+        k.appendChild(tile('Avg GCI per Deal', usd(gci / deals.length), 'Across ' + plural(deals.length, 'deal')));
+        k.appendChild(tile('Closing in 30 Days', String(soon), soon ? usdShort(soonGci) + ' GCI' : 'Nothing in the next 30 days'));
+        k.appendChild(leadTile(deals));
+        k.appendChild(ot);
+      }
     }
     v.appendChild(k);
     if (other.length) {
       var allBefore = other.every(function (d) { return d.closeDate.getFullYear() < 2027; });
       var allAfter = other.every(function (d) { return d.closeDate.getFullYear() > 2027; });
       var cO = card(allBefore ? 'Closing Before 2027' : allAfter ? 'Closing After 2027' : 'Other Upcoming Closings',
-        (state.agent ? state.agent + ', s' : 'S') + 'ubmitted deals with a projected close outside 2027. They count in Closing in 30 Days, not in the 2027 totals.');
+        (!admin ? 'Your s' : state.agent ? state.agent + ', s' : 'S') + 'ubmitted deals with a projected close outside 2027. They count in Closing in 30 Days, not in the 2027 totals.');
       cO.className += ' card--deals';
       cO.appendChild(dealTable(other));
       v.appendChild(cO);
     }
     if (!deals.length) {
-      var c0 = card('No Deals Yet', null);
-      c0.appendChild(el('p', 'empty', state.agent ? 'No deals closing in 2027 for ' + state.agent + ' yet.' : 'No deals closing in 2027 have been submitted yet.'));
-      v.appendChild(c0);
+      if (admin) {
+        var c0 = card('No Deals Yet', null);
+        c0.appendChild(el('p', 'empty', state.agent ? 'No deals closing in 2027 for ' + state.agent + ' yet.' : 'No deals closing in 2027 have been submitted yet.'));
+        v.appendChild(c0);
+      } else {
+        var e0 = el('section', 'card emptycard');
+        e0.appendChild(svgIcon('chart', 'itile'));
+        var et = el('div', 'txt');
+        et.appendChild(el('h2', null, 'No Deals Yet'));
+        et.appendChild(el('p', null, 'Once you submit a deal closing in 2027, your GCI, lead sources and self vs brokerage split show up here.'));
+        e0.appendChild(et);
+        var eb = el('button', 'btn btn--gold btn--lg', 'Submit a Deal'); eb.type = 'button'; eb.addEventListener('click', function () { go('submit'); });
+        e0.appendChild(eb);
+        v.appendChild(e0);
+      }
       return v;
     }
-    var g1 = el('div', 'grid2');
-    if (!state.agent) {
-      var cA = card('GCI by Agent', scope + '.');
-      cA.appendChild(hbars(groupSum(deals, function (d) { return d.agent; }).map(function (r) {
-        return { name: r.name, value: r.gci, label: usdShort(r.gci), tip: [usd(r.gci), r.name, plural(r.deals, 'deal') + ' · ' + usdShort(r.volume) + ' volume'] };
-      })));
-      g1.appendChild(cA);
-    }
+    var src = groupSource(deals);
+    var cM = card('GCI by Projected Closing Month', scope + '. Uses the projected closing date on the form.');
     var months = MONTHS.map(function () { return 0; }), mdeals = MONTHS.map(function () { return 0; });
     deals.forEach(function (d) { months[d.closeDate.getMonth()] += d.gci; mdeals[d.closeDate.getMonth()] += 1; });
-    var cM = card('GCI by Projected Closing Month', scope + '. Uses the projected closing date on the form.');
     cM.appendChild(columns(months, function (i, val) { return [usd(val), MONTHS[i] + ' 2027', plural(mdeals[i], 'deal')]; }));
-    g1.appendChild(cM);
-    v.appendChild(g1);
-
-    var g2 = el('div', 'grid2');
-    var src = groupSum(deals, function (d) { return d.source; });
-    if (src.length > 8) {
-      var rest = src.slice(7).reduce(function (o, r) { o.gci += r.gci; o.deals += r.deals; o.volume += r.volume; return o; }, { name: 'Other sources', gci: 0, deals: 0, volume: 0 });
-      src = src.slice(0, 7).concat([rest]);
-    }
-    var cS = card('GCI by Lead Source', scope + '.');
-    cS.appendChild(hbars(src.map(function (r) {
-      return { name: r.name, value: r.gci, label: usdShort(r.gci), tip: [usd(r.gci), r.name, plural(r.deals, 'deal')] };
-    })));
-    g2.appendChild(cS);
-    var cP = card('How the Deals Split', scope + '.');
     var sides = ['Buyer', 'Seller', 'Dual Agency'], colors = ['s1', 's2', 's3'];
-    cP.appendChild(segbar('Deals by Side', sides.map(function (s, i) {
-      return { name: s, color: colors[i], value: deals.filter(function (d) { return d.side.toLowerCase() === s.toLowerCase(); }).length };
-    }), function (n) { return plural(n, 'deal'); }));
-    cP.appendChild(segbar('GCI by Lead Type', [
-      { name: 'Brokerage Supplied', color: colors[0], value: broker },
-      { name: 'Personal', color: colors[1], value: gci - broker }
-    ], usdShort));
-    g2.appendChild(cP);
-    v.appendChild(g2);
+    var bySide = function (s) { return deals.filter(function (d) { return d.side.toLowerCase() === s.toLowerCase(); }); };
 
-    var cT = card('Deals', scope + ', soonest closing first. Deals past their projected closing date are shown in gray.');
+    if (!admin) {
+      v.appendChild(selfVsBroker(deals, scope));
+      var cS1 = card('GCI by Lead Source', scope + '. Sources typed the same apart from capitals or spaces are grouped.');
+      var sg = el('div', 'srcgrid');
+      sg.appendChild(hbars(src.map(function (r) {
+        return { name: r.name, value: r.gci, label: usdShort(r.gci) + ' · ' + plural(r.deals, 'deal'), tip: [usd(r.gci), r.name, plural(r.deals, 'deal') + ' · ' + r.share + '% of your GCI'] };
+      }), 150));
+      sg.appendChild(sourceTable(src, gci));
+      cS1.appendChild(sg);
+      v.appendChild(cS1);
+      var gA = el('div', 'grid2');
+      gA.appendChild(cM);
+      var cP1 = card('How Your Deals Split', scope + '.');
+      cP1.appendChild(segbar('Deals by Side', sides.map(function (s, i) { return { name: s, color: colors[i], value: bySide(s).length }; }), function (n) { return plural(n, 'deal'); }));
+      cP1.appendChild(segbar('GCI by Side', sides.map(function (s, i) { return { name: s, color: colors[i], value: sum(bySide(s), 'gci') }; }), usdShort));
+      gA.appendChild(cP1);
+      v.appendChild(gA);
+    } else {
+      var g1 = el('div', 'grid2');
+      if (!state.agent) {
+        var cA = card('GCI by Agent', scope + '.');
+        cA.appendChild(hbars(groupSum(deals, function (d) { return d.agent; }).map(function (r) {
+          return { name: r.name, value: r.gci, label: usdShort(r.gci), tip: [usd(r.gci), r.name, plural(r.deals, 'deal') + ' · ' + usdShort(r.volume) + ' volume'] };
+        })));
+        g1.appendChild(cA);
+      }
+      g1.appendChild(cM);
+      v.appendChild(g1);
+      v.appendChild(selfVsBroker(deals, scope));
+      var g2 = el('div', 'grid2');
+      if (src.length > 8) {
+        var rest = src.slice(7).reduce(function (o, r) { o.gci += r.gci; o.deals += r.deals; o.volume += r.volume; return o; }, { name: 'Other sources', gci: 0, deals: 0, volume: 0 });
+        src = src.slice(0, 7).concat([rest]);
+      }
+      var cS = card('GCI by Lead Source', scope + '.');
+      cS.appendChild(hbars(src.map(function (r) {
+        return { name: r.name, value: r.gci, label: usdShort(r.gci), tip: [usd(r.gci), r.name, plural(r.deals, 'deal')] };
+      })));
+      g2.appendChild(cS);
+      var cP = card('How the Deals Split', scope + '.');
+      cP.appendChild(segbar('Deals by Side', sides.map(function (s, i) { return { name: s, color: colors[i], value: bySide(s).length }; }), function (n) { return plural(n, 'deal'); }));
+      cP.appendChild(segbar('GCI by Side', sides.map(function (s, i) { return { name: s, color: colors[i], value: sum(bySide(s), 'gci') }; }), usdShort));
+      g2.appendChild(cP);
+      v.appendChild(g2);
+    }
+
+    var cT = card(admin ? 'Deals' : 'My Deals', scope + ', soonest closing first. Deals past their projected closing date are shown in gray.');
     cT.className += ' card--deals';
     cT.appendChild(dealTable(deals));
     v.appendChild(cT);
     return v;
   }
-  // the deals table (wide screens) / deal cards (below 1200px), soonest first
+  // the deals table (wide screens) / deal cards (below 1200px), soonest first. An agent's own table has no Agent column.
   function dealTable(list) {
+    var admin = isAdmin();
     var sorted = list.slice().sort(function (a, b) { return a.closeDate - b.closeDate; });
     var rows = sorted.map(function (d) {
-      return [{ main: fmtDate(d.closeDate), sub: whenFromToday(daysFromToday(d.closeDate)) }, d.agent, d.address, d.town, d.side, usd(d.price), usd(d.gci), d.source || '', d.leadType || ''];
+      var r = [{ main: fmtDate(d.closeDate), sub: whenFromToday(daysFromToday(d.closeDate)) }, d.agent, d.address, d.town, d.side, usd(d.price), usd(d.gci), srcName(d), leadTypeName(d)];
+      if (!admin) r.splice(1, 1);
+      return r;
     });
-    return table(['Projected Close', 'Agent', 'Address', 'Town', 'Side', 'Sale Price', 'GCI', 'Lead Source', 'Lead Type'], rows, [5, 6],
+    var heads = ['Projected Close', 'Agent', 'Address', 'Town', 'Side', 'Sale Price', 'GCI', 'Lead Source', 'Lead Type'];
+    if (!admin) heads.splice(1, 1);
+    return table(heads, rows, admin ? [5, 6] : [4, 5],
       function (ri) { return daysFromToday(sorted[ri].closeDate) < 0 ? 'past' : null; },
       { mode: 'wide', card: function (ri) { return dealCard(sorted[ri]); } });
+  }
+  // 2026 for an agent: their own row on the 2026 Summary tab and the office totals, nobody else's
+  function production2026Mine() {
+    var s = state.data.summary2026, off = office();
+    var me = s && s.agents && s.agents[0];
+    var tot = s && s.total ? s.total : { deals: off.deals2026 || 0, volume: off.volume2026 || 0 };
+    var v = el('div');
+    var k = el('div', 'kpis');
+    k.appendChild(tile('My 2026 Sales Volume', usdShort(me ? me.volume : 0), me ? 'From the 2026 Summary tab' : 'No 2026 row for you on the summary', true));
+    k.appendChild(tile('My Transactions', String(me ? me.deals : 0), '2026'));
+    k.appendChild(tile('My Avg Sale Price', me && me.deals ? usdShort(me.avg || me.volume / me.deals) : '—', '2026'));
+    var t1 = tile('Office 2026 Volume', usdShort(tot.volume), 'All agents · you: ' + pct(me ? me.volume : 0, tot.volume) + '%'); t1.className += ' office'; k.appendChild(t1);
+    var t2 = tile('Office Transactions', String(tot.deals), 'All agents · you: ' + pct(me ? me.deals : 0, tot.deals) + '%'); t2.className += ' office'; k.appendChild(t2);
+    v.appendChild(k);
+    var c = card('My Share of the Office, 2026', 'Source: 2026 Summary tab. The rest of the office is shown as one total.');
+    if (!me) c.appendChild(el('p', 'empty', 'The 2026 Summary tab has no row for you. If you closed deals in 2026, ask the office to add them.'));
+    else {
+      c.appendChild(segbar('Sales Volume', [{ name: 'You', color: 's2', value: me.volume }, { name: 'Rest of the Office', color: 's3', value: Math.max(0, tot.volume - me.volume) }], usdShort));
+      c.appendChild(segbar('Transactions', [{ name: 'You', color: 's2', value: me.deals }, { name: 'Rest of the Office', color: 's3', value: Math.max(0, tot.deals - me.deals) }], function (n) { return plural(n, 'transaction'); }));
+    }
+    v.appendChild(c);
+    return v;
   }
   function production2026() {
     var s = state.data.summary2026;
@@ -1362,13 +1654,14 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   function onbRender() { if (state.tab === 'onboarding') render(); }
 
   // ---------- data calls ----------
-  function callApi(payload, done) {
-    var body = { password: state.pw };
-    for (var k in payload) body[k] = payload[k];
+  // Every request goes to Code.gs: inside Apps Script through google.script.run (fn = getPortal or portalAction),
+  // from GitHub Pages as a text/plain POST to doPost. Requests: {action:'names'}, {auth:{agent, password}} or
+  // {auth, action, ...} for onboarding changes.
+  function post(body, fn, done) {
     if (window.google && google.script && google.script.run) {
-      google.script.run.withSuccessHandler(done).withFailureHandler(function (e) { done({ ok: false, error: String(e && e.message || e) }); }).portalAction(state.pw, body);
-    } else if (window.__MOCK__) { // local preview only
-      setTimeout(function () { done(window.__MOCK__.action ? window.__MOCK__.action(body) : { ok: false, error: 'not available in the preview' }); }, 250);
+      google.script.run.withSuccessHandler(done).withFailureHandler(function (e) { done({ ok: false, error: String(e && e.message || e) }); })[fn](body);
+    } else if (window.__MOCK__ && window.__MOCK__.call) { // local preview only
+      setTimeout(function () { done(window.__MOCK__.call(body)); }, 150);
     } else {
       fetch(API, { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', cache: 'no-store', redirect: 'follow' })
         .then(function (r) { return r.json(); })
@@ -1376,13 +1669,20 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
         .catch(function () { done({ ok: false, error: 'the server did not answer. Check your connection and try again.' }); });
     }
   }
+  function callApi(payload, done) {
+    var body = { auth: state.auth };
+    for (var k in payload) body[k] = payload[k];
+    post(body, 'portalAction', done);
+  }
   function onbSave(payload, apply, after) {
     var before = JSON.stringify(onbList());
     if (apply) apply();
     onb.pending++; onb.status = 'saving'; onb.err = '';
     onbRender();
     callApi(payload, function (res) {
-      onb.pending--;
+      if (!state.data) return; // signed out while this was on its way
+      onb.pending = Math.max(0, onb.pending - 1);
+      if (signInGone(res)) return;
       if (res && res.ok && res.onboarding) {
         if (!onb.pending) state.data.onboarding = res.onboarding;
         onb.status = onb.pending ? 'saving' : 'saved';
@@ -1395,9 +1695,18 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
       onbRender();
     });
   }
+  // The server refused this tab's sign-in ({ok:false} with no error, or locked): the password was reset or the login
+  // turned off on the Logins sheet. Sign out at once instead of retrying the old password (each retry is a wrong try).
+  // A network failure or a save error ("someone else is saving") carries an error message and keeps the session.
+  function signInGone(res) {
+    if (!state.auth || !res || res.ok !== false || (res.error && !res.locked)) return false;
+    endSession(res.locked ? 'Too many tries. Wait 15 minutes or ask the office.' : 'Please sign in again.');
+    return true;
+  }
   function onbPoll() {
-    if (state.tab !== 'onboarding' || !state.pw || onb.pending || document.hidden || $('portal').hidden || !onbTemplate()) return;
+    if (state.tab !== 'onboarding' || !state.auth || onb.pending || document.hidden || $('portal').hidden || !onbTemplate()) return;
     callApi({ action: 'onbList' }, function (res) {
+      if (!state.data || signInGone(res)) return;
       if (!res || !res.ok || !res.onboarding || onb.pending) return;
       if (JSON.stringify(res.onboarding) === JSON.stringify(onbList())) return;
       state.data.onboarding = res.onboarding;
@@ -1762,43 +2071,62 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
       t === 'resources' ? viewLinks('resources', 'Resources', 'Forms, documents and brand files.', 'Resources will appear here soon.') :
       viewHome());
     fitSegLabels(box);
+    alignSrc(box);
     var cur = SECTIONS.filter(function (s) { return s.id === t; })[0] || SECTIONS[0];
     $('navcur').textContent = cur.label;
     $('navico').innerHTML = svgMarkup(cur.icon);
     var d = new Date(state.data.asOf);
+    $('me').textContent = userName();
     $('asof').textContent = 'Updated ' + d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   }
 
   // ---------- data ----------
-  function fetchData(pw, done) {
-    if (window.google && google.script && google.script.run) {
-      google.script.run.withSuccessHandler(done).withFailureHandler(function (e) { done({ ok: false, error: String(e && e.message || e) }); }).getPortal(pw);
-    } else if (window.__MOCK__) { // local preview only
-      setTimeout(function () { done(pw && pw === window.__MOCK__.previewPassword ? window.__MOCK__ : { ok: false }); }, 150);
-    } else {
-      fetch(API, { method: 'POST', body: JSON.stringify({ password: pw }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', cache: 'no-store', redirect: 'follow' })
-        .then(function (r) { return r.json(); })
-        .then(done)
-        .catch(function () { done({ ok: false, error: 'the server did not answer. Check your connection and try again.' }); });
-    }
+  function fetchData(auth, done) { post({ auth: auth }, 'getPortal', done); }
+  // the sign-in list (the only thing Code.gs answers without a login)
+  function loadNames() {
+    var sel = $('who');
+    $('namefail').hidden = true; $('namerow').hidden = false;
+    sel.textContent = ''; var o = el('option', null, 'Loading names…'); o.value = ''; sel.appendChild(o);
+    sel.disabled = true; $('go').disabled = true;
+    post({ action: 'names' }, 'getPortal', function (res) {
+      sel.textContent = '';
+      if (!res || !res.ok || !res.names) { // no typed-name fallback: show a retry instead
+        $('namerow').hidden = true; $('namefail').hidden = false; $('go').disabled = true;
+        return;
+      }
+      var o0 = el('option', null, res.names.length ? 'Choose your name' : 'No sign-ins are set up yet'); o0.value = ''; sel.appendChild(o0);
+      res.names.forEach(function (n) { var op = el('option', null, n); op.value = n; sel.appendChild(op); });
+      var last = ''; try { last = localStorage.getItem(NAME_KEY) || ''; } catch (e) {}
+      sel.value = res.names.indexOf(last) >= 0 ? last : '';
+      sel.disabled = !res.names.length; $('go').disabled = !res.names.length;
+      if (!res.names.length) $('err').textContent = 'Sign-ins are not set up yet. Ask the ProLegacy office.';
+      else if (sel.value && !$('login').hidden && !state.auth) $('pw').focus();
+    });
   }
   function showLogin(msg) {
     $('login').hidden = false; $('portal').hidden = true; $('meta').hidden = true; $('tabs').hidden = true;
     document.body.classList.remove('signed-in'); setNav(false);
     $('err').textContent = msg || '';
   }
-  function load(pw, fromSaved) {
+  function load(auth, fromSaved) {
     $('go').disabled = true; $('err').textContent = '';
     $('portal').classList.add('loading');
-    fetchData(pw, function (res) {
-      $('go').disabled = false; $('portal').classList.remove('loading');
+    fetchData(auth, function (res) {
+      $('go').disabled = !$('namefail').hidden || $('who').disabled; $('portal').classList.remove('loading');
       if (!res || !res.ok) {
         try { sessionStorage.removeItem(KEY); } catch (e) {}
-        showLogin(res && res.error ? 'Could not load the portal: ' + res.error : (fromSaved ? '' : 'That password is not right.'));
+        state.auth = null; state.data = null;
+        showLogin(res && res.locked ? 'Too many tries. Wait 15 minutes or ask the office.'
+          : res && res.error ? 'Could not load the portal: ' + res.error
+          : fromSaved ? '' : 'That name and password don’t match.');
+        if (!fromSaved) { $('pw').select(); }
         return;
       }
-      state.pw = pw; state.data = res;
-      try { sessionStorage.setItem(KEY, pw); } catch (e) {}
+      state.auth = { agent: auth.agent, password: auth.password }; state.data = res;
+      if (!isAdmin()) state.agent = '';
+      try { sessionStorage.setItem(KEY, JSON.stringify(state.auth)); } catch (e) {}
+      try { localStorage.setItem(NAME_KEY, auth.agent); } catch (e) {}
+      $('pw').value = '';
       $('login').hidden = true; $('portal').hidden = false; $('meta').hidden = false; $('tabs').hidden = false;
       document.body.classList.add('signed-in');
       render();
@@ -1812,7 +2140,13 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   document.addEventListener('click', function (e) { if ($('top').classList.contains('navopen') && !$('top').contains(e.target)) setNav(false); });
   setInterval(onbPoll, 30000); // shows other people's checklist changes while the Onboarding tab is open
   document.addEventListener('visibilitychange', function () { if (!document.hidden) onbPoll(); });
-  $('loginForm').addEventListener('submit', function (e) { e.preventDefault(); load($('pw').value, false); });
+  $('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!$('who').value) { $('err').textContent = 'Choose your name.'; $('who').focus(); return; }
+    load({ agent: $('who').value, password: $('pw').value }, false);
+  });
+  $('who').addEventListener('change', function () { $('err').textContent = ''; });
+  $('nameretry').addEventListener('click', loadNames);
   $('pwshow').addEventListener('click', function () {
     var show = $('pw').type === 'password';
     $('pw').type = show ? 'text' : 'password';
@@ -1820,18 +2154,25 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     this.setAttribute('aria-pressed', String(show));
     $('pw').focus();
   });
-  $('refresh').addEventListener('click', function () { setNav(false); load(state.pw, true); });
-  $('lock').addEventListener('click', function () {
+  $('refresh').addEventListener('click', function () { setNav(false); if (state.auth) load(state.auth, true); });
+  // Lock, or the server refusing a signed-in tab: forget the session and go back to the sign-in screen (name stays chosen)
+  function endSession(msg) {
     try { sessionStorage.removeItem(KEY); } catch (e) {}
-    state = { data: null, tab: 'home', year: '2027', agent: '', cardAgent: '', pw: '', card: null };
-    $('pw').value = ''; $('pw').type = 'password'; $('pwshow').textContent = 'Show'; $('pwshow').setAttribute('aria-pressed', 'false'); $('view').textContent = '';
-    showLogin('');
-  });
-  window.addEventListener('resize', function () { if (state.data) fitSegLabels($('view')); });
+    state = { data: null, tab: 'home', year: '2027', agent: '', auth: null };
+    onb.pending = 0; onb.status = ''; onb.err = ''; onb.form = null; onb.item = null; onb.confirmArchive = false;
+    $('pw').value = ''; $('me').textContent = ''; $('pw').type = 'password'; $('pwshow').textContent = 'Show'; $('pwshow').setAttribute('aria-pressed', 'false'); $('view').textContent = '';
+    showLogin(msg || '');
+    if ($('namefail').hidden && $('who').options.length > 1) { $('go').disabled = false; } else loadNames();
+  }
+  $('lock').addEventListener('click', function () { endSession(''); });
+  window.addEventListener('resize', function () { if (state.data) { fitSegLabels($('view')); alignSrc($('view')); } });
 
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (state.data) alignSrc($('view')); });
+  loadNames();
   var saved = null;
-  try { saved = sessionStorage.getItem(KEY); } catch (e) {}
-  if (saved) load(saved, true); else $('pw').focus();
+  try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; } // an old plain-text value is ignored
+  if (saved && typeof saved === 'object' && saved.agent && saved.password) load({ agent: String(saved.agent), password: String(saved.password) }, true);
+  else { try { sessionStorage.removeItem(KEY); } catch (e) {} }
 })();
 </script>
 </body>
