@@ -157,6 +157,14 @@ h2,h3,h4,.launch b,.lab,.tile .sub,.sechead p,.card .cap,.onb-sub{text-wrap:bala
 .seg button + button{border-left:1px solid var(--line2)}
 .seg button[aria-pressed="true"]{background:var(--black);color:#fff}
 .seg button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+/* Production sub-tabs (admins): Production | Lenders & Title */
+.subtabs{display:flex;flex-wrap:wrap;gap:0 28px;border-bottom:1px solid var(--line2);margin:0 0 26px}
+.subtabs button{position:relative;border:0;background:transparent;padding:0;min-height:44px;cursor:pointer;font:600 11.5px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+.subtabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent;transition:background .15s}
+.subtabs button:hover{color:var(--ink)}
+.subtabs button[aria-selected="true"]{color:var(--ink)}
+.subtabs button[aria-selected="true"]::after{background:var(--goldink)}
+.subtabs button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .filters label,.field label{font-size:13px;color:var(--ink2);font-weight:700}
 .filters label{display:flex;align-items:center;gap:10px}
 select,.field input[type=text]{padding:8px 12px;min-height:40px;border:1px solid var(--line2);border-radius:4px;background:#fff;font-size:14.5px}
@@ -682,8 +690,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   var SECTIONS = [
     { id: 'home', label: 'Home', icon: 'home', blurb: 'Announcements and what is coming up.' },
     { id: 'production', label: 'Production', icon: 'chart', blurb: 'GCI, deals and volume by agent, month and lead source.' },
-    // admin: true = built only for admin logins (never in an agent's menu, Home launcher, ?tab= or a stale tab)
-    { id: 'partners', label: 'Lenders & Title', icon: 'bank', admin: true, blurb: 'Loan volume by lender, Kelly Title Group, title companies and average commission by agent.' },
+    // Lenders & Title is not a menu section: it is a sub-tab inside Production, built only for admin logins (state.psub)
     { id: 'submit', label: 'Submit a Deal', icon: 'submit', blurb: 'The Transaction Submission Form. Log every deal once it is under contract.' },
     { id: 'links', label: 'Useful Links', icon: 'link', blurb: 'Office forms, MLS, mortgage tools and license logins.' },
     { id: 'onboarding', label: 'Onboarding', icon: 'list', blurb: 'Each new agent’s onboarding checklist, initialed as you go.' },
@@ -696,8 +703,10 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   var startTab = document.body.getAttribute('data-tab');
   var tabParam = (location.search.match(/[?&]tab=([a-z]+)/) || [])[1];
   if (tabParam) startTab = tabParam;
+  var startSub = startTab === 'partners' ? 'partners' : ''; // ?tab=partners opens Production > Lenders & Title (admins only)
+  if (startSub) startTab = 'production';
   if (!SECTIONS.some(function (s) { return s.id === startTab; })) startTab = 'home';
-  var state = { data: null, tab: startTab, year: '2027', agent: '', auth: null };
+  var state = { data: null, tab: startTab, year: '2027', agent: '', auth: null, psub: startSub };
   var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var MONTHS_FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -1372,10 +1381,23 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   // ---------- Production ----------
   // Admin logins (All Production) see the whole office with the agent filter, as before. Everyone else sees "My Production":
   // only their own deals (the server sends nothing else), plus the office GCI total.
+  // admins only: the sub-tabs at the top of Production (Production | Lenders & Title)
+  function prodSubtabs() {
+    var nav = el('div', 'subtabs'); nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Production views');
+    [['', 'Production'], ['partners', 'Lenders & Title']].forEach(function (o) {
+      var b = el('button', null, o[1]); b.type = 'button'; b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String((state.psub || '') === o[0]));
+      b.addEventListener('click', function () { if ((state.psub || '') === o[0]) return; state.psub = o[0]; hideTip(); render(); });
+      nav.appendChild(b);
+    });
+    return nav;
+  }
   function viewProduction() {
     var v = el('div');
     var admin = isAdmin();
-    if (!admin) state.agent = '';
+    if (!admin) { state.agent = ''; state.psub = ''; }
+    if (admin) v.appendChild(prodSubtabs());
+    if (admin && state.psub === 'partners') { v.appendChild(viewPartners()); return v; }
     v.appendChild(admin
       ? sechead('Production', 'From the Transaction Submission Form. GCI is each agent’s check before splits, as entered on the form.')
       : sechead('My Production', 'Your deals from the Transaction Submission Form. GCI is your check before splits, as entered on the form.'));
@@ -2448,6 +2470,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   }
   function go(id) {
     if (id === 'onboarding') { onb.open = null; onb.item = null; onb.form = null; onb.confirmArchive = false; } // the tab always opens the list
+    if (id === 'production') state.psub = ''; // the Production menu tab always opens the main Production view
     state.tab = id; hideTip(); setNav(false); render(); window.scrollTo(0, 0);
   }
   // phone / iPad portrait menu: one button that opens every section at once
@@ -2458,13 +2481,13 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   }
   function render() {
     var box = $('view'); box.textContent = '';
-    // a section this login may not open (Lenders & Title for an agent, from ?tab= or a stale tab) falls back to Home
+    // a section this login may not open (from ?tab= or a stale tab) falls back to Home; Lenders & Title is admins only
     if (!visibleSections().some(function (s) { return s.id === state.tab; })) state.tab = 'home';
+    if (!isAdmin()) state.psub = '';
     document.querySelectorAll('#tabs button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)); });
     var t = state.tab;
     box.appendChild(
       t === 'production' ? viewProduction() :
-      t === 'partners' ? viewPartners() :
       t === 'submit' ? viewSubmit() :
       t === 'links' ? viewUseful() :
       t === 'onboarding' ? viewOnboarding() :
@@ -2561,7 +2584,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   // Lock, or the server refusing a signed-in tab: forget the session and go back to the sign-in screen (name stays chosen)
   function endSession(msg) {
     try { sessionStorage.removeItem(KEY); } catch (e) {}
-    state = { data: null, tab: 'home', year: '2027', agent: '', auth: null };
+    state = { data: null, tab: 'home', year: '2027', agent: '', auth: null, psub: '' };
     onb.pending = 0; onb.status = ''; onb.err = ''; onb.form = null; onb.item = null; onb.confirmArchive = false;
     $('pw').value = ''; $('me').textContent = ''; $('mebadge').hidden = true; $('pw').type = 'password'; $('pwshow').textContent = 'Show'; $('pwshow').setAttribute('aria-pressed', 'false'); $('view').textContent = '';
     buildTabs();
