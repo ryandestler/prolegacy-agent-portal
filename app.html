@@ -232,6 +232,18 @@ select:focus-visible,.field input:focus-visible{outline:2px solid var(--focus);o
 .cval{font-size:11.5px;font-weight:700;margin-bottom:4px;white-space:nowrap}
 .mlabs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin-top:6px}
 .mlabs span{font-size:11.5px;color:var(--ink2);text-align:center}
+/* phones: the 12 columns are too narrow for their dollar labels, so the months become one row each */
+.mrows{display:none;list-style:none;margin:0;padding:0}
+.mrow{display:grid;grid-template-columns:2.6em minmax(0,1fr);align-items:center;gap:8px;min-height:21px}
+.mrow .mk{font-size:12.5px;color:var(--ink2)}
+.mtrack{display:flex;align-items:center;gap:8px;min-width:0}
+.mbar{height:12px;background:var(--s1);border-radius:0 3px 3px 0;flex:none}
+.mval{font-size:12.5px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mval.zero{color:var(--ink3);font-weight:400}
+@media (max-width:600px){.cols,.mlabs{display:none}.mrows{display:grid;gap:4px}}
+/* deal cards (below 1200px): passed dates and the long tail fold behind a button */
+.rt-cards .is-folded{display:none}
+.rt-fold{grid-column:1 / -1;width:100%;min-height:46px}
 
 /* tall segmented bar: 28px, 2px surface gaps, 4px corners */
 .segbar{display:flex;gap:2px;height:28px;margin:4px 0 12px}
@@ -538,6 +550,11 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
 .rolepill{display:inline-block;flex:none;font:700 9.5px/1 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--goldink);background:var(--cream);border-radius:3px;padding:4px 7px 3px;vertical-align:middle;white-space:nowrap}
 .welcome h2.has-role{text-wrap:wrap}
 .welcome h2 .rolepill{margin-left:4px;font-size:10px;position:relative;top:-5px}
+/* the agent's title from prolegacyrealty.com/about-us: under the welcome and under the name in the header */
+.welcome .role-title{font:700 11.5px/1.5 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--goldink);margin:-4px 0 14px;max-width:52ch}
+.welcome .role-title span{white-space:nowrap}
+.meta-txt #metitle{font-size:12.5px;color:var(--gold);max-width:280px}
+.meta-txt #metitle[hidden]{display:none}
 @media (max-width:899px){.me-row{justify-content:flex-start}}
 
 /* Lenders & Title (admins only): four tiles, never an orphan (hero + 3 on desktop, 2 x 2 below 900px) */
@@ -638,7 +655,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   <div class="navpanel" id="navpanel">
     <nav class="tabs" id="tabs" role="tablist" aria-label="Portal sections" hidden></nav>
     <div class="meta" id="meta" hidden>
-      <span class="meta-txt"><span class="me-row"><b id="me"></b> <span class="rolepill" id="mebadge" hidden>Admin</span></span><span id="asof"></span></span>
+      <span class="meta-txt"><span class="me-row"><b id="me"></b> <span class="rolepill" id="mebadge" hidden>Admin</span></span><span id="metitle" hidden></span><span id="asof"></span></span>
       <button class="btn" id="refresh" type="button">Refresh</button>
       <button class="btn" id="lock" type="button">Lock</button>
     </div>
@@ -880,6 +897,18 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     var labs = el('div', 'mlabs');
     MONTHS.forEach(function (m) { labs.appendChild(el('span', null, m)); });
     wrap.appendChild(labs);
+    var rows = el('ul', 'mrows');
+    values.forEach(function (v, i) {
+      var li = el('li', 'mrow');
+      li.setAttribute('aria-label', MONTHS[i] + ': ' + usd(v));
+      li.appendChild(el('span', 'mk', MONTHS[i]));
+      var tr = el('div', 'mtrack');
+      if (v > 0) { var b = el('div', 'mbar'); b.style.width = 'calc((100% - 64px) * ' + (v / max) + ')'; tr.appendChild(b); }
+      tr.appendChild(el('span', 'mval' + (v > 0 ? '' : ' zero'), v > 0 ? usdShort(v) : '—'));
+      li.appendChild(tr);
+      rows.appendChild(li);
+    });
+    wrap.appendChild(rows);
     return wrap;
   }
   // whole-number shares that add up to exactly 100 (largest remainder), so a bar never reads 36/45/18
@@ -1017,6 +1046,16 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   function visibleSections() { var a = isAdmin(); return SECTIONS.filter(function (s) { return !s.admin || a; }); }
   function userName() { return (state.data && state.data.user && state.data.user.name) || ''; }
   function firstName() { return userName().split(' ')[0]; }
+  // Titles as shown on prolegacyrealty.com/about-us. Everyone not named here is a REALTOR®-Associate there.
+  var AGENT_TITLES = {
+    'jamie kline': 'Broker / Owner',
+    'ryan destler': 'Broker-Salesperson / Partner & Co\u2011Founder'
+  };
+  function agentTitle() {
+    var n = userName().replace(/\s+/g, ' ').trim().toLowerCase();
+    if (!n) return '';
+    return AGENT_TITLES.hasOwnProperty(n) ? AGENT_TITLES[n] : 'REALTOR\u00ae-Associate';
+  }
   function office() { return (state.data && state.data.office) || { gci2027: 0, deals2027: 0, volume2026: 0, deals2026: 0 }; }
   function pct(part, whole) { return whole ? Math.round(part / whole * 100) : 0; }
   function sum(list, k) { return list.reduce(function (s, d) { return s + (d[k] || 0); }, 0); }
@@ -1269,6 +1308,12 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     var wh = el('h2', null, firstName() ? 'Welcome, ' + firstName() : 'Welcome to the Agent Portal');
     if (admin) { wh.className = 'has-role'; wh.appendChild(document.createTextNode(' ')); wh.appendChild(el('span', 'rolepill', 'Admin')); }
     wm.appendChild(wh);
+    if (agentTitle()) {
+      // each half of a two-part title stays on one line, so a narrow phone breaks it at the slash
+      var rt = el('div', 'role-title');
+      agentTitle().split(' / ').forEach(function (p, i) { if (i) rt.appendChild(document.createTextNode(' / ')); rt.appendChild(el('span', null, p)); });
+      wm.appendChild(rt);
+    }
     wm.appendChild(el('p', null, admin ? 'Production, deal submission, onboarding, training and office resources for the ProLegacy Realty team, all in one place.'
       : 'Your production, deal submission, onboarding, training and office resources, all in one place.'));
     var act = el('div', 'actions');
@@ -1664,9 +1709,32 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     });
     var heads = ['Projected Close', 'Agent', 'Address', 'Town', 'Side', 'Sale Price', 'GCI', 'Lead Source', 'Lead Type'];
     if (!admin) heads.splice(1, 1);
-    return table(heads, rows, admin ? [5, 6] : [4, 5],
+    var t = table(heads, rows, admin ? [5, 6] : [4, 5],
       function (ri) { return daysFromToday(sorted[ri].closeDate) < 0 ? 'past' : null; },
       { mode: 'wide', card: function (ri) { return dealCard(sorted[ri]); } });
+    foldDealCards(t.querySelector('.rt-cards'), sorted);
+    return t;
+  }
+  // Card view only (phone, iPad): 45 deal cards are a very long scroll. Deals whose date has passed fold behind a
+  // button at the top (opening it keeps the table's order), and upcoming deals show 10 at a time.
+  function foldDealCards(box, sorted) {
+    if (!box) return;
+    var cards = [].slice.call(box.children);
+    var nPast = 0;
+    sorted.forEach(function (d) { if (daysFromToday(d.closeDate) < 0) nPast++; });
+    function fold(list, label, where) {
+      list.forEach(function (c) { c.className += ' is-folded'; });
+      var b = el('button', 'btn btn--line rt-fold', label); b.type = 'button';
+      b.addEventListener('click', function () {
+        list.forEach(function (c) { c.className = c.className.replace(/\s*is-folded/g, ''); });
+        if (b.parentNode) b.parentNode.removeChild(b);
+        if (list[0] && list[0].focus) { list[0].setAttribute('tabindex', '-1'); list[0].focus(); }
+      });
+      if (where === 'top') box.insertBefore(b, box.firstChild); else box.appendChild(b);
+    }
+    if (nPast >= 3) fold(cards.slice(0, nPast), 'Show ' + nPast + ' Earlier Deals', 'top');
+    var up = cards.slice(nPast >= 3 ? nPast : 0);
+    if (up.length > 12) fold(up.slice(10), 'Show ' + (up.length - 10) + ' More Deals', 'end');
   }
   // 2026 for an agent: their own row on the 2026 Summary tab and the office totals, nobody else's
   function production2026Mine() {
@@ -2508,6 +2576,8 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     var d = new Date(state.data.asOf);
     $('me').textContent = userName();
     $('mebadge').hidden = !isAdmin();
+    $('metitle').textContent = agentTitle();
+    $('metitle').hidden = !agentTitle();
     $('asof').textContent = 'Updated ' + d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   }
 
@@ -2592,7 +2662,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     try { sessionStorage.removeItem(KEY); } catch (e) {}
     state = { data: null, tab: 'home', year: '2027', agent: '', auth: null, psub: '' };
     onb.pending = 0; onb.status = ''; onb.err = ''; onb.form = null; onb.item = null; onb.confirmArchive = false;
-    $('pw').value = ''; $('me').textContent = ''; $('mebadge').hidden = true; $('pw').type = 'password'; $('pwshow').textContent = 'Show'; $('pwshow').setAttribute('aria-pressed', 'false'); $('view').textContent = '';
+    $('pw').value = ''; $('me').textContent = ''; $('mebadge').hidden = true; $('metitle').textContent = ''; $('metitle').hidden = true; $('pw').type = 'password'; $('pwshow').textContent = 'Show'; $('pwshow').setAttribute('aria-pressed', 'false'); $('view').textContent = '';
     buildTabs();
     showLogin(msg || '');
     if ($('namefail').hidden && $('who').options.length > 1) { $('go').disabled = false; } else loadNames();
