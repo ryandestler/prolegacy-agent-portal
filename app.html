@@ -790,14 +790,20 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
       return m[1] + core.split('-').map(apPart).join('-') + m[3];
     }).join(' ');
   }
+  // short figure labels in AP Title Case: "3 deals" -> "3 Deals", "$1.1M sale volume · 43% of deals" -> "... Sale Volume · 43% of Deals"
+  // (non-breaking spaces are kept; words typed with capitals, money and percentages stay as they are)
+  function capLabel(s) {
+    if (s == null || s === '') return s;
+    return String(s).split(/( )/).map(function (p) { return p === ' ' ? p : apTitle(p); }).join('');
+  }
   function host(url) { var m = String(url || '').match(/^https:\/\/(?:www\.)?([^\/?#:]+)/i); return m ? m[1].toLowerCase() : ''; }
 
   // ---------- tooltip (enhances; every value is also in the labels or the table) ----------
   var tip = $('tip');
   function showTip(target, lines, ev) {
     tip.textContent = '';
-    tip.appendChild(el('b', null, lines[0]));
-    for (var i = 1; i < lines.length; i++) { tip.appendChild(el('span', null, lines[i])); tip.appendChild(document.createElement('br')); }
+    tip.appendChild(el('b', null, capLabel(lines[0])));
+    for (var i = 1; i < lines.length; i++) { tip.appendChild(el('span', null, capLabel(lines[i]))); tip.appendChild(document.createElement('br')); }
     tip.hidden = false;
     var x, y;
     if (ev && ev.clientX != null) { x = ev.clientX + 14; y = ev.clientY + 14; }
@@ -832,8 +838,8 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   function tile(label, value, sub, hero) {
     var t = el('div', 'tile' + (hero ? ' hero' : ''));
     t.appendChild(el('div', 'lab', label));
-    t.appendChild(el('div', 'val', value));
-    if (sub) t.appendChild(el('div', 'sub', sub));
+    t.appendChild(el('div', 'val', capLabel(value)));
+    if (sub) t.appendChild(el('div', 'sub', capLabel(sub)));
     return t;
   }
   function hbars(rows, room) { // room = px kept free beside the longest bar for its value label
@@ -848,7 +854,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
       var bar = el('div', 'hbar');
       bar.style.width = r.value > 0 ? 'calc((100% - ' + room + 'px) * ' + (r.value / max) + ')' : '0';
       track.appendChild(bar);
-      track.appendChild(el('span', 'hval', r.label));
+      track.appendChild(el('span', 'hval', capLabel(r.label)));
       row.appendChild(track);
       hover(row, function () { return r.tip; });
       box.appendChild(row);
@@ -910,7 +916,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     var lg = el('div', 'legend');
     shown.forEach(function (p) {
       var s = el('span'); var i = el('i', p.color === 's3' ? 'is-cream' : null); i.style.background = 'var(--' + p.color + ')'; s.appendChild(i);
-      s.appendChild(document.createTextNode(p.name + ' (' + fmt(p.value) + ')'));
+      s.appendChild(document.createTextNode(p.name + ' (' + capLabel(fmt(p.value)) + ')'));
       lg.appendChild(s);
     });
     box.appendChild(lg);
@@ -1277,7 +1283,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
       var d = el('button', 'gcell'); d.type = 'button'; d.setAttribute('aria-label', label + ': ' + value + '. ' + aria);
       d.appendChild(el('div', 'lab', label));
       var vr = el('div', 'grow'); vr.appendChild(el('div', 'val', value)); vr.appendChild(svgIcon('arrow', 'ggo')); d.appendChild(vr);
-      if (sub) d.appendChild(el('div', 'sub', sub));
+      if (sub) d.appendChild(el('div', 'sub', capLabel(sub)));
       d.addEventListener('click', onClick);
       gl.appendChild(d);
     }
@@ -1723,8 +1729,8 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   function rateRange(lo, hi) { return lo === null ? '—' : lo === hi ? pct2(lo) : pct2(lo) + '–' + pct2(hi); }
   function notAveraged(flat, missing) {
     var p = [];
-    if (flat) p.push('+' + flat + ' flat-fee deal' + (flat === 1 ? '' : 's'));
-    if (missing) p.push(missing + ' rate missing');
+    if (flat) p.push('+' + flat + ' Flat-Fee Deal' + (flat === 1 ? '' : 's'));
+    if (missing) p.push(missing + ' Rate Missing');
     return p.join(' · ');
   }
   // a compact table (stays a table on phone: short columns). heads: [[label, cls]]; rows: { cells: [...], cls }.
@@ -1754,7 +1760,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   }
   function plistRow(ul, name, value, muted) {
     var li = el('li', muted ? 'muted' : null);
-    li.appendChild(el('span', 'pn', name)); li.appendChild(el('span', 'pv', value));
+    li.appendChild(el('span', 'pn', name)); li.appendChild(el('span', 'pv', capLabel(value)));
     ul.appendChild(li);
   }
   function viewPartners() {
@@ -1847,7 +1853,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
       var c = el('article', 'dcard pa');
       var top = el('div', 'dc-top');
       var who = el('div'); who.appendChild(el('h3', null, a.name));
-      who.appendChild(el('div', 'pa-sub', plural(a.deals, 'deal') + ' · ' + usdShort(a.sale) + ' sale volume'));
+      who.appendChild(el('div', 'pa-sub', plural(a.deals, 'Deal') + ' · ' + usdShort(a.sale) + ' Sale Volume'));
       top.appendChild(who);
       var lv = el('div', 'dc-gci'); lv.appendChild(el('span', 'dc-k', 'Loan Volume')); lv.appendChild(el('b', null, usdShort(a.loan)));
       top.appendChild(lv);
@@ -1900,13 +1906,13 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     if (s.checks.length) {
       var cX = card('Check These Deals', scope + '. Fix these on the deal sheet so the figures above are complete.');
       var xrows = s.checks.map(function (x) {
-        return [x.deal.agent, [x.deal.address, x.deal.town].filter(Boolean).join(', ') || 'Address not given', fmtDate(x.deal.closeDate), x.issues.map(function (i) {
-          return i.type === 'noLoan' ? 'Lender (' + i.lender + ') but no loan amount'
+        return [x.deal.agent, [x.deal.address, x.deal.town].filter(Boolean).join(', ') || 'Address Not Given', fmtDate(x.deal.closeDate), x.issues.map(function (i) {
+          return capLabel(i.type === 'noLoan' ? 'Lender (' + i.lender + ') but no loan amount'
             : i.type === 'noLender' ? 'Loan amount ' + usd(i.loan) + ' but no lender' + (i.typed ? ' (typed “' + i.typed + '”)' : '')
             : i.type === 'loanTwo' ? 'Loan amount box has more than one amount (counted as ' + usd(i.loan) + ')'
             : i.type === 'loanHigh' ? 'Loan amount ' + usd(i.loan) + ' is more than the sale price ' + usd(i.price)
             : i.type === 'rateHigh' ? 'Commission rate ' + pct2(i.rate) + ' looks wrong'
-            : 'No commission rate';
+            : 'No commission rate');
         }).join('; ')];
       });
       cX.appendChild(table(['Agent', 'Address', 'Projected Close', 'What’s Missing'], xrows, [], null, { mode: 'narrow' }));
