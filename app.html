@@ -525,6 +525,53 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   .onb-act{flex:1 1 calc(100% - 50px)}
   .onb-activity .onb-when{margin-left:46px}
 }
+/* Admin label beside the signed-in name (header, phone menu, Home greeting): quiet, label type, gold ink on cream */
+.me-row{display:flex;align-items:center;justify-content:flex-end;gap:8px;max-width:100%}
+.rolepill{display:inline-block;flex:none;font:700 9.5px/1 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--goldink);background:var(--cream);border-radius:3px;padding:4px 7px 3px;vertical-align:middle;white-space:nowrap}
+.welcome h2.has-role{text-wrap:wrap}
+.welcome h2 .rolepill{margin-left:4px;font-size:10px;position:relative;top:-5px}
+@media (max-width:899px){.me-row{justify-content:flex-start}}
+
+/* Lenders & Title (admins only): four tiles, never an orphan (hero + 3 on desktop, 2 x 2 below 900px) */
+.kpis.four{grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr))}
+.kpis.four .tile.hero{grid-column:auto}
+@media (max-width:899px){.kpis.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.filters .lab{color:var(--ink)}
+.pnote{margin:-6px 0 20px;font-size:13.5px;color:var(--ink2);max-width:80ch}
+.kstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px;margin:0 0 20px;padding:14px 16px;border:1px solid #eadfc6;border-radius:var(--r);background:var(--tint)}
+.kstats dt{font:700 10px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.kstats dd{margin:3px 0 0;font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (min-width:1100px) and (max-width:1499px){.grid2 .kstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.kstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mtable td.rk,.mtable th.rk{width:1%;padding-right:2px;color:var(--ink2);white-space:nowrap}
+.mtable td:first-child.rk{white-space:nowrap}
+.mtable td.nm{white-space:normal;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
+.mtable tr.ng td{color:var(--ink2)}
+@media (max-width:359px){.mtable{font-size:12.5px}.mtable th,.mtable td{padding:9px 4px}}
+.mtable .vs{display:none}
+@media (max-width:480px){.mtable .vf{display:none}.mtable .vs{display:inline}.mtable th{white-space:normal;vertical-align:bottom}.mtable th.rk,.mtable td.rk{padding-left:5px}}
+.pagents{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media (min-width:700px){.pagents{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1300px){.pagents{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pa-sub{font-size:13.5px;color:var(--ink2);margin-top:2px}
+.pa-sec{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.plist{list-style:none;margin:4px 0 0;padding:0}
+.plist li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;font-size:14px;line-height:1.35}
+.plist li + li{border-top:1px solid var(--line)}
+.plist .pn{overflow-wrap:anywhere}
+.plist .pv{flex:none;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.plist li.muted,.plist li.muted .pv{color:var(--ink2);font-weight:400}
+.cm-avg{text-align:right;flex:none}
+.cm-avg b{display:block;font-size:18px;font-weight:900;line-height:1.25;margin-top:2px;font-variant-numeric:tabular-nums}
+/* admins' 8-tab bar stays on one line on small laptops / iPad landscape (900-1099px) */
+@media (min-width:900px) and (max-width:1099px){.tabs.many{margin-left:-8px}.tabs.many button{padding:15px 8px 16px;letter-spacing:.09em}.tabs.many button::after{left:8px;right:8px}}
+/* Home launcher: never one card alone on the last row (admins have 7 sections) */
+.launch button:last-child:nth-child(3n+1){grid-column:1 / -1}
+@media (max-width:1100px){.launch button:last-child:nth-child(3n+1){grid-column:auto}.launch button:last-child:nth-child(odd){grid-column:1 / -1}}
+@media (max-width:640px){.launch button:last-child:nth-child(odd){grid-column:auto}}
+/* four tiles in a row (900-1199px) or 2 x 2: labels take two lines so the numbers line up; Kelly stats likewise */
+@media (max-width:1199px){.kpis.four .tile .lab{min-height:2.6em}}
+.kstats > div{display:flex;flex-direction:column;justify-content:space-between}
 #tip{position:fixed;z-index:10;pointer-events:none;background:#101012;color:#fff;border:1px solid rgba(211,179,111,.45);border-radius:4px;padding:8px 10px;font-size:13px;line-height:1.35;max-width:260px}
 #tip b{display:block;font-size:15px}
 #tip span{color:#cfc9bc}
@@ -583,7 +630,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   <div class="navpanel" id="navpanel">
     <nav class="tabs" id="tabs" role="tablist" aria-label="Portal sections" hidden></nav>
     <div class="meta" id="meta" hidden>
-      <span class="meta-txt"><b id="me"></b><span id="asof"></span></span>
+      <span class="meta-txt"><span class="me-row"><b id="me"></b> <span class="rolepill" id="mebadge" hidden>Admin</span></span><span id="asof"></span></span>
       <button class="btn" id="refresh" type="button">Refresh</button>
       <button class="btn" id="lock" type="button">Lock</button>
     </div>
@@ -635,6 +682,8 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   var SECTIONS = [
     { id: 'home', label: 'Home', icon: 'home', blurb: 'Announcements and what is coming up.' },
     { id: 'production', label: 'Production', icon: 'chart', blurb: 'GCI, deals and volume by agent, month and lead source.' },
+    // admin: true = built only for admin logins (never in an agent's menu, Home launcher, ?tab= or a stale tab)
+    { id: 'partners', label: 'Lenders & Title', icon: 'bank', admin: true, blurb: 'Loan volume by lender, Kelly Title Group, title companies and average commission by agent.' },
     { id: 'submit', label: 'Submit a Deal', icon: 'submit', blurb: 'The Transaction Submission Form. Log every deal once it is under contract.' },
     { id: 'links', label: 'Useful Links', icon: 'link', blurb: 'Office forms, MLS, mortgage tools and license logins.' },
     { id: 'onboarding', label: 'Onboarding', icon: 'list', blurb: 'Each new agent’s onboarding checklist, initialed as you go.' },
@@ -667,6 +716,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/>',
     badge: '<circle cx="12" cy="9" r="5.5"/><path d="m8.6 13.4-1.4 7.1 4.8-2.4 4.8 2.4-1.4-7.1"/>',
     building: '<path d="M4 20.5h16M6 20.5V5a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 18 5v15.5"/><path d="M9.5 8h1M13.5 8h1M9.5 12h1M13.5 12h1M10.5 20.5v-4h3v4"/>',
+    bank: '<path d="M3.5 9 12 4.5 20.5 9"/><path d="M4 20h16M5 9.5h14M6.5 10v7M10.2 10v7M13.8 10v7M17.5 10v7M5 17.5h14"/>',
     brand: '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-1.2-1-1.5-1-2.6 0-.9.7-1.6 1.6-1.6h2.1a4 4 0 0 0 4-4c0-4-3.8-7.1-8.5-7.1z"/><path d="M7.5 12.5h.01M9 8.3h.01M13.5 7.3h.01"/>',
     arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     ext: '<path d="M7 17 17 7M9 7h8v8"/>',
@@ -948,6 +998,8 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   // Who is signed in. The server already cut the data down: an agent's answer holds only their own deals and 2026 row,
   // plus office totals (state.data.office). "All Production" logins (Jamie, Ryan) get every deal, as before.
   function isAdmin() { return !!(state.data && state.data.user && state.data.user.admin); }
+  // the sections this login may open: admin-only ones (Lenders & Title) are left out for agents everywhere
+  function visibleSections() { var a = isAdmin(); return SECTIONS.filter(function (s) { return !s.admin || a; }); }
   function userName() { return (state.data && state.data.user && state.data.user.name) || ''; }
   function firstName() { return userName().split(' ')[0]; }
   function office() { return (state.data && state.data.office) || { gci2027: 0, deals2027: 0, volume2026: 0, deals2026: 0 }; }
@@ -1035,6 +1087,152 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   function isUpcoming(d) { return daysFromToday(d.closeDate) >= 0; }
   function isSoon(d) { var n = daysFromToday(d.closeDate); return n >= 0 && n <= 30; }
 
+  // ---------- Lenders & Title: the figures (no DOM; gs/ui tests run these on their own) ----------
+  // Ryan 25 Dec 2026: admins see loan volume by lender (Loan Amount only), Kelly Title Group, title companies, who sends
+  // business where, and average commission by agent, ranked highest to lowest, for the deals closing in DEAL_YEAR.
+  var DEAL_YEAR = 2027; // the year Production and Home count
+  var KELLY_KEY = 'kelly title group', KELLY_NAME = 'Kelly Title Group';
+  // grouping key for a lender or title company: capitals, spaces, punctuation and a trailing LLC / Inc / Corp don't
+  // matter ("Rocket Mortgage, LLC" = "rocket mortgage"; "James Gallo – Opus" = "James Gallo - Opus")
+  function partyKey(s) {
+    s = String(s == null ? '' : s);
+    if (s.normalize) s = s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+    return s.toLowerCase().replace(/&/g, ' and ').replace(/['‘’`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()
+      .replace(/(?: (?:llc|l l c|inc|incorporated|corp|corporation|ltd|pllc|llp|lp))+$/, '');
+  }
+  // typed when there is nothing to name (blank, "-", "N/A", "none", "n/a coop" ...)
+  var NOT_GIVEN_RE = /^(?:|n a|na|none|nil|null|no|not applicable|not given|not sure|unknown|tbd|tba|pending|0|(?:n a |na )?co ?op|no (?:lender|loan|title|title company|mortgage))$/;
+  // typed in the Lender box when the deal has no lender: cash, seller side. Matches the WHOLE name, so real lenders with
+  // these words in them ("Cash Mortgage Co", "Liberty Cash Lending", "Listing Home Loans", "Sellers Bank") stay lenders
+  var NOT_LENDER_RE = /^(?:(?:n a |na |none )?(?:all )?cash(?: (?:buyer|buy|deal|offer|purchase|sale|only|transaction|n a|na|none|no (?:lender|loan|mortgage|financing)))*|(?:sell|seller|sellers|sale|selling|listing|list)(?: side)?(?: (?:n a|na|none|no (?:lender|loan|mortgage)))?)$/;
+  // the key lenders and title companies are grouped by: partyKey without spaces ("loanDepot" = "Loan Depot")
+  function groupKey(s) { return partyKey(s).replace(/ /g, ''); }
+  function isRealLender(name) { var k = partyKey(name); return !!k && !NOT_GIVEN_RE.test(k) && !NOT_LENDER_RE.test(k); }
+  function isKelly(name) { return /kelly\s*title/i.test(String(name || '')); }
+  function titleGiven(name) { var k = partyKey(name); return !!k && !NOT_GIVEN_RE.test(k); }
+  function typedText(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  // the spelling shown for a group: the one typed most; on a tie mixed case beats all lower case beats ALL CAPS, then A-Z
+  function bestSpelling(counts) {
+    var caseRank = function (t) { return /[a-z]/.test(t) && /[A-Z]/.test(t) ? 2 : /[a-z]/.test(t) ? 1 : 0; };
+    return Object.keys(counts).sort(function (a, b) {
+      return counts[b] - counts[a] || caseRank(b) - caseRank(a) || (a < b ? -1 : a > b ? 1 : 0);
+    })[0];
+  }
+  function byName(a, b) { return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : a.name.toLowerCase() > b.name.toLowerCase() ? 1 : 0; }
+  function avgOf(list) { return list.length ? list.reduce(function (s, x) { return s + x; }, 0) / list.length : null; }
+  /**
+   * Everything the Lenders & Title tab shows. allDeals = state.data.deals; opt = { year, closedOnly, today (Date) }.
+   * Period = projected close in opt.year (and on or before today when closedOnly). Loan volume comes ONLY from the
+   * Loan Amount; a deal counts for a lender only when its loan amount is above 0 and the Lender box names a lender.
+   */
+  function partnerStats(allDeals, opt) {
+    // one display name per lender / title company, picked from every deal so it stays the same in both periods
+    var spell = { lender: {}, title: {} };
+    allDeals.forEach(function (d) {
+      ['lender', 'title'].forEach(function (f) {
+        var typed = typedText(d[f]); if (!typed) return;
+        var k = f === 'title' && isKelly(typed) ? KELLY_KEY : groupKey(typed); if (!k) return;
+        spell[f][k] = spell[f][k] || {}; spell[f][k][typed] = (spell[f][k][typed] || 0) + 1;
+      });
+    });
+    var nameOf = function (f, k) { return f === 'title' && k === KELLY_KEY ? KELLY_NAME : apTitle(bestSpelling(spell[f][k])); };
+    var lenderOf = function (d) { var k = groupKey(d.lender); return isRealLender(d.lender) ? { key: k, name: nameOf('lender', k) } : null; };
+    var titleOf = function (d) {
+      if (isKelly(d.title)) return { key: KELLY_KEY, name: KELLY_NAME };
+      var k = groupKey(d.title); return titleGiven(d.title) ? { key: k, name: nameOf('title', k) } : null;
+    };
+    var deals = [];
+    allDeals.forEach(function (d) {
+      var c = parseDate(d.close);
+      if (!c || c.getFullYear() !== opt.year || (opt.closedOnly && c > opt.today)) return;
+      var x = {}; for (var k in d) if (d.hasOwnProperty(k)) x[k] = d[k];
+      x.closeDate = c; x.loan = +d.loan > 0 ? +d.loan : 0; x.price = +d.price || 0; x.flatFee = +d.flatFee > 0 ? +d.flatFee : 0;
+      x.rate = typeof d.rate === 'number' && isFinite(d.rate) ? d.rate : null;
+      x.agent = typedText(d.agent) || 'Agent Not Given';
+      x.lenderP = lenderOf(d); x.titleP = titleOf(d);
+      deals.push(x);
+    });
+    var financed = deals.filter(function (d) { return d.loan > 0; });
+    var loanVol = financed.reduce(function (s, d) { return s + d.loan; }, 0);
+    // group a list of deals by lender or title company (null party = not given)
+    function groupParty(list, pick, valueKey) {
+      var m = {}, none = { name: '', deals: 0, loan: 0, sale: 0, none: true };
+      list.forEach(function (d) {
+        var p = pick(d), g;
+        if (!p) g = none;
+        else g = m[p.key] = m[p.key] || { key: p.key, name: p.name, deals: 0, loan: 0, sale: 0 };
+        g.deals += 1; g.loan += d.loan; g.sale += d.price;
+      });
+      var rows = Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) {
+        return valueKey === 'loan' ? b.loan - a.loan || b.deals - a.deals || byName(a, b) : b.deals - a.deals || b.sale - a.sale || byName(a, b);
+      });
+      rows.forEach(function (r, i) { r.rank = i + 1; });
+      return { rows: rows, none: none };
+    }
+    var L = groupParty(financed, function (d) { return d.lenderP; }, 'loan');
+    var lsh = shares(L.rows.map(function (r) { return r.loan; }).concat([L.none.loan]));
+    L.rows.forEach(function (r, i) { r.share = lsh[i]; }); L.none.share = lsh[L.rows.length];
+    var T = groupParty(deals, function (d) { return d.titleP; }, 'deals');
+    var tsh = shares(T.rows.map(function (r) { return r.deals; }).concat([T.none.deals]));
+    T.rows.forEach(function (r, i) { r.share = tsh[i]; }); T.none.share = tsh[T.rows.length];
+    // Kelly Title Group: deals, sale volume, loan volume, share of the office's deals, and who sent them
+    var kd = deals.filter(function (d) { return d.titleP && d.titleP.key === KELLY_KEY; });
+    var km = {};
+    kd.forEach(function (d) { var g = km[d.agent] = km[d.agent] || { name: d.agent, deals: 0, sale: 0, loan: 0 }; g.deals += 1; g.sale += d.price; g.loan += d.loan; });
+    var kelly = {
+      deals: kd.length, sale: kd.reduce(function (s, d) { return s + d.price; }, 0), loan: kd.reduce(function (s, d) { return s + d.loan; }, 0),
+      share: deals.length ? Math.round(kd.length * 100 / deals.length) : 0,
+      agents: Object.keys(km).map(function (k) { return km[k]; }).sort(function (a, b) { return b.deals - a.deals || b.sale - a.sale || byName(a, b); })
+    };
+    // by agent: lenders (financed deals) and title companies they gave business to, and their average commission
+    var am = {};
+    deals.forEach(function (d) { (am[d.agent] = am[d.agent] || []).push(d); });
+    var agents = Object.keys(am).map(function (name) {
+      var list = am[name], fin = list.filter(function (d) { return d.loan > 0; });
+      var gl = groupParty(fin, function (d) { return d.lenderP; }, 'loan'), gt = groupParty(list, function (d) { return d.titleP; }, 'deals');
+      var rated = list.filter(function (d) { return d.rate > 0; }).map(function (d) { return d.rate; });
+      return {
+        name: name, deals: list.length, loan: fin.reduce(function (s, d) { return s + d.loan; }, 0), sale: list.reduce(function (s, d) { return s + d.price; }, 0),
+        lenders: gl.rows, lenderNone: gl.none, noLoan: list.length - fin.length, titles: gt.rows, titleNone: gt.none,
+        rates: rated, avg: avgOf(rated), low: rated.length ? Math.min.apply(null, rated) : null, high: rated.length ? Math.max.apply(null, rated) : null,
+        flat: list.filter(function (d) { return !(d.rate > 0) && d.flatFee > 0; }).length,
+        missing: list.filter(function (d) { return !(d.rate > 0) && !(d.flatFee > 0); }).length
+      };
+    });
+    agents.sort(function (a, b) { return b.loan - a.loan || b.deals - a.deals || byName(a, b); });
+    var commission = agents.slice().sort(function (a, b) {
+      // compared at the shown precision (2.20% = 2.20%), so a tie goes to more deals averaged, not to rounding noise
+      return (b.avg !== null) - (a.avg !== null) || Math.round((b.avg || 0) * 100) - Math.round((a.avg || 0) * 100) || b.rates.length - a.rates.length || byName(a, b);
+    });
+    commission.forEach(function (a, i) { a.crank = a.avg !== null ? i + 1 : null; });
+    var allRates = [];
+    deals.forEach(function (d) { if (d.rate > 0) allRates.push(d.rate); });
+    var officeComm = {
+      avg: avgOf(allRates), n: allRates.length, low: allRates.length ? Math.min.apply(null, allRates) : null, high: allRates.length ? Math.max.apply(null, allRates) : null,
+      flat: deals.filter(function (d) { return !(d.rate > 0) && d.flatFee > 0; }).length,
+      missing: deals.filter(function (d) { return !(d.rate > 0) && !(d.flatFee > 0); }).length
+    };
+    // deals to fix on the sheet: a lender with no loan amount, a loan amount with no lender, a loan amount that can't be
+    // right (two amounts in the cell, or more than the sale price), no commission rate, a rate above 10% (a typo for 2.5?)
+    var checks = [];
+    deals.forEach(function (d) {
+      var issues = [];
+      if (d.lenderP && !(d.loan > 0)) issues.push({ type: 'noLoan', lender: d.lenderP.name });
+      if (d.loan > 0 && !d.lenderP) issues.push({ type: 'noLender', loan: d.loan, typed: typedText(d.lender) });
+      if (d.loanCheck) issues.push({ type: 'loanTwo', loan: d.loan });
+      else if (d.loan > 0 && d.price > 0 && d.loan > d.price) issues.push({ type: 'loanHigh', loan: d.loan, price: d.price });
+      if (!(d.rate > 0) && !(d.flatFee > 0)) issues.push({ type: 'noRate' });
+      else if (d.rate > 10) issues.push({ type: 'rateHigh', rate: d.rate });
+      if (issues.length) checks.push({ deal: d, issues: issues });
+    });
+    checks.sort(function (a, b) { return a.deal.closeDate - b.deal.closeDate || byName({ name: a.deal.agent }, { name: b.deal.agent }); });
+    return {
+      deals: deals, financed: financed.length, noLoan: deals.length - financed.length, loanVol: loanVol,
+      lenders: L.rows, lenderNone: L.none, titles: T.rows, titleNone: T.none, kelly: kelly,
+      agents: agents, commission: commission, office: officeComm, checks: checks
+    };
+  }
+
   // ---------- Home ----------
   function viewHome() {
     var v = el('div', 'home');
@@ -1053,7 +1251,9 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     var w = el('section', 'welcome');
     var wm = el('div', 'welcome-main');
     wm.appendChild(el('div', 'eyebrow', DAYS[now.getDay()] + ', ' + MONTHS_FULL[now.getMonth()] + ' ' + now.getDate()));
-    wm.appendChild(el('h2', null, firstName() ? 'Welcome, ' + firstName() : 'Welcome to the Agent Portal'));
+    var wh = el('h2', null, firstName() ? 'Welcome, ' + firstName() : 'Welcome to the Agent Portal');
+    if (admin) { wh.className = 'has-role'; wh.appendChild(document.createTextNode(' ')); wh.appendChild(el('span', 'rolepill', 'Admin')); }
+    wm.appendChild(wh);
     wm.appendChild(el('p', null, admin ? 'Production, deal submission, onboarding, training and office resources for the ProLegacy Realty team, all in one place.'
       : 'Your production, deal submission, onboarding, training and office resources, all in one place.'));
     var act = el('div', 'actions');
@@ -1154,7 +1354,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     v.appendChild(el('h2', 'subhead', 'Portal Sections'));
     var q = el('div', 'launch');
     // Ryan 17 Dec 2026: Success Cards removed from the portal (menu, Home and login page).
-    SECTIONS.slice(1).filter(function (s) { return s.id !== 'cards'; }).forEach(function (s) {
+    visibleSections().slice(1).filter(function (s) { return s.id !== 'cards'; }).forEach(function (s) {
       var b = el('button'); b.type = 'button';
       b.appendChild(svgIcon(s.icon, 'itile'));
       var t = el('span');
@@ -1493,6 +1693,203 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
         .concat([['Total', String(tot.deals), usd(tot.volume), tot.deals ? usd(tot.volume / tot.deals) : '', '100%']]),
       [1, 2, 3, 4], function (ri) { return ri === agents.length ? 'total' : null; }, { mode: 'narrow' }));
     v.appendChild(cT);
+    return v;
+  }
+
+  // ---------- Lenders & Title (admins only) ----------
+  function pct2(n) { return n === null || n === undefined ? '—' : n.toFixed(2) + '%'; }
+  function rateRange(lo, hi) { return lo === null ? '—' : lo === hi ? pct2(lo) : pct2(lo) + '–' + pct2(hi); }
+  function notAveraged(flat, missing) {
+    var p = [];
+    if (flat) p.push('+' + flat + ' flat-fee deal' + (flat === 1 ? '' : 's'));
+    if (missing) p.push(missing + ' rate missing');
+    return p.join(' · ');
+  }
+  // a compact table (stays a table on phone: short columns). heads: [[label, cls]]; rows: { cells: [...], cls }.
+  // A number cell is money: the full figure, shortened ($1.1M) below 480px so five columns fit a 360px phone.
+  function miniTable(heads, rows) {
+    var w = el('div', 'mwrap');
+    var t = el('table', 'mtable');
+    var hr = el('tr');
+    heads.forEach(function (h) { var th = el('th', h[1] || null, h[0]); if (h[2]) th.setAttribute('aria-label', h[2]); hr.appendChild(th); });
+    var th = el('thead'); th.appendChild(hr); t.appendChild(th);
+    var tb = el('tbody');
+    rows.forEach(function (r) {
+      var tr = el('tr', r.cls || null);
+      r.cells.forEach(function (c, i) {
+        var td = el('td', heads[i][1] || null);
+        if (typeof c === 'number') { td.appendChild(el('span', 'vf', usd(c))); td.appendChild(el('span', 'vs', usdShort(c))); } // full, or $1.1M on small phones
+        else String(c).split('/').forEach(function (part, j) { // a line break may go after a "/" (the text itself is unchanged)
+          if (j) { td.appendChild(document.createTextNode('/')); td.appendChild(el('wbr')); }
+          td.appendChild(document.createTextNode(part));
+        });
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb); w.appendChild(t);
+    return w;
+  }
+  function plistRow(ul, name, value, muted) {
+    var li = el('li', muted ? 'muted' : null);
+    li.appendChild(el('span', 'pn', name)); li.appendChild(el('span', 'pv', value));
+    ul.appendChild(li);
+  }
+  function viewPartners() {
+    var v = el('div');
+    v.appendChild(sechead('Lenders & Title', 'Where the office’s deals go: lenders, title companies and each agent’s average commission, from the Transaction Submission Form. Admins only.'));
+    if (!isAdmin()) return v; // never reached: the tab is not built for agents, and agents' answers hold none of this
+    var all = state.data.deals || [];
+    var closedOnly = !!state.pclosed;
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var f = el('div', 'filters');
+    f.appendChild(el('span', 'lab', DEAL_YEAR + ' Year to Date'));
+    var seg = el('div', 'seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Which deals');
+    [['All ' + DEAL_YEAR + ' Deals', false], ['Closed So Far', true]].forEach(function (o) {
+      var b = el('button', null, o[0]); b.type = 'button'; b.setAttribute('aria-pressed', String(closedOnly === o[1]));
+      b.addEventListener('click', function () { state.pclosed = o[1]; render(); });
+      seg.appendChild(b);
+    });
+    f.appendChild(seg);
+    v.appendChild(f);
+    v.appendChild(el('p', 'pnote', 'Closing dates are the projected closing dates from the deal form. ' + (closedOnly
+      ? 'Closed So Far counts deals with a projected close of today or earlier.'
+      : 'All ' + DEAL_YEAR + ' Deals includes deals still waiting to close.')));
+    if (all.length && !all.some(function (d) { return 'loan' in d; })) { // the new Index.html is live before the new Code.gs
+      var cx = card('Lender Details Not Available Yet', null);
+      cx.appendChild(el('p', 'empty', 'The portal’s Apps Script is still on the old version, so loan amounts, lenders and title companies are not coming through. Deploy the new version of Code.gs.'));
+      v.appendChild(cx);
+      return v;
+    }
+    var s = partnerStats(all, { year: DEAL_YEAR, closedOnly: closedOnly, today: today });
+    var scope = closedOnly ? 'Deals closed so far in ' + DEAL_YEAR + ' (projected close)' : 'All deals closing in ' + DEAL_YEAR;
+    if (!s.deals.length) {
+      var c0 = card('No Deals Yet', null);
+      c0.appendChild(el('p', 'empty', closedOnly ? 'None of the ' + DEAL_YEAR + ' deals has reached its projected closing date yet. Choose All ' + DEAL_YEAR + ' Deals to see every deal.'
+        : 'No deals closing in ' + DEAL_YEAR + ' have been submitted yet.'));
+      v.appendChild(c0);
+      return v;
+    }
+
+    // tiles
+    var k = el('div', 'kpis four');
+    k.appendChild(tile('Loan Volume', usdShort(s.loanVol), scope + '. Loan Amount only.', true));
+    k.appendChild(tile('Financed Deals', String(s.financed), s.noLoan + ' cash or no loan'));
+    k.appendChild(tile('Kelly Title Group', plural(s.kelly.deals, 'deal'), usdShort(s.kelly.sale) + ' sale volume\u00a0· ' + s.kelly.share + '% of deals'));
+    k.appendChild(tile('Office Avg Commission', pct2(s.office.avg), s.office.n ? 'Across ' + plural(s.office.n, 'deal') : 'No commission rates yet'));
+    v.appendChild(k);
+
+    // Loan Volume by Lender: bars beside the ranked table (stacked below 1100px), like GCI by Lead Source
+    var cL = card('Loan Volume by Lender', scope + '. From the Loan Amount on each deal, highest first. Cash and seller-side deals have no lender; lender names typed the same apart from capitals, spaces and punctuation are grouped.');
+    if (!s.lenders.length && !s.lenderNone.deals) cL.appendChild(el('p', 'empty', 'No financed deals in this period.'));
+    else {
+      var lg = el('div', 'srcgrid');
+      lg.appendChild(hbars(s.lenders.map(function (r) {
+        return { name: r.name, value: r.loan, label: usdShort(r.loan) + ' · ' + plural(r.deals, 'deal'), tip: [usd(r.loan), r.name, plural(r.deals, 'deal') + ' · ' + r.share + '% of loan volume'] };
+      }), 150));
+      var lrows = s.lenders.map(function (r) { return { cells: [String(r.rank), r.name, String(r.deals), r.loan, r.share + '%'] }; });
+      if (s.lenderNone.deals) lrows.push({ cls: 'ng', cells: ['', 'Lender Not Given', String(s.lenderNone.deals), s.lenderNone.loan, s.lenderNone.share + '%'] });
+      lrows.push({ cls: 'total', cells: ['', 'Total', String(s.financed), s.loanVol, '100%'] });
+      lg.appendChild(miniTable([['#', 'rk', 'Rank'], ['Lender', 'nm'], ['Deals', 'num'], ['Loan Volume', 'num'], ['Share', 'num']], lrows));
+      cL.appendChild(lg);
+    }
+    v.appendChild(cL);
+
+    // Kelly Title Group + Title Companies
+    var g = el('div', 'grid2');
+    var cK = card('Kelly Title Group', scope + '. Every deal with “Kelly Title” in the Title Company box. Sale Volume is the sale price.');
+    var ks = el('dl', 'kstats');
+    [['Transactions', String(s.kelly.deals)], ['Sale Volume', usd(s.kelly.sale)], ['Loan Volume', usd(s.kelly.loan)], ['Share of Office Deals', s.kelly.share + '%']].forEach(function (p) {
+      var x = el('div'); x.appendChild(el('dt', null, p[0])); x.appendChild(el('dd', null, p[1])); ks.appendChild(x);
+    });
+    cK.appendChild(ks);
+    var kh = el('div', 'split'); kh.appendChild(el('h3', null, 'Sent By'));
+    if (!s.kelly.deals) kh.appendChild(el('p', 'empty', 'No Kelly Title Group deals in this period.'));
+    else kh.appendChild(hbars(s.kelly.agents.map(function (a) {
+      return { name: a.name, value: a.deals, label: plural(a.deals, 'deal') + ' · ' + usdShort(a.sale), tip: [plural(a.deals, 'deal'), a.name, usd(a.sale) + ' sale volume'] };
+    }), 150));
+    cK.appendChild(kh);
+    g.appendChild(cK);
+    var cT = card('Title Companies', scope + '. Ranked by transactions, then sale volume. Share is the share of the office’s deals.');
+    var trows = s.titles.map(function (r) { return { cells: [String(r.rank), r.name, String(r.deals), r.sale, r.share + '%'] }; });
+    if (s.titleNone.deals) trows.push({ cls: 'ng', cells: ['', 'Not Given', String(s.titleNone.deals), s.titleNone.sale, s.titleNone.share + '%'] });
+    trows.push({ cls: 'total', cells: ['', 'Total', String(s.deals.length), s.deals.reduce(function (t, d) { return t + d.price; }, 0), '100%'] });
+    cT.appendChild(miniTable([['#', 'rk', 'Rank'], ['Title Company', 'nm'], ['Deals', 'num'], ['Sale Volume', 'num'], ['Share', 'num']], trows));
+    g.appendChild(cT);
+    v.appendChild(g);
+
+    // By Agent: one card per agent, ranked by loan volume
+    var cA = card('By Agent', scope + '. The lenders and title companies each agent gave business to, agents ranked by loan volume.');
+    var pg = el('div', 'pagents');
+    s.agents.forEach(function (a) {
+      var c = el('article', 'dcard pa');
+      var top = el('div', 'dc-top');
+      var who = el('div'); who.appendChild(el('h3', null, a.name));
+      who.appendChild(el('div', 'pa-sub', plural(a.deals, 'deal') + ' · ' + usdShort(a.sale) + ' sale volume'));
+      top.appendChild(who);
+      var lv = el('div', 'dc-gci'); lv.appendChild(el('span', 'dc-k', 'Loan Volume')); lv.appendChild(el('b', null, usdShort(a.loan)));
+      top.appendChild(lv);
+      c.appendChild(top);
+      var sl = el('div', 'pa-sec'); sl.appendChild(el('span', 'dc-k', 'Lenders'));
+      var ul = el('ul', 'plist');
+      a.lenders.forEach(function (r) { plistRow(ul, r.name, plural(r.deals, 'deal') + ' · ' + usdShort(r.loan)); });
+      if (a.lenderNone.deals) plistRow(ul, 'Lender Not Given', plural(a.lenderNone.deals, 'deal') + ' · ' + usdShort(a.lenderNone.loan), true);
+      if (a.noLoan) plistRow(ul, 'Cash or No Loan', plural(a.noLoan, 'deal'), true);
+      sl.appendChild(ul); c.appendChild(sl);
+      var st = el('div', 'pa-sec'); st.appendChild(el('span', 'dc-k', 'Title Companies'));
+      var ut = el('ul', 'plist');
+      a.titles.forEach(function (r) { plistRow(ut, r.name, plural(r.deals, 'deal') + ' · ' + usdShort(r.sale)); });
+      if (a.titleNone.deals) plistRow(ut, 'Not Given', plural(a.titleNone.deals, 'deal') + ' · ' + usdShort(a.titleNone.sale), true);
+      st.appendChild(ut); c.appendChild(st);
+      pg.appendChild(c);
+    });
+    cA.appendChild(pg);
+    v.appendChild(cA);
+
+    // Average Commission by Agent: table on wide screens, cards below 700px
+    var cC = card('Average Commission by Agent', scope + '. A simple average of the commission rate on each deal, highest first. Flat-fee deals and deals with no rate are left out of the average.');
+    var crow = s.commission.map(function (a) {
+      return [a.crank ? String(a.crank) : '', a.name, pct2(a.avg), String(a.rates.length), rateRange(a.low, a.high), notAveraged(a.flat, a.missing)];
+    });
+    crow.push(['', 'Office Average', pct2(s.office.avg), String(s.office.n), rateRange(s.office.low, s.office.high), notAveraged(s.office.flat, s.office.missing)]);
+    cC.appendChild(table(['#', 'Agent', 'Avg Commission', 'Deals Averaged', 'Low–High', 'Not Averaged'], crow, [2, 3, 4],
+      function (ri) { return ri === s.commission.length ? 'total' : null; },
+      { mode: 'narrow', card: function (ri) {
+        var r = crow[ri], tot = ri === s.commission.length;
+        var c = el('article', 'dcard' + (tot ? ' is-total' : ''));
+        var top = el('div', 'dc-top');
+        var who = el('div'); who.appendChild(el('h3', null, r[1]));
+        if (r[0]) who.appendChild(el('div', 'pa-sub', 'Rank ' + r[0]));
+        top.appendChild(who);
+        var av = el('div', 'cm-avg'); av.appendChild(el('span', 'dc-k', 'Avg Commission')); av.appendChild(el('b', null, r[2]));
+        top.appendChild(av);
+        c.appendChild(top);
+        var dl = el('dl');
+        [['Deals Averaged', r[3]], ['Low–High', r[4]], ['Not Averaged', r[5]]].forEach(function (p) {
+          if (p[0] === 'Not Averaged' && !p[1]) return;
+          var x = el('div'); x.appendChild(el('dt', null, p[0])); x.appendChild(el('dd', null, p[1])); dl.appendChild(x);
+        });
+        c.appendChild(dl);
+        return c;
+      } }));
+    v.appendChild(cC);
+
+    // Check These Deals: what to fix on the deal sheet
+    if (s.checks.length) {
+      var cX = card('Check These Deals', scope + '. Fix these on the deal sheet so the figures above are complete.');
+      var xrows = s.checks.map(function (x) {
+        return [x.deal.agent, [x.deal.address, x.deal.town].filter(Boolean).join(', ') || 'Address not given', fmtDate(x.deal.closeDate), x.issues.map(function (i) {
+          return i.type === 'noLoan' ? 'Lender (' + i.lender + ') but no loan amount'
+            : i.type === 'noLender' ? 'Loan amount ' + usd(i.loan) + ' but no lender' + (i.typed ? ' (typed “' + i.typed + '”)' : '')
+            : i.type === 'loanTwo' ? 'Loan amount box has more than one amount (counted as ' + usd(i.loan) + ')'
+            : i.type === 'loanHigh' ? 'Loan amount ' + usd(i.loan) + ' is more than the sale price ' + usd(i.price)
+            : i.type === 'rateHigh' ? 'Commission rate ' + pct2(i.rate) + ' looks wrong'
+            : 'No commission rate';
+        }).join('; ')];
+      });
+      cX.appendChild(table(['Agent', 'Address', 'Projected Close', 'What’s Missing'], xrows, [], null, { mode: 'narrow' }));
+      v.appendChild(cX);
+    }
     return v;
   }
 
@@ -2041,7 +2438,8 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   // ---------- shell ----------
   function buildTabs() {
     var nav = $('tabs'); nav.textContent = '';
-    SECTIONS.forEach(function (s) {
+    nav.classList.toggle('many', visibleSections().length > 7); // admins: 8 tabs, tighter spacing on small laptops
+    visibleSections().forEach(function (s) {
       var b = el('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.tab = s.id;
       b.appendChild(svgIcon(s.icon, 'ti')); b.appendChild(el('span', null, s.label));
       b.addEventListener('click', function () { go(s.id); });
@@ -2059,11 +2457,14 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     $('navlab').textContent = open ? 'Close' : 'Menu';
   }
   function render() {
-    document.querySelectorAll('#tabs button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)); });
     var box = $('view'); box.textContent = '';
+    // a section this login may not open (Lenders & Title for an agent, from ?tab= or a stale tab) falls back to Home
+    if (!visibleSections().some(function (s) { return s.id === state.tab; })) state.tab = 'home';
+    document.querySelectorAll('#tabs button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)); });
     var t = state.tab;
     box.appendChild(
       t === 'production' ? viewProduction() :
+      t === 'partners' ? viewPartners() :
       t === 'submit' ? viewSubmit() :
       t === 'links' ? viewUseful() :
       t === 'onboarding' ? viewOnboarding() :
@@ -2077,6 +2478,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     $('navico').innerHTML = svgMarkup(cur.icon);
     var d = new Date(state.data.asOf);
     $('me').textContent = userName();
+    $('mebadge').hidden = !isAdmin();
     $('asof').textContent = 'Updated ' + d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   }
 
@@ -2129,6 +2531,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
       $('pw').value = '';
       $('login').hidden = true; $('portal').hidden = false; $('meta').hidden = false; $('tabs').hidden = false;
       document.body.classList.add('signed-in');
+      buildTabs(); // admins get Lenders & Title; agents never do
       render();
     });
   }
@@ -2160,7 +2563,8 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     try { sessionStorage.removeItem(KEY); } catch (e) {}
     state = { data: null, tab: 'home', year: '2027', agent: '', auth: null };
     onb.pending = 0; onb.status = ''; onb.err = ''; onb.form = null; onb.item = null; onb.confirmArchive = false;
-    $('pw').value = ''; $('me').textContent = ''; $('pw').type = 'password'; $('pwshow').textContent = 'Show'; $('pwshow').setAttribute('aria-pressed', 'false'); $('view').textContent = '';
+    $('pw').value = ''; $('me').textContent = ''; $('mebadge').hidden = true; $('pw').type = 'password'; $('pwshow').textContent = 'Show'; $('pwshow').setAttribute('aria-pressed', 'false'); $('view').textContent = '';
+    buildTabs();
     showLogin(msg || '');
     if ($('namefail').hidden && $('who').options.length > 1) { $('go').disabled = false; } else loadNames();
   }
