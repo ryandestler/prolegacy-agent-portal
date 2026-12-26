@@ -15,8 +15,8 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
-<meta name="pl-build" content="20261226-2141-d46c3cf2">
-<script>window.PL_BUILD="20261226-2141-d46c3cf2";</script>
+<meta name="pl-build" content="20261226-2218-144022e5">
+<script>window.PL_BUILD="20261226-2218-144022e5";</script>
 <meta name="robots" content="noindex, nofollow">
 <script>
 /* run mode, set on <html> before the first paint (app shell, spec 01):
@@ -1088,6 +1088,40 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
   .login-aside ul{gap:12px}
   .login-aside li{font-size:14px;padding-top:12px}
 }
+/* sign-in, 26 Dec 2026 refresh (owner: "make this look better"): softer card, rounded fields, icon list in the dark panel */
+#login{width:min(980px,calc(100% - 2 * max(var(--gutter),var(--safe-l),var(--safe-r))));grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-radius:18px;border-color:rgba(18,18,20,.08);box-shadow:0 1px 2px rgba(18,18,20,.05),0 24px 60px -32px rgba(18,18,20,.35)}
+.login-main{padding:clamp(28px,4.4vw,56px)}
+.login-main .kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--tint);letter-spacing:.14em}
+.login-main .kicker-lock{width:13px;height:13px;flex:none}
+.login-main h2{font-size:clamp(28px,2.8vw,36px);margin:16px 0 6px}
+.login-main > p{color:var(--ink2);margin-bottom:26px}
+.namerow select,.pwrow input{height:54px;border-radius:10px;border-color:#d9d4ca;background-color:#fff;transition:border-color .15s,box-shadow .15s}
+.namerow select:focus,.pwrow input:focus{border-color:var(--goldink);box-shadow:0 0 0 3px rgba(211,179,111,.35)}
+.pwshow{border-radius:8px}
+.login-go{min-height:54px;border-radius:10px;margin-top:18px}
+.login-main .help{display:flex;flex-direction:column;gap:12px;margin-top:10px;padding-top:20px;font-size:14px;color:var(--ink2)}
+.login-main .help a[href^="tel:"]{color:var(--goldink);font-weight:700;text-decoration:none;white-space:nowrap}
+.login-main .help-app a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid rgba(126,92,34,.45);border-radius:999px;color:var(--goldink);font-weight:700;text-decoration:none}
+.login-main .help-app a:hover,.login-main .help-app a:focus-visible{background:var(--tint);border-color:var(--goldink)}
+.login-aside{display:flex;flex-direction:column;padding:clamp(28px,4.4vw,56px)}
+.aside-brand{display:flex;flex-direction:column;gap:4px;padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid rgba(211,179,111,.22)}
+.aside-word{font:600 24px/1.15 var(--display);color:#fff}
+.aside-sub{font:600 11px/1.3 var(--label);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.login-aside h3{font-size:19px;margin:0 0 18px}
+.login-aside ul{gap:16px}
+.login-aside li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;align-items:start;padding-top:0;border-top:0;font-size:14.5px}
+.login-aside li svg{width:22px;height:22px;color:var(--gold);margin-top:1px}
+.login-aside li b{font:700 15px/1.35 var(--body);letter-spacing:0;text-transform:none;color:#fff;margin-bottom:2px}
+.aside-dev{margin:auto 0 0;padding-top:26px;font:600 12px/1.4 var(--label);letter-spacing:.04em;color:var(--gold)}
+@media (max-width:760px){
+  #login{grid-template-columns:minmax(0,1fr)}
+  html.pl-shell #login{border-radius:0;box-shadow:none}
+  .aside-dev{margin-top:20px;padding-top:0}
+  .login-aside ul{gap:14px}
+  .login-aside li{font-size:14px;padding-top:0}
+  .aside-brand{padding-bottom:16px;margin-bottom:18px}
+  .aside-word{font-size:21px}
+}
 /* Home */
 @media (max-width:640px){
   .welcome-main > p{display:none} /* the generic sentence: the figures move up on a phone */
@@ -1190,16 +1224,16 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
       <span class="meta-txt"><span class="me-row"><b id="me"></b> <span class="rolepill" id="mebadge" hidden>Admin</span></span><span id="metitle" hidden></span><span id="asof"></span></span>
       <button class="btn" id="refresh" type="button">Refresh</button>
       <a class="btn" id="getapp" href="https://ryandestler.github.io/prolegacy-agent-portal/?source=portal" target="_blank" rel="noopener">Get the App</a>
-      <button class="btn" id="lock" type="button">Lock</button>
+      <button class="btn" id="lock" type="button">Log Out</button>
     </div>
   </div>
 </header>
 
 <section id="login" aria-labelledby="login-h">
   <div class="login-main">
-    <div class="kicker">Agents Only</div>
+    <div class="kicker"><svg class="kicker-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Agents &amp; Staff Only</div>
     <h2 id="login-h">Sign In to the Portal</h2>
-    <p>Choose your name and enter your own password.</p>
+    <p>Choose your name and enter your own 4-digit password.</p>
     <form id="loginForm" autocomplete="off">
       <label for="who">Your Name</label>
       <div class="namerow" id="namerow">
@@ -1216,15 +1250,19 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
       <button class="btn btn--gold login-go" type="submit" id="go">Enter the Portal</button>
       <div class="err" id="err" role="alert"></div>
     </form>
-    <p class="help">Forgot your password? Ask the ProLegacy office.<span class="help-app" id="loginapp"> <a id="loginappLink" href="https://www.prolegacyrealty.com/app-sop" target="_blank" rel="noopener">Get the App on Your Phone</a></span></p>
+    <p class="help"><span class="help-pw">Forgot your password? Ask the ProLegacy office at <a href="tel:+17327901781">732.790.1781</a>.</span><span class="help-app" id="loginapp"> <a id="loginappLink" href="https://www.prolegacyrealty.com/app-sop" target="_blank" rel="noopener">Get the App on Your Phone</a></span></p>
   </div>
   <div class="login-aside">
+    <div class="aside-brand"><span class="aside-word">ProLegacy Realty</span><span class="aside-sub">Agent Portal</span></div>
     <h3>Inside the Portal</h3>
     <ul>
-      <li><b>Your Production</b>Your deals, GCI, lead sources and self vs brokerage split.</li>
-      <li><b>Submit a Deal</b>The Transaction Submission Form.</li>
-      <li><b>Onboarding, Training and Resources</b>Setup steps, videos, forms and brand files.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span><b>Your Production</b>Your deals, GCI, goal progress and average commission.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></svg><span><b>Submit a Deal</b>One short form the moment a deal goes under contract.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span><b>Your Next Closings</b>Every upcoming closing and the days to go.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg><span><b>Preferred Lenders &amp; Title</b>The partners we trust, ready to call or email.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/></svg><span><b>Training, Resources &amp; Onboarding</b>Links, documents and your setup checklist.</span></li>
     </ul>
+    <p class="aside-dev">iPhone &middot; iPad &middot; Android &middot; Computer</p>
   </div>
 </section>
 
@@ -3650,7 +3688,7 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
     var inSheet = tabbarOn() && !!state.data;
     if (inSheet && meta.parentNode !== acct) acct.appendChild(meta);
     else if (!inSheet && meta.parentNode !== panel) panel.appendChild(meta);
-    $('lock').textContent = inSheet ? 'Sign Out' : 'Lock';
+    $('lock').textContent = 'Log Out'; // 26 Dec: Ryan asked for "Log Out" (was Lock / Sign Out)
     // More has its own Get the App row. The installed app keeps the header button from 900px (no More sheet there): it opens
     // the install sheet titled Install on Another Device. The native (store) app never shows it.
     $('getapp').hidden = inSheet || MODE.native;
