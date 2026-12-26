@@ -3,8 +3,39 @@
 <head>
 <meta charset="utf-8">
 <title>ProLegacy Realty | Agent Portal</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#101012">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ProLegacy">
+<meta name="application-name" content="ProLegacy">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<meta name="pl-build" content="20261226-1347-1de199fe">
+<script>window.PL_BUILD="20261226-1347-1de199fe";</script>
 <meta name="robots" content="noindex, nofollow">
+<script>
+/* run mode, set on <html> before the first paint (app shell, spec 01):
+   pl-frame = inside an iframe (the Lofty page, or Apps Script's own sandbox frame): no tab bar, splash, pull to refresh or service worker
+   pl-shell = the page on its own (a browser tab or the installed app); pl-standalone = opened from the home screen
+   pl-native = the store app's WebView (later); pl-splash = show the short splash on this launch (installed app, once per launch) */
+(function () {
+  var d = document.documentElement, c = [], q = location.search, framed = false, sa = false, sp = null;
+  try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  try { sa = !!(window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches)); } catch (e) {}
+  if (navigator.standalone === true || /[?&]display=standalone(&|$)/.test(q)) sa = true;
+  if (framed) c.push('pl-frame'); else c.push('pl-shell');
+  if (sa && !framed) c.push('pl-standalone');
+  if (!framed && (window.ReactNativeWebView || /[?&]source=(ios|android)-app(&|$)/.test(q))) c.push('pl-native');
+  try { sp = sessionStorage.getItem('pl_splashed'); } catch (e) {}
+  if (sa && !framed && !sp && !/[?&]nosplash(&|$)/.test(q)) c.push('pl-splash');
+  d.className += (d.className ? ' ' : '') + c.join(' ');
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Montserrat:wght@600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -27,8 +58,15 @@
   --shadow:none;
   /* side gutter = the prolegacyrealty.com header's (logo 50px in on desktop), so the portal lines up with the site header */
   --gutter:max(50px,calc((100% - 2260px) / 2));
+  /* design pass 25 Dec 2026 (spec 02 section 5): one spacing and type scale. New and touched rules use these. */
+  --sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:20px;--sp6:24px;--sp8:32px;--sp10:40px;--sp12:48px;
+  --gap:16px;   /* between cards and tiles (12px on phones) */
+  --pad:24px;   /* card padding (18px on phones) */
+  --t-label:11px; --t-cap:13.5px; --t-body:15px; --t-lead:16px; --t-card:20px; --t-card-sm:18px;
 }
 @media (max-width:1023px){:root{--gutter:15px}}
+@media (max-width:760px){:root{--pad:18px}}
+@media (max-width:640px){:root{--gap:12px}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--page);color:var(--ink);font:15px/1.55 var(--font);-webkit-text-size-adjust:100%}
 button,select,input{font:inherit;color:inherit}
@@ -38,7 +76,7 @@ svg{display:block}
 /* ---------- header ---------- */
 /* desktop: brand + Updated/Refresh/Lock on one row, section tabs under it (a grid, so #meta can live inside the
    phone menu panel in the markup and still sit top right here) */
-.top{background:var(--black);color:#f4f1ea;padding:22px var(--gutter);border-bottom:1px solid rgba(211,179,111,.28);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand meta" "nav nav";align-items:center;column-gap:24px}
+.top{background:var(--black);color:#f4f1ea;padding:calc(22px + var(--safe-t)) max(var(--gutter),var(--safe-r)) 22px max(var(--gutter),var(--safe-l));border-bottom:1px solid rgba(211,179,111,.28);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand meta" "nav nav";align-items:center;column-gap:24px}
 body.signed-in .top{padding-bottom:0}
 .top .bar{grid-area:brand;display:flex;align-items:center;min-height:44px}
 .navpanel{display:contents}
@@ -46,8 +84,11 @@ body.signed-in .top{padding-bottom:0}
 .brand-name{font:600 25px/1.1 var(--display);color:#fff;white-space:nowrap}
 .brand-sep{width:1px;height:28px;background:rgba(211,179,111,.55);flex:none}
 .brand-sub{font:600 11px/1 var(--label);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
-.top .meta{grid-area:meta;display:flex;align-items:center;gap:10px;font-size:13px;color:#bdb6a8}
-.top .meta .btn{white-space:nowrap}
+/* #meta (name, Updated, Refresh, Get the App, Lock): top right on desktop, in the phone menu panel in Frame mode, and in the
+   More sheet when the app's bottom tab bar shows. Base look here; placement under .top */
+.meta{display:flex;align-items:center;gap:10px;font-size:13px;color:#bdb6a8}
+.top .meta{grid-area:meta}
+.meta .btn{white-space:nowrap}
 .meta-txt{display:flex;flex-direction:column;align-items:flex-end;line-height:1.3;text-align:right}
 .meta-txt b{color:#fff;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
 .meta-txt #asof{font-size:12.5px}
@@ -80,7 +121,7 @@ body.signed-in .top{padding-bottom:0}
    so the brand row scrolls away and the section bar stays pinned while agents scroll long pages. The menu panel
    holds every section plus Updated / Refresh / Lock. */
 @media (max-width:899px){
-  .top{display:block;padding:10px var(--gutter)}
+  .top{display:block;padding:calc(10px + var(--safe-t)) max(var(--gutter),var(--safe-r)) 10px max(var(--gutter),var(--safe-l))}
   body.signed-in .top{position:sticky;top:-46px;z-index:20;padding-bottom:10px}
   .top .bar{height:36px;min-height:0;flex-wrap:nowrap}
   body.signed-in .navtoggle{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;margin-top:10px;padding:0 14px;border:1px solid rgba(211,179,111,.45);border-radius:4px;background:var(--black2);color:#fff;cursor:pointer;text-align:left}
@@ -100,30 +141,32 @@ body.signed-in .top{padding-bottom:0}
   .tabs button[aria-selected="true"]{background:rgba(211,179,111,.14);border-color:rgba(211,179,111,.6);color:#fff}
   .tabs .ti{display:inline-flex;color:var(--gold);flex:none}
   .tabs .ti svg{width:20px;height:20px}
-  .top .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 6px;margin-top:10px;padding-top:12px;border-top:1px solid rgba(211,179,111,.2)}
-  .top .meta .meta-txt{grid-column:1 / -1;align-items:flex-start;text-align:left}
+  .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 6px;margin-top:10px;padding-top:12px;border-top:1px solid rgba(211,179,111,.2)}
+  .meta .meta-txt{grid-column:1 / -1;align-items:flex-start;text-align:left}
   .meta-txt b{max-width:100%}
-  .top .meta .btn{min-height:46px}
+  .meta .btn{min-height:46px}
+  .meta #getapp{grid-column:1 / -1;order:3}
   .btn{min-height:44px}
   /* headings scrolled into view never end up under the pinned section bar */
   body.signed-in #view *{scroll-margin-top:84px}
 }
-@media (min-width:600px) and (max-width:899px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.top .meta{grid-template-columns:minmax(0,1fr) auto auto;align-items:center}.top .meta .meta-txt{grid-column:auto}.top .meta .btn{min-width:120px}}
-@media (max-width:420px){.brand{gap:11px}.brand-name{font-size:21px}.brand-sep{height:24px}.brand-sub{font-size:10px;letter-spacing:.2em}}
+@media (min-width:600px) and (max-width:899px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.meta{grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center}.meta .meta-txt{grid-column:auto}.meta .btn{min-width:120px}.meta #getapp{grid-column:auto;order:0}}
+@media (max-width:420px){.brand{gap:11px}.brand-name{font-size:21px}.brand-sep{height:24px}.brand-sub{font-size:11px;letter-spacing:.16em}}
+@media (max-width:374px){.brand{gap:9px}.brand-name{font-size:19.5px}.brand-sub{letter-spacing:.12em}}
 
 /* ---------- page ---------- */
-.wrap{margin:0;padding:32px var(--gutter) 56px}
+.wrap{margin:0;padding:32px max(var(--gutter),var(--safe-r)) 56px max(var(--gutter),var(--safe-l))}
 .sechead{margin:0 0 22px}
 .sechead h2{font:600 clamp(27px,2.4vw,33px)/1.15 var(--display);margin:0}
 .sechead p{margin:6px 0 0;color:var(--ink2);font-size:15.5px;max-width:72ch}
 h2,h3,h4,.launch b,.lab,.tile .sub,.sechead p,.card .cap,.onb-sub{text-wrap:balance}
 .onb-row span,.news p,.rcard p{text-wrap:pretty}
-.eyebrow,.lab{font:700 10.5px/1.3 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.eyebrow,.lab{font:700 var(--t-label)/1.3 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
 .eyebrow{color:var(--goldink);font-size:11px;letter-spacing:.2em}
 .subhead{font:600 22px/1.2 var(--display);margin:36px 0 16px}
 
 /* login */
-#login{width:min(900px,calc(100% - 2 * var(--gutter)));margin:clamp(24px,7vh,72px) auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+#login{width:min(900px,calc(100% - 2 * max(var(--gutter),var(--safe-l),var(--safe-r))));margin:clamp(24px,7vh,72px) auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .login-main{padding:clamp(28px,4vw,52px)}
 .login-main .kicker{font:700 11px/1.3 var(--label);letter-spacing:.2em;text-transform:uppercase;color:var(--goldink)}
 .login-main h2{font:600 clamp(26px,2.6vw,32px)/1.2 var(--display);margin:10px 0 8px}
@@ -149,6 +192,20 @@ h2,h3,h4,.launch b,.lab,.tile .sub,.sechead p,.card .cap,.onb-sub{text-wrap:bala
 .login-aside li:first-child{border-top:0;padding-top:0}
 .login-aside li b{display:block;color:var(--gold);font:600 11px/1.4 var(--label);letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px}
 @media (max-width:760px){#login{grid-template-columns:1fr}.login-aside ul{gap:14px}}
+/* Keep Me Signed In: a 44px tap target with a 22px box drawn inside it (native box in forced-colors mode) */
+.login-main label.keep{display:flex;align-items:center;gap:2px;min-height:44px;margin:10px 0 0;font-size:14.5px;font-weight:700;line-height:1.3;color:var(--ink);cursor:pointer}
+.keep input{-webkit-appearance:none;appearance:none;flex:none;width:44px;height:44px;margin:0 0 0 -11px;border:0;border-radius:6px;cursor:pointer;
+  background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect x='1' y='1' width='20' height='20' rx='3' fill='%23fff' stroke='%237a7366' stroke-width='2'/%3E%3C/svg%3E") center/22px 22px no-repeat}
+.keep input:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' rx='4' fill='%237E5C22'/%3E%3Cpath d='M5.5 11.5l3.6 3.6 7.4-8' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.keep input:focus-visible{outline:2px solid var(--focus);outline-offset:-6px}
+@media (forced-colors:active){.keep input{-webkit-appearance:auto;appearance:auto;width:22px;height:22px;margin:11px 11px 11px 0;background:none}}
+.login-main .keephint{margin:-4px 0 0 35px;font-size:13.5px;line-height:1.45}
+/* could not reach the server while opening a kept sign-in (spec 01 owns the full offline / splash behaviour) */
+.offline{width:min(560px,calc(100% - 2 * var(--gutter)));margin:clamp(24px,10vh,96px) auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,4vw,40px);text-align:left}
+.offline h2{font:600 clamp(26px,2.6vw,32px)/1.2 var(--display);margin:8px 0}
+.offline p{color:var(--ink2);margin:0 0 22px}
+/* read by screen readers, never seen; full width + 1px tall (not 1px wide), so its text never counts as sideways overflow */
+.sr-only{position:absolute!important;left:0;top:0;width:100%;height:1px;padding:0;margin:-1px 0 0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:normal;border:0;pointer-events:none}
 
 /* filters: one row above everything they scope */
 .filters{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:20px}
@@ -171,7 +228,7 @@ select,.field input[type=text]{padding:8px 12px;min-height:40px;border:1px solid
 select:focus-visible,.field input:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
 
 /* KPI row */
-.kpis{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:var(--gap);margin-bottom:var(--gap)}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow)}
 @media (min-width:900px) and (max-width:1199px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.kpis .tile.hero{grid-column:1 / -1}}
 /* six tiles (with Lead to Close): hero + 5 on wide screens; hero spans 3 of 4 on small desktops; Lead to Close spans the row on phone/iPad */
@@ -186,7 +243,7 @@ select:focus-visible,.field input:focus-visible{outline:2px solid var(--focus);o
 .hero-split{margin:auto 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);display:grid;gap:7px}
 .kpis.seven .tile.hero .sub{margin-bottom:16px}
 .hero-split div{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.hero-split dt{font:700 10px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase;color:#cfc9bc}
+.hero-split dt{font:700 11px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase;color:#cfc9bc}
 .hero-split dd{margin:0;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media (max-width:899px){.kpis.seven{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis.seven .tile.hero{grid-row:auto;grid-column:1 / -1}.kpis.seven .tile.hero .sub{margin-bottom:0}.hero-split{display:none}}
 /* an agent with no 2027 deals: My GCI and Office GCI 2027 (plus Closing in 30 Days if a deal closes outside 2027) */
@@ -203,11 +260,11 @@ select:focus-visible,.field input:focus-visible{outline:2px solid var(--focus);o
 .tile.hero .val{font-size:clamp(36px,3.8vw,50px);margin-top:8px}
 
 /* cards */
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:16px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-bottom:var(--gap)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--pad);margin-bottom:var(--gap);box-shadow:var(--shadow)}
 .grid2 > .card{margin-bottom:0}
-.card h2{font:600 19px/1.25 var(--display);margin:0}
-.card .cap{font-size:13px;color:var(--ink2);margin:4px 0 18px}
+.card h2{font:600 var(--t-card)/1.25 var(--display);margin:0}
+.card .cap{font-size:var(--t-cap);color:var(--ink2);margin:4px 0 20px}
 .cardhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin-bottom:6px;min-height:44px}
 .empty{color:var(--ink2);font-size:14.5px;padding:10px 0;margin:0}
 .textlink{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:10px 0;min-height:44px;color:var(--goldink);font:700 11px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;text-decoration:none}
@@ -268,7 +325,7 @@ select:focus-visible,.field input:focus-visible{outline:2px solid var(--focus);o
 .svb-share{font-size:13px;color:var(--ink2);margin-top:2px}
 .svb-p dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line2)}
 .svb-p dl > div{display:flex;flex-direction:column;justify-content:space-between}
-.svb-p dt{font:700 10px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.svb-p dt{font:700 11px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
 .svb-p dd{margin:3px 0 0;font-size:15px;font-weight:900;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .svb-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
 .svb-bars .split + .split{margin-top:0}
@@ -290,12 +347,12 @@ select:focus-visible,.field input:focus-visible{outline:2px solid var(--focus);o
 @media (max-width:640px){.emptycard .btn{flex:1 1 100%}}
 
 /* table (desktop) + cards (phone / iPad) from the same rows */
-.tablewrap{max-height:620px;overflow:auto;border:1px solid var(--line);border-radius:var(--r)}
+.tablewrap{max-height:min(620px,70vh);overflow:auto;border:1px solid var(--line);border-radius:var(--r)}
 table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
 th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 td{white-space:normal}
 td:first-child,td.num{white-space:nowrap}
-th{position:sticky;top:0;background:#F6F2E9;font:700 10.5px/1.3 var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);z-index:1;white-space:nowrap}
+th{position:sticky;top:0;background:#F6F2E9;font:700 11px/1.3 var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);z-index:1;white-space:nowrap}
 tbody tr:hover td{background:#FCFAF5}
 tbody tr:last-child td{border-bottom:0}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
@@ -312,13 +369,13 @@ tr.total td{font-weight:900;background:var(--tint)}
 .dcard.is-total{background:var(--tint)}
 .dcard-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}
 .dcard-date{font-weight:900;font-size:14px}
-.pill{font:700 10px/1 var(--label);letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:999px;background:var(--cream);color:var(--goldink);white-space:nowrap}
+.pill{font:700 11px/1 var(--label);letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--cream);color:var(--goldink);white-space:nowrap}
 .pill--past{background:#EFEDE8;color:var(--ink2)}
 .dcard-addr{font-size:16.5px;font-weight:700;line-height:1.3;margin-top:8px}
 .dcard-town{font-size:14px;color:var(--ink2)}
 .dcard h3{font-size:16.5px;font-weight:900;margin:0}
 .dcard dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
-.dcard dt{font:700 10px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.dcard dt{font:700 11px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
 .dcard dd{margin:3px 0 0;font-size:14.5px;overflow-wrap:anywhere}
 .dcard dd.num{font-weight:900;font-variant-numeric:tabular-nums}
 /* deal card (Production, below 1200px): address + GCI, date row, labelled 2 x 2 grid */
@@ -326,7 +383,7 @@ tr.total td{font-weight:900;background:var(--tint)}
 .dc-addr{font-weight:700;font-size:16.5px;line-height:1.3}
 .dc-town{font-size:13.5px;color:var(--ink2);margin-top:2px}
 .dc-gci{text-align:right;flex:none}
-.dc-k{display:block;font:700 10px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--goldink)}
+.dc-k{display:block;font:700 11px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--goldink)}
 .dc-gci b{display:block;font-size:18px;font-weight:900;line-height:1.25;margin-top:2px;font-variant-numeric:tabular-nums}
 .dc-when{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:14px 0 12px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px}
 .dc-cal{color:var(--goldink);flex:none}
@@ -337,7 +394,7 @@ tr.total td{font-weight:900;background:var(--tint)}
 .dcard.past .dc-gci b,.dcard.past .dc-when b{color:var(--ink2)}
 
 /* ---------- home ---------- */
-.welcome{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);margin-bottom:16px}
+.welcome{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);margin-bottom:var(--gap)}
 .welcome-main{padding:clamp(24px,3vw,44px)}
 .welcome h2{font:600 clamp(29px,3vw,42px)/1.12 var(--display);margin:12px 0 12px}
 .welcome p{color:var(--ink2);font-size:16px;max-width:52ch;margin:0 0 24px}
@@ -353,14 +410,14 @@ tr.total td{font-weight:900;background:var(--tint)}
 .gcell:hover .ggo,.gcell:focus-visible .ggo{color:var(--goldink);transform:translateX(2px)}
 .glance .val{font-size:clamp(24px,2.3vw,32px);font-weight:900;line-height:1.15;margin-top:8px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .glance .sub{font-size:13px;color:var(--ink2);margin-top:4px}
-.home-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.home-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--gap);align-items:start}
 .home-row > .card{margin-bottom:0}
 .news{display:grid}
 .news article{display:grid;grid-template-columns:58px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--line)}
 .news article:first-child{border-top:0;padding-top:12px}
 .news article:last-child{padding-bottom:4px}
 .ndate{text-align:center;border:1px solid var(--line);border-radius:6px;padding:7px 0 8px;background:var(--tint);align-self:start}
-.ndate .m{display:block;font:700 10px/1.2 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--goldink)}
+.ndate .m{display:block;font:700 11px/1.2 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--goldink)}
 .ndate .d{display:block;font:600 25px/1.05 var(--display);font-variant-numeric:lining-nums;margin-top:2px}
 .news h3{font:700 17px/1.35 var(--font);margin:0}
 .news h3 a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(126,92,34,.45);text-underline-offset:3px}
@@ -374,11 +431,11 @@ tr.total td{font-weight:900;background:var(--tint)}
 .upc .ud span{display:block;font-size:12.5px;color:var(--ink2);white-space:nowrap}
 .upc .ua b{display:block;font-size:15px;font-weight:700;line-height:1.35}
 .upc .ua span{display:block;font-size:13px;color:var(--ink2)}
-.launch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.launch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
 .launch button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s}
 .launch button:hover,.launch button:focus-visible{border-color:var(--gold);outline:none}
 .launch button:focus-visible{box-shadow:inset 0 0 0 1px var(--gold)}
-.launch b{display:block;font:600 18.5px/1.25 var(--display)}
+.launch b{display:block;font:600 var(--t-card-sm)/1.25 var(--display)}
 .launch span.lb{display:block;font-size:14px;color:var(--ink2);margin-top:4px}
 .launch .go{color:#a9a294;transition:color .15s,transform .15s;margin-top:2px}
 .launch .go svg{width:18px;height:18px}
@@ -389,10 +446,10 @@ tr.total td{font-weight:900;background:var(--tint)}
 .itile--sm svg{width:19px;height:19px}
 
 /* link rows (Useful Links, Onboarding Documents) */
-.ugrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.ugrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start}
 .ugrid > .card{margin-bottom:0}
 .ghead{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:4px}
-.ghead h2,.ghead h3{font:600 19px/1.25 var(--display);margin:0;flex:1}
+.ghead h2,.ghead h3{font:600 var(--t-card)/1.25 var(--display);margin:0;flex:1}
 .gcap{margin:12px 0 2px!important}
 .ghead .lab{white-space:nowrap}
 .lrows{list-style:none;margin:0;padding:0}
@@ -400,7 +457,7 @@ tr.total td{font-weight:900;background:var(--tint)}
 .lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:11px 10px;margin:0 -10px;border-radius:6px;color:var(--ink);text-decoration:none;min-height:60px;transition:background .15s}
 .lrow:hover,.lrow:focus-visible{background:var(--tint);outline:none}
 .lrow:focus-visible{box-shadow:inset 0 0 0 2px var(--goldink)}
-.lrow-t b{display:block;font-size:15.5px;font-weight:700;line-height:1.3}
+.lrow-t b{display:block;font-size:15px;font-weight:700;line-height:1.3}
 .lrow-t small{display:block;font-size:13px;color:var(--ink2)}
 .lrow .go{color:#a9a294;transition:color .15s}
 .lrow .go svg{width:18px;height:18px}
@@ -418,25 +475,26 @@ tr.total td{font-weight:900;background:var(--tint)}
 .quick{margin-top:16px}
 
 /* resource cards (Training, Resources) */
-.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(190px,calc((100% - 32px) / 3))),1fr));gap:16px}
-.rcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;color:var(--ink);text-decoration:none;box-shadow:var(--shadow);min-height:196px;transition:border-color .15s}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(190px,calc((100% - 32px) / 3))),1fr));gap:var(--gap)}
+@media (min-width:1100px){.rgrid{grid-template-columns:repeat(auto-fill,minmax(max(300px,calc((100% - 32px) / 3)),1fr))}} /* 3 across; one or two cards keep a third each */
+.rcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:var(--pad);color:var(--ink);text-decoration:none;box-shadow:var(--shadow);min-height:180px;transition:border-color .15s}
 a.rcard:hover,a.rcard:focus-visible{border-color:var(--gold);outline:none}
 a.rcard:focus-visible{box-shadow:inset 0 0 0 1px var(--gold)}
 .rcard .itile{margin-bottom:18px}
-.rcard h3{font:600 18.5px/1.3 var(--display);margin:0}
+.rcard h3{font:600 var(--t-card-sm)/1.3 var(--display);margin:0}
 .rcard p{font-size:14.5px;color:var(--ink2);margin:6px 0 0}
 .rfoot{margin-top:auto;padding-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.rfoot small{font-size:12.5px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rfoot .act{display:inline-flex;align-items:center;gap:6px;font:700 11px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--goldink);white-space:nowrap}
+.rfoot small{min-width:0;font-size:12.5px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rfoot .act{flex:none;display:inline-flex;align-items:center;gap:6px;font:700 11px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--goldink);white-space:nowrap}
 .rfoot .act svg{width:15px;height:15px;transition:transform .15s}
 a.rcard:hover .act svg{transform:translate(1px,-1px)}
 
 /* submit */
-.subbar{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;margin-bottom:16px;box-shadow:var(--shadow)}
+.subbar{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;margin-bottom:var(--gap);box-shadow:var(--shadow)}
 .subbar .txt{flex:1 1 320px}
 .subbar .txt b{display:block;font-size:16px}
 .subbar .txt span{display:block;font-size:14px;color:var(--ink2)}
-.formframe{width:100%;height:2200px;border:1px solid var(--line);border-radius:var(--r);background:#fff;display:block}
+.formframe{width:100%;height:2200px;border:1px solid var(--line);border-radius:var(--r);background:var(--tint);display:block}
 
 /* success cards (kept for the Success Cards code path) */
 .check{display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px}
@@ -462,7 +520,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
 .onb-row b{display:block;font:600 18px/1.25 var(--display)}
 .onb-row span{display:block;font-size:13px;color:var(--ink2)}
 .onb-row .onb-next span:last-child{color:var(--ink);font-weight:700}
-.onb-k{font:700 10px/1.3 var(--label)!important;letter-spacing:.14em;text-transform:uppercase;color:var(--goldink)!important;margin-bottom:3px}
+.onb-k{font:700 11px/1.3 var(--label)!important;letter-spacing:.14em;text-transform:uppercase;color:var(--goldink)!important;margin-bottom:3px}
 .prog{height:8px;background:#efebe2;border-radius:4px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--gold);border-radius:4px;transition:width .3s}
 .prog--dark{background:rgba(255,255,255,.14)}
@@ -497,7 +555,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
 .onb-groups.multi{display:flex;flex-direction:column}
 .onb-col{display:contents}
 @media (min-width:900px){.onb-groups.multi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;align-items:start}.onb-col{display:block}}
-.onb-group h4{margin:18px 0 2px;font:700 10.5px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.onb-group h4{margin:18px 0 2px;font:700 11px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 .onb-items{list-style:none;margin:0;padding:0}
 .onb-li{border-bottom:1px solid var(--line)}
 /* a rule under every item, except the last one in the section (or, in two columns, in each column) */
@@ -525,7 +583,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
 .onb-err{color:#b3261e;font-size:13px;font-weight:700}
 .onb-by{font-size:14px;flex:1 1 220px}
 .onb-pathhint{margin:14px 0 0;padding:8px 12px;background:var(--tint);border-left:2px solid var(--gold);border-radius:0 4px 4px 0}
-.onb-cost{display:inline-block;margin:12px 0 6px;border:1px solid var(--gold);color:var(--goldink);border-radius:4px;padding:5px 12px;font:700 10.5px/1.3 var(--label);letter-spacing:.12em;text-transform:uppercase}
+.onb-cost{display:inline-block;margin:12px 0 6px;border:1px solid var(--gold);color:var(--goldink);border-radius:4px;padding:5px 12px;font:700 11px/1.3 var(--label);letter-spacing:.12em;text-transform:uppercase}
 .onb-activity{list-style:none;margin:6px 0 0;padding:0}
 .onb-activity li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .onb-activity li:last-child{border-bottom:0}
@@ -547,9 +605,9 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
 }
 /* Admin label beside the signed-in name (header, phone menu, Home greeting): quiet, label type, gold ink on cream */
 .me-row{display:flex;align-items:center;justify-content:flex-end;gap:8px;max-width:100%}
-.rolepill{display:inline-block;flex:none;font:700 9.5px/1 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--goldink);background:var(--cream);border-radius:3px;padding:4px 7px 3px;vertical-align:middle;white-space:nowrap}
+.rolepill{display:inline-block;flex:none;font:700 11px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--goldink);background:var(--cream);border-radius:3px;padding:4px 7px 3px;vertical-align:middle;white-space:nowrap}
 .welcome h2.has-role{text-wrap:wrap}
-.welcome h2 .rolepill{margin-left:4px;font-size:10px;position:relative;top:-5px}
+.welcome h2 .rolepill{margin-left:4px;font-size:11px;position:relative;top:-6px}
 /* the agent's title from prolegacyrealty.com/about-us: under the welcome and under the name in the header */
 .welcome .role-title{font:700 11.5px/1.5 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--goldink);margin:-4px 0 14px;max-width:52ch}
 .welcome .role-title span{white-space:nowrap}
@@ -564,7 +622,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
 .filters .lab{color:var(--ink)}
 .pnote{margin:-6px 0 20px;font-size:13.5px;color:var(--ink2);max-width:80ch}
 .kstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px;margin:0 0 20px;padding:14px 16px;border:1px solid #eadfc6;border-radius:var(--r);background:var(--tint)}
-.kstats dt{font:700 10px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.kstats dt{font:700 11px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
 .kstats dd{margin:3px 0 0;font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 @media (min-width:1100px) and (max-width:1499px){.grid2 .kstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.kstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -581,7 +639,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
 .pa-sub{font-size:13.5px;color:var(--ink2);margin-top:2px}
 .pa-sec{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
 .plist{list-style:none;margin:4px 0 0;padding:0}
-.plist li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;font-size:14px;line-height:1.35}
+.plist li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;font-size:14px;line-height:1.35}
 .plist li + li{border-top:1px solid var(--line)}
 .plist .pn{overflow-wrap:anywhere}
 .plist .pv{flex:none;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -597,28 +655,26 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
 /* four tiles in a row (900-1199px) or 2 x 2: labels take two lines so the numbers line up; Kelly stats likewise */
 @media (max-width:1199px){.kpis.four .tile .lab{min-height:2.6em}}
 .kstats > div{display:flex;flex-direction:column;justify-content:space-between}
-#tip{position:fixed;z-index:10;pointer-events:none;background:#101012;color:#fff;border:1px solid rgba(211,179,111,.45);border-radius:4px;padding:8px 10px;font-size:13px;line-height:1.35;max-width:260px}
+#tip{position:fixed;z-index:50;pointer-events:none;background:#101012;color:#fff;border:1px solid rgba(211,179,111,.45);border-radius:4px;padding:8px 10px;font-size:13px;line-height:1.35;max-width:260px}
 #tip b{display:block;font-size:15px}
 #tip span{color:#cfc9bc}
-.loading{opacity:.5;transition:opacity .2s}
 [hidden]{display:none!important}
 
 @media (max-width:1100px){.launch{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:899px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.hero{grid-column:1 / -1}.tile:not(.hero) .lab{min-height:2.6em}}
-@media (max-width:640px){.kpis{gap:10px}.tile{padding:16px 14px}.tile .lab{letter-spacing:.12em}}
+@media (max-width:640px){.tile{padding:16px 14px}.tile .lab{letter-spacing:.12em}}
 @media (max-width:1099px){.grid2{grid-template-columns:1fr}}
 @media (max-width:899px){.home-row{grid-template-columns:1fr}}
 @media (max-width:899px){.welcome{grid-template-columns:1fr}.glance{grid-template-columns:repeat(4,minmax(0,1fr));border-left:0;border-top:1px solid var(--line)}}
 @media (max-width:760px){
-  .wrap{padding:22px var(--gutter) 40px}
+  .wrap{padding:22px max(var(--gutter),var(--safe-r)) 40px max(var(--gutter),var(--safe-l))}
   .sechead{margin-bottom:18px}
   .sechead p{font-size:15px}
-  .card{padding:18px 16px}
   .grid2,.ugrid{grid-template-columns:1fr}
   .hrow{grid-template-columns:minmax(0,1fr);gap:3px;padding:4px}.hname{font-size:13px}
   .card.card--deals{background:none;border:0;padding:0}
   .card--deals > h2{font-size:21px}
-  .cols{height:170px}.cval{font-size:10px}.mlabs span{font-size:10.5px}
+  .cols{height:170px}.cval{font-size:11px;letter-spacing:-.02em}.mlabs span{font-size:11px}
   .fields{grid-template-columns:1fr}
   .seg button,select{min-height:44px}
   .filters label{width:100%}
@@ -628,11 +684,11 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
 }
 @media (max-width:640px){
   .glance{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .launch{grid-template-columns:1fr;gap:10px}
+  .launch{grid-template-columns:1fr}
   .launch button{padding:16px;gap:14px;align-items:center}
   .launch b{font-size:17.5px}
   .launch span.lb{font-size:13.5px}
-  .rgrid{gap:10px}
+  .rgrid{grid-template-columns:minmax(0,1fr)} /* the phone card (icon column) is one per row: two across at 430 squeezed it */
   .rcard{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 14px;min-height:0;padding:16px}
   .rcard .itile{grid-row:1 / span 3;margin:0}
   .rcard h3{font-size:17.5px}
@@ -643,9 +699,438 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   .ghead .lab{flex-basis:100%;padding-left:50px}
   .ndate .d{font-size:22px}
 }
+/* ---------- app shell (spec 01): installed app / home screen ----------
+   Safe areas go through these variables only (tests set them to fake a notch). --tabbar-h is 60px while the bottom bar shows. */
+:root{--safe-t:env(safe-area-inset-top,0px);--safe-r:env(safe-area-inset-right,0px);--safe-b:env(safe-area-inset-bottom,0px);--safe-l:env(safe-area-inset-left,0px);--tabbar-h:0px}
+html.pl-standalone{background:var(--black)}
+html.pl-standalone body{min-height:100vh;min-height:100dvh}
+html.pl-standalone,html.pl-native{overscroll-behavior-y:none}
+html.pl-shell .tabbar,.sheet,.ptr{-webkit-tap-highlight-color:transparent}
+/* phones: 16px text in fields so iOS never zooms in on focus */
+@media (pointer:coarse){.field input,.onb-li input,select,textarea,input[type=text],input[type=number]{font-size:16px}}
+
+/* bottom tab bar: phones and iPad portrait, the page on its own (never inside the Lofty iframe) */
+.tabbar{display:none;user-select:none;-webkit-user-select:none}
+@media (max-width:899px){
+  /* body.sess-pending: a saved sign-in is opening (skeleton). The bar shows already (inert), so nothing moves when the data lands */
+  html.pl-shell body.signed-in,html.pl-shell body.sess-pending{--tabbar-h:60px}
+  html.pl-shell body.signed-in .tabbar,html.pl-shell body.sess-pending .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--black);border-top:1px solid rgba(211,179,111,.28);
+    padding:0 max(6px,var(--safe-r)) var(--safe-b) max(6px,var(--safe-l));justify-content:center}
+  html.pl-shell body.signed-in.kb-open .tabbar{display:none}
+  html.pl-shell body.signed-in .navtoggle{display:none}
+  html.pl-shell body.signed-in .top{position:static;padding-bottom:10px}
+  html.pl-shell body.signed-in .navpanel{display:none!important}
+  html.pl-shell body.signed-in .wrap,html.pl-shell body.sess-pending .wrap{padding-bottom:calc(var(--tabbar-h) + var(--safe-b) + 28px)}
+  html.pl-shell body.signed-in #view *{scroll-margin-top:calc(var(--safe-t) + 16px)}
+  /* status-bar backdrop once the header has scrolled away (the installed app draws under a see-through status bar) */
+  html.pl-shell body.signed-in::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--safe-t);background:var(--black);z-index:45}
+}
+.tabbar button{flex:1 1 0;max-width:132px;min-height:var(--tabbar-h);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;background:transparent;color:#cbc4b5;font:700 11.5px/1.15 var(--font);cursor:pointer;position:relative;padding:6px 2px}
+.tabbar .ti{display:inline-flex}
+.tabbar .ti svg{width:22px;height:22px}
+.tabbar button[aria-current="page"],.tabbar button[aria-expanded="true"]{color:#fff}
+.tabbar button[aria-current="page"] .ti{color:var(--gold)}
+.tabbar button[aria-current="page"]::before{content:"";position:absolute;top:0;left:22%;right:22%;height:2px;background:var(--gold)}
+.tabbar button:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+.tabbar .tb-full{display:none}
+@media (min-width:600px){.tabbar .tb-full{display:inline}.tabbar .tb-short{display:none}}
+
+/* sheets: bottom sheet on phones, centred panel from 900px (More, Get the App; the deal sheet reuses these) */
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(16,16,18,.55);touch-action:none}
+.sheet{position:fixed;z-index:61;left:0;right:0;bottom:0;max-height:calc(100vh - 48px);max-height:calc(100dvh - var(--safe-t) - 24px);display:flex;flex-direction:column;
+  background:var(--surface);color:var(--ink);border-radius:12px 12px 0 0;border-top:1px solid var(--line);padding-bottom:var(--safe-b);animation:sheetUp .22s ease-out}
+.sheet--dark{background:var(--black);color:#f4f1ea;border-top-color:rgba(211,179,111,.35)}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@media (min-width:900px){.sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(560px,calc(100% - 48px));max-height:min(760px,calc(100vh - 64px));transform:translate(-50%,-50%);border-radius:var(--r);border:1px solid var(--line);animation:none}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(18px,var(--safe-r)) 10px max(18px,var(--safe-l));border-bottom:1px solid var(--line)}
+.sheet--dark .sheet-head{border-bottom-color:rgba(211,179,111,.2)}
+.sheet-head h2{font:600 22px/1.2 var(--display);margin:0}
+.sheet--dark .sheet-head h2{color:#fff}
+.sheet-x{width:44px;height:44px;margin-right:-10px;border:0;border-radius:4px;background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center;flex:none}
+.sheet-x svg{width:22px;height:22px}
+.sheet-x:hover{background:rgba(127,127,127,.12)}
+.sheet-x:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.sheet:not(.sheet--dark) .sheet-x:focus-visible{outline-color:var(--focus)}
+/* buttons inside sheets and the toast: a clear focus ring for keyboard users (the header buttons only tint) */
+.sheet .btn:focus-visible,.toast .btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sheet:not(.sheet--dark) .btn:focus-visible{outline-color:var(--focus)}
+.sheet-body{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:16px max(18px,var(--safe-r)) 20px max(18px,var(--safe-l))}
+html.sheet-open{overflow:hidden}
+/* More: the signed-in name, Updated, Refresh and Sign Out, then the other sections */
+.more-acct .meta{margin-top:0;padding-top:0;border-top:0;padding-bottom:16px;border-bottom:1px solid rgba(211,179,111,.2)}
+.morelist{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:16px}
+@media (min-width:700px){.morelist{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}} /* iPad portrait: the three sections side by side, no orphan */
+.morelist--util{grid-template-columns:minmax(0,1fr);margin-top:16px;padding-top:16px;border-top:1px solid rgba(211,179,111,.2)}
+.moreitem{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:10px 14px;border-radius:4px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);color:#f4f1ea;text-align:left;cursor:pointer;font:700 15px/1.25 var(--font)}
+.moreitem:hover{background:rgba(255,255,255,.07)}
+.moreitem .ti{display:inline-flex;color:var(--gold);flex:none}
+.moreitem .ti svg{width:20px;height:20px}
+.moreitem b{display:block;font-weight:700}
+.moreitem small{display:block;font:400 13px/1.4 var(--font);color:#bdb6a8;margin-top:2px}
+.moreitem[aria-current="page"]{background:rgba(211,179,111,.14);border-color:rgba(211,179,111,.6)}
+.moreitem:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* Get the App (install help) */
+.inst-intro{margin:0 0 16px;color:var(--ink2);font-size:15px}
+.inst-sec{border:1px solid #eadfc6;border-radius:var(--r);background:var(--tint);padding:16px 18px;margin-bottom:8px}
+.inst-sec h3{font:600 18px/1.3 var(--display);margin:0 0 10px}
+.inst-steps{margin:0;padding-left:22px;display:grid;gap:8px;font-size:15px;line-height:1.5}
+.inst-steps li::marker{font-weight:700;color:var(--goldink)}
+.inst-share{display:inline-block;vertical-align:-3px;color:var(--goldink);margin:0 2px}
+.inst-share svg{width:18px;height:18px}
+.inst-note{font-size:13.5px;color:var(--ink2);margin:12px 0 0}
+.inst-act{margin:2px 0 0}
+.inst-done{font-weight:700;margin:0}
+.inst-more{border-bottom:1px solid var(--line)}
+.inst-more summary{font:600 17px/1.3 var(--display);padding:12px 2px;min-height:44px;cursor:pointer;border-radius:4px}
+.inst-more summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.inst-more > div{padding:0 0 16px}
+.inst-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px}
+.inst-url span{white-space:nowrap}
+.inst-url{flex:1 1 220px;margin:0;font-size:14px;color:var(--ink2);overflow-wrap:break-word;-webkit-user-select:all;user-select:all}
+.inst-foot .btn{min-height:44px}
+/* Home: Get the App card (phones in a browser tab, until installed or dismissed) */
+.instcard{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;background:var(--tint);border-color:#eadfc6}
+.instcard .txt{flex:1 1 240px}
+.instcard p{margin:4px 0 0;color:var(--ink2);font-size:14.5px}
+.instcard .actions{gap:6px 14px}
+.instcard .actions .btn{flex:0 1 auto}
+.help-app a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+
+/* splash (installed app, first open of a launch): logo on black, fades once the first data is in */
+#splash{display:none}
+html.pl-splash #splash{display:flex;position:fixed;inset:0;z-index:100;background:var(--black);flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .28s ease}
+#splash.out{opacity:0;pointer-events:none}
+.splash-mark{display:block;width:300px;height:300px;max-width:78vw;max-height:78vw;background:url(icons/icon-512.png) center/contain no-repeat}
+/* messages: an inline notice inside the iframe (a fixed toast could sit outside the visible part of the frame), a toast elsewhere */
+.notice{margin:0 0 18px;padding:12px 14px;border:1px solid #eadfc6;border-radius:4px;background:var(--tint);font-size:14.5px}
+.toast{position:fixed;z-index:70;left:50%;transform:translateX(-50%);bottom:calc(var(--tabbar-h) + var(--safe-b) + 14px);width:min(440px,calc(100% - 24px));display:flex;align-items:center;gap:12px;
+  background:var(--black);color:#fff;border:1px solid rgba(211,179,111,.45);border-radius:6px;padding:6px 6px 6px 16px;min-height:52px;font-size:14.5px}
+.toast.toast-in{animation:toastIn .2s ease-out}
+.toast .toast-t{flex:1;padding:6px 0}
+.toast .btn{min-height:44px}
+.toast-x{width:44px;height:44px;border:0;border-radius:4px;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.toast-x svg{width:20px;height:20px}
+.toast-x:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translateX(-50%)}}
+html.pl-frame .toast{display:none!important}
+/* pull to refresh (installed app on touch) */
+.ptr{position:fixed;z-index:35;top:calc(var(--safe-t) + 8px);left:50%;transform:translate(-50%,-80px);display:flex;align-items:center;gap:8px;
+  background:var(--black);color:#fff;border:1px solid rgba(211,179,111,.45);border-radius:22px;padding:0 16px;min-height:40px;font:700 13px/1 var(--font);pointer-events:none;visibility:hidden}
+.ptr .ptr-ic{color:var(--gold);display:inline-flex}
+.ptr .ptr-ic svg{width:18px;height:18px}
+.ptr.on{visibility:visible}
+.ptr.settle{transition:transform .2s ease}
+/* ---------- charts that grow in, numbers that count up (spec 02 section 1). The final sizes are always the inline
+   widths / heights: only a transform or clip holds a mark at zero until its group first scrolls into view. ---------- */
+.hbar,.mbar{transform-origin:0 50%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.cbar{transform-origin:50% 100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.segbar{transition:clip-path .7s cubic-bezier(.2,.7,.2,1)}
+.anim-pre .hbar,.anim-pre .mbar{transform:scaleX(0)}
+.anim-pre .cbar{transform:scaleY(0)}
+.segbar.anim-pre{clip-path:inset(0 100% 0 0)}
+[data-cu]{position:relative}
+[data-cu].is-counting{color:transparent!important}
+[data-cu].is-counting::after{content:attr(data-cu-now);content:attr(data-cu-now) / "";position:absolute;left:0;top:0;color:var(--cu-ink,var(--ink));white-space:nowrap;font-variant-numeric:tabular-nums}
+.gr-c [data-cu].is-counting::after{left:50%;transform:translateX(-50%)}
+@media print{.anim-pre .hbar,.anim-pre .mbar,.anim-pre .cbar{transform:none}.segbar.anim-pre{clip-path:none}[data-cu].is-counting{color:inherit!important}[data-cu].is-counting::after{content:none}}
+
+/* ---------- 2027 GCI goal: the ring, the Home card, the hero row, the goal dialog (spec 02 section 2) ---------- */
+.gring{position:relative;width:var(--gr,112px);height:var(--gr,112px);flex:none}
+.gring svg{display:block;width:100%;height:100%}
+.gring circle{fill:none;stroke-width:10}
+.gr-track{stroke:var(--cream)}
+.gr-closed{stroke:#7E5C22;transition:stroke-dasharray .9s cubic-bezier(.2,.7,.2,1)}
+.gr-pending{stroke:var(--gold);transition:stroke-dasharray .9s cubic-bezier(.2,.7,.2,1),stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1)}
+.gring.anim-pre .gr-closed,.gring.anim-pre .gr-pending{stroke-dasharray:0 327!important;stroke-dashoffset:0!important}
+.gring.is-empty .gr-closed,.gring.is-empty .gr-pending{display:none}
+.gr-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+.gr-c b{font-size:calc(var(--gr,112px) * .2);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.gr-c span{font:700 11px/1.3 var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-top:4px}
+.gring--dark .gr-track{stroke:rgba(211,179,111,.16)}
+.gring--dark .gr-closed{stroke:#F2E2B6}.gring--dark .gr-pending{stroke:#A88B52} /* on black, closed (achieved) is the brightest part */
+.gring--dark .gr-c b{color:#fff}
+.gring--dark .gr-c span{color:#cfc9bc}
+.gr-legend{display:grid;gap:8px;margin:0;padding-left:24px;border-left:1px solid var(--line)}
+.gr-legend div{display:flex;align-items:center;gap:10px;font-size:14px}
+.gr-legend dt{flex:1;display:flex;align-items:center;gap:8px;color:var(--ink2)}
+.gr-legend dd{margin:0;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gr-legend i{width:10px;height:10px;border-radius:2px;flex:none}
+.gr-legend i.is-closed{background:#7E5C22}.gr-legend i.is-pending{background:var(--gold)}.gr-legend i.is-none{background:transparent;box-shadow:inset 0 0 0 1px #CDBB92}
+.goalcard{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(240px,320px) auto;gap:20px 32px;align-items:center}
+.goalcard h2{font:600 20px/1.25 var(--display);margin:0}
+.gc-num{font-size:clamp(22px,2vw,28px);font-weight:900;line-height:1.2;margin-top:6px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.gc-num small{font-size:15px;font-weight:700;color:var(--ink2);letter-spacing:0}
+.gc-status{font-size:14px;color:var(--ink2);margin:2px 0 0}
+.gc-status.is-done{color:var(--goldink);font-weight:700}
+.gc-status .gc-line{display:block}
+.gc-text{font-size:14.5px;color:var(--ink2);margin:6px 0 0;max-width:52ch}
+.gc-so{font-size:14px;color:var(--ink2);margin:0;padding-left:24px;border-left:1px solid var(--line)}
+.gc-so b{color:var(--ink);font-variant-numeric:tabular-nums}
+.goalcard .gc-edit{white-space:nowrap}
+@media (max-width:899px){
+  .goalcard{grid-template-columns:auto minmax(0,1fr);gap:14px 18px}
+  .goalcard .gring{--gr:96px}
+  .gr-legend,.gc-so{grid-column:1 / -1;padding:12px 0 0;border-left:0;border-top:1px solid var(--line)}
+  .goalcard .gr-legend{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .goalcard .gr-legend--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .goalcard .gr-legend div{flex-direction:column;align-items:flex-start;gap:3px}
+  .goalcard .gr-legend dt{font:700 11px/1.3 var(--label);letter-spacing:.12em;text-transform:uppercase}
+  .goalcard .gc-edit{grid-column:1 / -1;width:100%}
+}
+/* phones: one row per part (swatch, label, value on the right), so labels never wrap and values line up */
+@media (max-width:479px){
+  .goalcard .gr-legend{grid-template-columns:minmax(0,1fr);gap:8px}
+  .goalcard .gr-legend div{flex-direction:row;align-items:center;gap:10px}
+}
+.goalcard .gr-legend dd .vs{display:none}
+/* the goal row inside a black hero tile: ring, status, Edit Goal */
+.hero-goal{display:flex;align-items:center;gap:14px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16)}
+.hero-goal .gring{--gr:76px}
+.hero-goal .hg-t{min-width:0;flex:1}
+.hero-goal .hg-s{font-size:13.5px;line-height:1.4;color:#e9e4d8;margin:0}
+.hero-goal .hg-line{display:block}
+.hero-goal .hg-s b{color:#fff;font-variant-numeric:tabular-nums}
+.textlink--dark{color:var(--gold);padding:0}
+.textlink--dark:focus-visible{outline-color:var(--gold)}
+.kpis.seven .tile.hero .hero-goal{margin-bottom:4px}
+/* the goal dialog */
+.goal-form p.goal-intro{margin:0 0 16px;color:var(--ink2);font-size:15px}
+.goal-form label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.goal-in{display:flex;align-items:center;border:1px solid var(--line2);border-radius:4px;background:#fff;min-height:48px;padding-left:14px}
+.goal-in:focus-within{border-color:var(--goldink);box-shadow:inset 0 0 0 1px var(--goldink)}
+.goal-in span{font-weight:900;font-size:18px;color:var(--ink2)}
+.goal-in input{flex:1;min-width:0;border:0;background:transparent;font:900 20px/1.2 var(--font);padding:10px 12px 10px 4px;color:var(--ink);font-variant-numeric:tabular-nums}
+.goal-in input:focus{outline:none}
+.goal-picks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;border:0}
+.goal-picks legend{font-size:13px;color:var(--ink2);margin-bottom:6px;padding:0;width:100%}
+.goal-picks button{min-height:44px;padding:0 16px;border:1px solid var(--line2);border-radius:22px;background:#fff;font:700 14.5px/1 var(--font);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+.goal-picks button:hover{border-color:var(--goldink)}
+.goal-picks button[aria-pressed="true"]{background:var(--cream);border-color:var(--goldink);color:var(--goldink)}
+.goal-picks button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.goal-hint{font-size:13.5px;color:var(--ink2);margin:10px 0 0}
+.goal-err{color:#a12b1f;font-size:14px;font-weight:700;margin:8px 0 0;min-height:1em}
+.goal-err:empty{display:none}
+.goal-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
+.goal-act .btn{min-height:46px}
+.goal-act .textlink{margin-left:auto}
+@media (max-width:480px){.goal-act .btn{flex:1 1 40%}.goal-act .textlink{margin:0 auto}}
+
+/* ---------- average commission vs the brokerage (25 Dec 2026). The chip always carries words and an arrow, not colour
+   alone. Text on tint (WCAG AA, checked in ui-commission-test.js): #1E6B3A on #E8F3EB, #A12A2A on #FBEAE8, #4F4B44 on #F2EFE8 ---------- */
+.cmchip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 7px;border:1px solid;border-radius:999px;font:700 12.5px/1.3 var(--font);white-space:nowrap;vertical-align:middle;letter-spacing:0;text-transform:none}
+.cmchip-i{display:inline-flex;flex:none}
+.cmchip-i svg{width:14px;height:14px;stroke-width:2.3}
+.cmchip.is-above{color:#1E6B3A;background:#E8F3EB;border-color:#B5D6BF}
+.cmchip.is-below{color:#A12A2A;background:#FBEAE8;border-color:#EBC0BA}
+.cmchip.is-even{color:#4F4B44;background:#F2EFE8;border-color:#D9D2C3}
+.cm-note{font-size:12.5px;line-height:1.4;color:var(--ink2);margin:6px 0 0}
+.commcard{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:14px 40px;align-items:center}
+.cm-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:8px}
+.cm-val{font-size:clamp(30px,2.6vw,38px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.cm-val.is-none{font-size:20px;line-height:1.25;color:var(--ink2);letter-spacing:0}
+.commcard.is-above .cm-val{color:#1E6B3A}
+.commcard.is-below .cm-val{color:#A12A2A}
+.cm-sub{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.cm-sub b{color:var(--ink);font-weight:900;font-variant-numeric:tabular-nums}
+.cm-basis{font-size:13.5px;line-height:1.5;color:var(--ink2);margin:0;padding-left:28px;border-left:1px solid var(--line);max-width:72ch}
+.commcard--compact{grid-template-columns:minmax(0,1fr)}
+.commcard--compact h2{font-size:var(--t-card-sm)}
+@media (min-width:760px){
+  .commcard--compact .cm-fig{display:flex;flex-wrap:wrap;align-items:center;gap:10px 32px}
+  .commcard--compact .cm-row{margin-top:0}
+  .commcard--compact .cm-cmp{padding-left:32px;border-left:1px solid var(--line)}
+  .commcard--compact .cm-sub{margin-top:0}
+  .commcard--compact .cm-note{margin-top:2px}
+}
+@media (max-width:759px){
+  .commcard{grid-template-columns:minmax(0,1fr)}
+  .cm-basis{padding:12px 0 0;border-left:0;border-top:1px solid var(--line)}
+}
+/* Lenders & Title: the same chip under each agent's average (table) or under the card's top row (phone cards) */
+.cm-td .cmchip{margin-top:5px}
+.cm-cellv{font-weight:900}
+.cm-cellv.is-above,.cm-avg b.is-above{color:#1E6B3A}
+.cm-cellv.is-below,.cm-avg b.is-below{color:#A12A2A}
+.cm-vs{margin-top:10px}
+.card .cm-note--card{margin:-12px 0 16px;font-size:13px}
+.tile .sub .sub-note{display:block;margin-top:2px;font-size:12px}
+.sepi{white-space:nowrap}
+.cm-note--end{margin-top:12px}
+@media print{.cmchip{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* ---------- deal detail sheet (spec 02 section 3): every deal card and deal table row opens it ---------- */
+.dcard.dc{position:relative;transition:border-color .15s}
+.dc-open{display:block;width:100%;min-height:44px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.dc-open::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+.dc-open .dc-addr,.dc-open .dc-town{display:block}
+.sheet--deal .sheet-head{align-items:flex-start}
+.ds-head{flex:1;min-width:0;padding-top:4px}
+.ds-head h2{margin-top:4px}
+.hero-goal .gr-c span{margin-top:2px;letter-spacing:.04em}
+.dc-open:focus-visible{outline:none}
+.dc-open:focus-visible::after{outline:2px solid var(--goldink);outline-offset:-2px}
+.dcard.dc:hover{border-color:var(--gold)}
+.dcard.dc:active{background:var(--tint)}
+.dc-go{margin-left:auto;color:#a9a294;display:inline-flex;flex:none}
+.dc-go svg{width:16px;height:16px;transform:rotate(-90deg)}
+.dcard.dc:hover .dc-go{color:var(--goldink)}
+tr.is-open{cursor:pointer}
+tr.is-open:hover td{background:#FCFAF5}
+.cell-open{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px}
+.cell-open:hover,.cell-open:focus-visible{text-decoration-color:var(--goldink);color:var(--goldink)}
+.cell-open:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:2px}
+.upc li{position:relative}
+.upc-open{display:block;width:100%;min-height:44px;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.upc-open::after{content:"";position:absolute;inset:4px -6px}
+.upc-open:hover b,.upc-open:focus-visible b{text-decoration:underline;text-decoration-color:var(--goldink);text-underline-offset:3px}
+.upc-open:focus-visible{outline:none}
+.upc-open:focus-visible::after{outline:2px solid var(--goldink);border-radius:4px}
+.ds-eyebrow{font:700 11px/1.4 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--goldink)}
+.ds-eyebrow span{white-space:nowrap}
+@media (max-width:479px){.ds-eyebrow .ds-rel{display:none}} /* phones: "In 5 Days" is in the body under Projected Close */
+.ds-head{display:block}
+.ds-head h2{overflow-wrap:anywhere}
+.ds-sub{font-size:14.5px;color:var(--ink2);margin-top:2px}
+.ds-fig{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:12px 14px;background:var(--tint);border:1px solid #eadfc6;border-radius:var(--r);margin-bottom:16px}
+.ds-fig .lab{color:var(--goldink)}
+.ds-fig b{font-size:28px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+.ds-fig small{flex-basis:100%;font-size:13px;color:var(--ink2)}
+.ds-dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:0}
+.ds-dl dt{font:700 11px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.ds-dl dd{margin:3px 0 0;font-size:15px;overflow-wrap:anywhere}
+.ds-dl dd small{display:block;font-size:13px;color:var(--ink2)}
+.ds-dl dd.muted{color:var(--ink2)}
+.ds-admin{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.ds-admin h3{margin:0 0 12px}
+@media (max-width:360px){.ds-dl{grid-template-columns:minmax(0,1fr)}}
+/* inside the Lofty iframe (and Apps Script) a fixed sheet could sit outside the part of the tall frame on screen: the deal
+   and goal sheets float next to what was tapped instead, with no page scroll lock */
+html.pl-frame .sheet.sheet--float{position:absolute;left:50%;right:auto;bottom:auto;transform:translateX(-50%);width:min(560px,calc(100% - 24px));max-height:none;border-radius:var(--r);border:1px solid var(--line);animation:none;padding-bottom:0}
+html.pl-frame .sheet.sheet--float .sheet-body{overflow:visible}
+html.pl-frame.sheet-open{overflow:visible}
+html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
+
+/* ---------- design pass 25 Dec 2026 (spec 02 sections 4 and 5): sharpen, keep the desktop look ---------- */
+/* KPI tiles on phone / iPad: the numbers line up across a row without an empty band under one-line labels (subgrid;
+   the old 2.6em label rule stays as the fallback). The hero spans the row on its own, so it keeps its own layout. */
+@supports (grid-template-rows:subgrid){
+  @media (max-width:899px){
+    .kpis > .tile:not(.hero){display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);grid-row:span 3;row-gap:0;align-content:start}
+    .kpis > .tile:not(.hero) .lab{min-height:0!important;align-self:start}
+    .kpis > .tile:not(.hero) .val{align-self:end}
+    .kpis > .tile:not(.hero) .sub{align-self:start}
+    /* Lenders & Title: the hero is one of the 2 x 2 cells there, so it joins the subgrid */
+    .kpis.four > .tile.hero{display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);grid-row:span 3;row-gap:0;align-content:start}
+    .kpis.four > .tile.hero .lab{min-height:0!important;align-self:start}
+    .kpis.four > .tile.hero .val{align-self:end}
+  }
+}
+.tile .sub .sub-goal{display:block;margin-top:2px}
+@media (max-width:420px){.welcome h2.has-role{font-size:27px}}
+/* Home figures on phone / iPad (below the welcome text): same subgrid, so a two-line label never pushes its number down */
+@supports (grid-template-rows:subgrid){
+  @media (max-width:899px){
+    .glance > .gcell{display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);grid-row:span 3;row-gap:0;align-content:start;justify-content:stretch}
+    .glance > .gcell > .lab{align-self:start}
+    .glance > .gcell > .grow{align-self:end}
+  }
+}
+/* one deal card on its own never sits in half of a two-column grid */
+.rt-cards.rt-cards--one{grid-template-columns:minmax(0,560px)}
+.dcard dl > .wide{grid-column:1 / -1}
+.dcard .pa-sub{margin-top:2px}
+/* empty states: one pattern everywhere */
+.empty-st{display:flex;gap:16px;align-items:flex-start;padding:8px 0}
+.empty-st .txt{flex:1;min-width:0}
+.empty-st b{display:block;font-size:16px;font-weight:700;line-height:1.35;padding-top:2px}
+.empty-st p{margin:4px 0 0;font-size:14.5px;color:var(--ink2);max-width:60ch}
+.empty-st .btn{margin-top:14px;min-height:44px}
+.card > .empty-st:only-child{padding:0}
+/* loading skeleton (flat pulse, no shimmer) */
+.skel .sk{display:block;background:#EFEBE2;border-radius:4px}
+.skel .sk-l{height:12px;margin:8px 0}
+.skel .sk-t{height:18px;margin:2px 0 14px}
+.skel .sk-h{height:30px;margin:12px 0 14px}
+.skel .sk-n{height:28px;margin:12px 0 10px}
+.skel .sk-b{height:46px;width:160px;display:inline-block;margin:10px 10px 0 0}
+.skel .sk-ico{width:44px;height:44px;border-radius:6px;margin-bottom:18px}
+.skel .sk-r{height:16px;margin:0}
+.skel .sk-bars{display:grid;gap:14px;margin-top:18px}
+.skel .sk-bar{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr);gap:12px;align-items:center}
+.skel .sk-bar .sk-l{margin:0;width:70%}
+.skel .tile.hero .sk,.skel .tile.hero .sk-n{background:rgba(255,255,255,.14)}
+.skel .gcell{cursor:default}
+.skel .w30{width:30%}.skel .w35{width:35%}.skel .w40{width:40%}.skel .w45{width:45%}.skel .w50{width:50%}.skel .w55{width:55%}
+.skel .w60{width:60%}.skel .w62{width:62%}.skel .w65{width:65%}.skel .w70{width:70%}.skel .w75{width:75%}.skel .w80{width:80%}.skel .w90{width:90%}
+.skel .w48{width:48%}.skel .w20{width:20%}
+@media (max-width:760px){.skel .sk-bar{grid-template-columns:1fr;gap:6px}.skel .sk-b{width:100%;margin-right:0}}
+@media (prefers-reduced-motion:no-preference){.skel .sk,.formskel .sk{animation:skpulse 1.2s ease-in-out infinite alternate}}
+@keyframes skpulse{from{opacity:.55}to{opacity:1}}
+.namerow select:disabled{color:var(--ink2);background:var(--tint)}
+/* Submit a Deal: the form frame sits on a tint with a skeleton until the form has loaded */
+.formwrap{position:relative}
+.formskel{position:absolute;top:1px;left:1px;right:1px;padding:clamp(20px,4vw,40px);background:var(--tint);border-radius:var(--r) var(--r) 0 0;display:grid;gap:14px;pointer-events:none}
+.formskel .sk{display:block;background:#EFEBE2;border-radius:4px;height:14px}
+.formskel .sk-t{height:30px;width:60%}
+.formskel .w90{width:90%}.formskel .w75{width:75%}
+.formskel .sk-box{height:110px;background:#fff;border:1px solid var(--line)}
+/* sign-in */
+.login-main h2{margin:8px 0 6px}
+.login-main > p{margin-bottom:22px}
+@media (max-width:760px){
+  /* the page on its own (browser tab or installed app): the sign-in card goes edge to edge, like an app screen */
+  html.pl-shell #login{width:100%;margin:0;border:0;border-radius:0}
+  html.pl-shell .login-main{padding:28px max(22px,var(--safe-r)) 24px max(22px,var(--safe-l))}
+  html.pl-shell .login-aside{padding:26px max(22px,var(--safe-r)) calc(28px + var(--safe-b)) max(22px,var(--safe-l))}
+  .login-aside ul{gap:12px}
+  .login-aside li{font-size:14px;padding-top:12px}
+}
+/* Home */
+@media (max-width:640px){
+  .welcome-main > p{display:none} /* the generic sentence: the figures move up on a phone */
+  .welcome .actions{display:grid;grid-template-columns:1fr;gap:8px}
+  .welcome .role-title{margin-bottom:18px}
+}
+/* the app's bottom tab bar and More sheet already list every section: no duplicate launcher on Home */
+@media (max-width:899px){html.pl-shell body.signed-in .home > .subhead--sec,html.pl-shell body.signed-in .home > .launch{display:none}}
+.glance > .gcell:active{background:var(--cream)}
+.news h3 a{display:inline-block;padding:12px 0;margin:-12px 0} /* a 44px tap target, same layout */
+/* Production */
+@media (min-width:900px){.sechead p{max-width:100ch;text-wrap:pretty}}
+@media (min-width:1200px){.cols{height:220px}}
+@media (max-width:760px){.filters .seg{display:flex;width:100%}.filters .seg button{flex:1 1 0;padding:0 10px}}
+/* Submit a Deal on phones: icon beside the title, the button full width under them (no lone icon row) */
+@media (max-width:640px){
+  .subbar{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px 14px;padding:16px}
+  .subbar .txt{flex:none}
+  .subbar .btn{grid-column:1 / -1;width:100%}
+}
+/* Onboarding: the progress bars grow in when the list opens */
+.prog--grow i{transition:width .7s cubic-bezier(.2,.7,.2,1)}
+/* full-width text below 1100px wraps to fill its lines (balance left a hole beside short intro lines) */
+@media (max-width:1099px){.sechead p,.card .cap{text-wrap:pretty}}
+/* Onboarding list header: no empty status gap before the button; the button spans the row on phones */
+.onb-status:empty{display:none}
+@media (max-width:640px){.onb-cardhead .btn{flex:1 1 100%}}
+/* Useful Links group heads on phones: the count stays on the title row, as on desktop */
+@media (max-width:640px){.ghead{flex-wrap:nowrap}.ghead .lab{flex-basis:auto;padding-left:0}}
+/* touch (iPad included): 44px segment buttons and selects */
+@media (pointer:coarse){.btn,.seg button,.filters select{min-height:44px}}
+@media (pointer:coarse) and (min-width:900px){.top .meta .btn{min-height:44px}.tabs button{padding-top:16px;padding-bottom:17px}}
+/* tooltip: a short fade */
+#tip:not([hidden]){animation:tipIn .12s ease-out}
+@keyframes tipIn{from{opacity:0}to{opacity:1}}
+
+/* switching sections: a short rise (vertical only: a sideways slide would widen the page) */
+#view.view-in{animation:viewIn .18s ease-out}
+@keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* reduced motion: no animation anywhere, and no splash */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}html.pl-splash #splash{display:none!important}}
 </style>
 </head>
 <body data-tab="home">
+<div id="splash" aria-hidden="true"><span class="splash-mark"></span></div>
 <header class="top" id="top">
   <div class="bar">
     <h1 class="brand"><span class="brand-name">ProLegacy Realty</span><span class="brand-sep" aria-hidden="true"></span><span class="brand-sub">Agent Portal</span></h1>
@@ -657,6 +1142,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     <div class="meta" id="meta" hidden>
       <span class="meta-txt"><span class="me-row"><b id="me"></b> <span class="rolepill" id="mebadge" hidden>Admin</span></span><span id="metitle" hidden></span><span id="asof"></span></span>
       <button class="btn" id="refresh" type="button">Refresh</button>
+      <a class="btn" id="getapp" href="https://ryandestler.github.io/prolegacy-agent-portal/?source=portal" target="_blank" rel="noopener">Get the App</a>
       <button class="btn" id="lock" type="button">Lock</button>
     </div>
   </div>
@@ -678,10 +1164,12 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
         <input id="pw" type="password" autocomplete="current-password" required>
         <button type="button" class="pwshow" id="pwshow" aria-controls="pw" aria-pressed="false">Show</button>
       </div>
+      <label class="keep" for="keep"><input type="checkbox" id="keep" checked aria-describedby="keephint"> Keep Me Signed In on This Device</label>
+      <p class="keephint" id="keephint">Leave this off on a shared computer.</p>
       <button class="btn btn--gold login-go" type="submit" id="go">Enter the Portal</button>
       <div class="err" id="err" role="alert"></div>
     </form>
-    <p class="help">Forgot your password? Ask the ProLegacy office.</p>
+    <p class="help">Forgot your password? Ask the ProLegacy office.<span class="help-app" id="loginapp"> <a id="loginappLink" href="https://ryandestler.github.io/prolegacy-agent-portal/?source=portal" target="_blank" rel="noopener">Get the App on Your Phone</a></span></p>
   </div>
   <div class="login-aside">
     <h3>Inside the Portal</h3>
@@ -693,17 +1181,100 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   </div>
 </section>
 
+<section class="offline" id="offline" aria-labelledby="offline-h" hidden>
+  <div class="eyebrow">No Connection</div>
+  <h2 id="offline-h">You’re Offline</h2>
+  <p>The portal needs the internet to load your numbers. Nothing about your deals is stored on this device.</p>
+  <button class="btn btn--gold btn--lg" type="button" id="offlineRetry">Try Again</button>
+</section>
+
 <main class="wrap" id="portal" hidden>
+  <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
   <div id="view" role="tabpanel"></div>
 </main>
+<div class="wrap skel" id="skel" aria-hidden="true" hidden></div>
+<nav class="tabbar" id="tabbar" aria-label="Main sections" hidden></nav>
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet sheet--dark" id="more" role="dialog" aria-modal="true" aria-labelledby="more-h" hidden>
+  <div class="sheet-head"><h2 id="more-h">More</h2><button class="sheet-x" type="button" data-close aria-label="Close"></button></div>
+  <div class="sheet-body">
+    <div class="more-acct" id="moreacct"></div>
+    <div class="morelist" id="morelist"></div>
+    <div class="morelist morelist--util" id="moreutil"></div>
+  </div>
+</div>
+<div class="sheet" id="install" role="dialog" aria-modal="true" aria-labelledby="install-h" hidden>
+  <div class="sheet-head"><h2 id="install-h">Get the App</h2><button class="sheet-x" type="button" data-close aria-label="Close"></button></div>
+  <div class="sheet-body" id="installbody"></div>
+</div>
+<div class="sheet sheet--deal" id="dealsheet" role="dialog" aria-modal="true" aria-labelledby="deal-h" hidden>
+  <div class="sheet-head"><div class="ds-head" id="dealhead"></div><button class="sheet-x" type="button" data-close aria-label="Close"></button></div>
+  <div class="sheet-body" id="dealbody"></div>
+</div>
+<div class="sheet sheet--goal" id="goalsheet" role="dialog" aria-modal="true" aria-labelledby="goal-h" hidden>
+  <div class="sheet-head"><h2 id="goal-h">My 2027 GCI Goal</h2><button class="sheet-x" type="button" data-close aria-label="Close"></button></div>
+  <div class="sheet-body" id="goalbody"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="ptr" id="ptr" aria-hidden="true"><span class="ptr-ic"></span><span class="ptr-t">Pull to Refresh</span></div>
+<div id="status-live" class="sr-only" role="status" aria-live="polite"></div>
 <div id="tip" role="tooltip" hidden></div>
 <canvas id="cardCanvas" hidden></canvas>
 
 <script>
 (function () {
   'use strict';
-  var KEY = 'pl_portal_pw'; // sessionStorage: {"agent","password"} for this tab only (Lock clears it)
+  var KEY = 'pl_portal_pw'; // sessionStorage: {"agent","password"} for this tab only, ONLY when the server gave no pass (Lock clears it)
   var NAME_KEY = 'pl_portal_name'; // localStorage: the name last chosen on the sign-in screen (never the password)
+  // "Keep Me Signed In": the server's signed pass. Never a password, never in a URL, a log or the service worker cache.
+  var TOK_KEY = 'pl_portal_tok';   // {"agent","token","keep"}: localStorage (Keep Me Signed In) or sessionStorage (this tab only)
+  var KEEP_KEY = 'pl_portal_keep'; // localStorage "0" = the user unticked Keep Me Signed In on this device
+  var TOKEN_SHAPE = /^pl1\|[^|]{1,1000}\|\d{10}\|\d{10}\|[A-Za-z0-9_-]{11}\|A\|[A-Za-z0-9_-]{43}$/;
+  // Storage can throw (Safari private mode, a blocked third-party iframe): a throw means "nothing saved", never a crash.
+  function lsStore() { try { return window.localStorage || null; } catch (e) { return null; } }
+  function ssStore() { try { return window.sessionStorage || null; } catch (e) { return null; } }
+  function readTok(st) {
+    if (!st) return null;
+    var v = null;
+    try { v = JSON.parse(st.getItem(TOK_KEY) || 'null'); } catch (e) { v = false; }
+    if (v === null) return null;
+    if (v && typeof v === 'object' && typeof v.agent === 'string' && v.agent && v.agent.length <= 100 &&
+      typeof v.token === 'string' && TOKEN_SHAPE.test(v.token)) return { agent: v.agent, token: v.token, keep: v.keep === true };
+    try { st.removeItem(TOK_KEY); } catch (e2) {}
+    return null;
+  }
+  /** Saves the pass where Keep says (localStorage, or this tab only) and removes every other saved sign-in. */
+  function saveTok(agent, token, keep) {
+    var put = keep ? lsStore() : ssStore(), other = keep ? ssStore() : lsStore(), saved = false;
+    try { put.setItem(TOK_KEY, JSON.stringify({ agent: agent, token: token, keep: !!keep })); saved = true; } catch (e) {}
+    if (!saved && keep) { // localStorage refused: keep it for this tab at least
+      try { ssStore().setItem(TOK_KEY, JSON.stringify({ agent: agent, token: token, keep: false })); saved = true; keep = false; other = lsStore(); } catch (e1) {}
+    }
+    try { other.removeItem(TOK_KEY); } catch (e2) {}
+    try { ssStore().removeItem(KEY); } catch (e3) {}
+    sessKeep = saved && !!keep;
+  }
+  /** Lock / sign-out: forget the pass (both storages) and the tab's password. The chosen name and the Keep box stay. */
+  function forgetSession() {
+    try { lsStore().removeItem(TOK_KEY); } catch (e) {}
+    try { ssStore().removeItem(TOK_KEY); } catch (e1) {}
+    try { ssStore().removeItem(KEY); } catch (e2) {}
+    sessKeep = false;
+  }
+  /** The saved sign-in to reopen, in order: kept pass, this tab's pass, this tab's password (today's format). */
+  function savedSession() {
+    var t = readTok(lsStore()) || readTok(ssStore());
+    if (t) return { auth: { agent: t.agent, token: t.token }, keep: t.keep };
+    var p = null;
+    try { p = JSON.parse(ssStore().getItem(KEY) || 'null'); } catch (e) { p = null; } // an old plain-text value is ignored
+    if (p && typeof p === 'object' && p.agent && p.password) return { auth: { agent: String(p.agent), password: String(p.password) }, keep: false };
+    try { ssStore().removeItem(KEY); } catch (e1) {}
+    return null;
+  }
+  var sessKeep = false; // true while this tab is signed in with a pass kept in localStorage
+  // Session generation: endSession() bumps it. Every answer that arrives for an older generation (a Refresh, goal save or
+  // checklist save still out when Lock was pressed) is dropped, so Lock stays locked and a kept pass is never written back.
+  var sessGen = 0;
   var SECTIONS = [
     { id: 'home', label: 'Home', icon: 'home', blurb: 'Announcements and what is coming up.' },
     { id: 'production', label: 'Production', icon: 'chart', blurb: 'GCI, deals and volume by agent, month and lead source.' },
@@ -717,6 +1288,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   // The data API (Code.gs doPost). The page is hosted on GitHub Pages and calls it with no cookies, so being
   // signed into several Google accounts can't break it. Inside Apps Script (doGet) it uses google.script.run instead.
   var API = 'https://script.google.com/macros/s/AKfycbw-C82ib_ygy3jmAQ3tV4B0bw4Re8XA714igd06BfnEWFG1if3Te7IKDcpO8Igznj5dKg/exec';
+  var PUBLIC_URL = 'https://ryandestler.github.io/prolegacy-agent-portal/'; // the installable app (GitHub Pages)
   var startTab = document.body.getAttribute('data-tab');
   var tabParam = (location.search.match(/[?&]tab=([a-z]+)/) || [])[1];
   if (tabParam) startTab = tabParam;
@@ -748,7 +1320,14 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     ext: '<path d="M7 17 17 7M9 7h8v8"/>',
     chev: '<path d="m6 9 6 6 6-6"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
-    calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'
+    calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    more: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    x: '<path d="M6 6l12 12M18 6 6 18"/>',
+    refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',
+    phone: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 18.5h3"/>',
+    up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+    down: '<path d="M12 5v14M6 13l6 6 6-6"/>',
+    even: '<path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/>'
   };
   function svgMarkup(name) {
     return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[name] || ICONS.link) + '</svg>';
@@ -774,8 +1353,27 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
-    if (text != null) e.textContent = text; // everything shown comes from sheets: always textContent
+    if (text != null) setSep(e, text); // everything shown comes from sheets: always textContent
     return e;
+  }
+  // " · " between caption items: the dot goes with the item AFTER it (a no-break space), so a wrap never leaves a lone
+  // "·" at the end of a line ("$11.1M Sale Volume" / "· 42% of Deals"). Applied after capLabel, so casing is unchanged.
+  // 25 Dec (review): each item is its own span and a short item (up to SEP_KEEP characters) never breaks inside, so a wrap
+  // falls only between items: "+3 Flat-Fee Deals" / "· 4 Rates Missing", never "+3 Flat-Fee Deals · 4" / "Rates Missing".
+  // Only text nodes are made (textContent), never HTML. The text read back is unchanged apart from the no-break space.
+  var SEP_KEEP = 24;
+  function sepText(t) { return typeof t === 'string' && t.indexOf('\u00b7') >= 0 ? t.replace(/[ \u00a0]\u00b7[ \u00a0]/g, ' \u00b7\u00a0') : t; }
+  function setSep(e, t) {
+    var parts = typeof t === 'string' && t.indexOf('\u00b7') >= 0 ? t.split(/[ \u00a0]\u00b7[ \u00a0]/) : null;
+    if (!parts || parts.length < 2) { e.textContent = t == null ? '' : t; return; }
+    e.textContent = '';
+    parts.forEach(function (p, i) {
+      if (i) e.appendChild(document.createTextNode(' '));
+      var sp = document.createElement('span');
+      if (p.length <= SEP_KEEP) sp.className = 'sepi';
+      sp.textContent = (i ? '\u00b7\u00a0' : '') + p;
+      e.appendChild(sp);
+    });
   }
   function safeLink(a, url) { // only https links ever become hrefs
     if (/^https:\/\//i.test(url || '')) { a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return true; }
@@ -852,10 +1450,21 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     if (cap) c.appendChild(el('p', 'cap', cap));
     return c;
   }
+  // one empty state everywhere (design pass): icon tile, a short title, a sentence, and an optional 44px action
+  function emptyState(iconName, title, text, action, onAction) {
+    var e = el('div', 'empty-st');
+    e.appendChild(svgIcon(iconName, 'itile itile--sm'));
+    var t = el('div', 'txt');
+    t.appendChild(el('b', null, title));
+    if (text) t.appendChild(el('p', null, text));
+    if (action) { var b = el('button', 'btn btn--line', action); b.type = 'button'; b.addEventListener('click', onAction); t.appendChild(b); }
+    e.appendChild(t);
+    return e;
+  }
   function tile(label, value, sub, hero) {
     var t = el('div', 'tile' + (hero ? ' hero' : ''));
     t.appendChild(el('div', 'lab', label));
-    t.appendChild(el('div', 'val', capLabel(value)));
+    t.appendChild(markCount(el('div', 'val', capLabel(value))));
     if (sub) t.appendChild(el('div', 'sub', capLabel(sub)));
     return t;
   }
@@ -994,7 +1603,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
       r.forEach(function (c, i) {
         var td = el('td', numericCols.indexOf(i) >= 0 ? 'num' : null);
         if (c && typeof c === 'object') { td.appendChild(el('div', null, c.main)); if (c.sub) td.appendChild(el('div', 'when', c.sub)); }
-        else td.textContent = c;
+        else setSep(td, c);
         row.appendChild(td);
       });
       tb.appendChild(row);
@@ -1017,6 +1626,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
       dc.appendChild(dl);
       cards.appendChild(dc);
     });
+    if (rows.length === 1) cards.className += ' rt-cards--one';
     outer.appendChild(cards);
     return outer;
   }
@@ -1244,27 +1854,29 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     var agents = Object.keys(am).map(function (name) {
       var list = am[name], fin = list.filter(function (d) { return d.loan > 0; });
       var gl = groupParty(fin, function (d) { return d.lenderP; }, 'loan'), gt = groupParty(list, function (d) { return d.titleP; }, 'deals');
-      var rated = list.filter(function (d) { return d.rate > 0; }).map(function (d) { return d.rate; });
+      var rated = list.filter(function (d) { return rateOk(d.rate); }).map(function (d) { return d.rate; });
       return {
         name: name, deals: list.length, loan: fin.reduce(function (s, d) { return s + d.loan; }, 0), sale: list.reduce(function (s, d) { return s + d.price; }, 0),
         lenders: gl.rows, lenderNone: gl.none, noLoan: list.length - fin.length, titles: gt.rows, titleNone: gt.none,
         rates: rated, avg: avgOf(rated), low: rated.length ? Math.min.apply(null, rated) : null, high: rated.length ? Math.max.apply(null, rated) : null,
         flat: list.filter(function (d) { return !(d.rate > 0) && d.flatFee > 0; }).length,
-        missing: list.filter(function (d) { return !(d.rate > 0) && !(d.flatFee > 0); }).length
+        missing: list.filter(function (d) { return !(d.rate > 0) && !(d.flatFee > 0); }).length,
+        wrong: list.filter(function (d) { return d.rate > RATE_MAX; }).length
       };
     });
     agents.sort(function (a, b) { return b.loan - a.loan || b.deals - a.deals || byName(a, b); });
     var commission = agents.slice().sort(function (a, b) {
       // compared at the shown precision (2.20% = 2.20%), so a tie goes to more deals averaged, not to rounding noise
-      return (b.avg !== null) - (a.avg !== null) || Math.round((b.avg || 0) * 100) - Math.round((a.avg || 0) * 100) || b.rates.length - a.rates.length || byName(a, b);
+      return (b.avg !== null) - (a.avg !== null) || hund(b.avg || 0) - hund(a.avg || 0) || b.rates.length - a.rates.length || byName(a, b);
     });
     commission.forEach(function (a, i) { a.crank = a.avg !== null ? i + 1 : null; });
     var allRates = [];
-    deals.forEach(function (d) { if (d.rate > 0) allRates.push(d.rate); });
+    deals.forEach(function (d) { if (rateOk(d.rate)) allRates.push(d.rate); });
     var officeComm = {
       avg: avgOf(allRates), n: allRates.length, low: allRates.length ? Math.min.apply(null, allRates) : null, high: allRates.length ? Math.max.apply(null, allRates) : null,
       flat: deals.filter(function (d) { return !(d.rate > 0) && d.flatFee > 0; }).length,
-      missing: deals.filter(function (d) { return !(d.rate > 0) && !(d.flatFee > 0); }).length
+      missing: deals.filter(function (d) { return !(d.rate > 0) && !(d.flatFee > 0); }).length,
+      wrong: deals.filter(function (d) { return d.rate > RATE_MAX; }).length
     };
     // deals to fix on the sheet: a lender with no loan amount, a loan amount with no lender, a loan amount that can't be
     // right (two amounts in the cell, or more than the sale price), no commission rate, a rate above 10% (a typo for 2.5?)
@@ -1276,7 +1888,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
       if (d.loanCheck) issues.push({ type: 'loanTwo', loan: d.loan });
       else if (d.loan > 0 && d.price > 0 && d.loan > d.price) issues.push({ type: 'loanHigh', loan: d.loan, price: d.price });
       if (!(d.rate > 0) && !(d.flatFee > 0)) issues.push({ type: 'noRate' });
-      else if (d.rate > 10) issues.push({ type: 'rateHigh', rate: d.rate });
+      else if (d.rate > RATE_MAX) issues.push({ type: 'rateHigh', rate: d.rate });
       if (issues.length) checks.push({ deal: d, issues: issues });
     });
     checks.sort(function (a, b) { return a.deal.closeDate - b.deal.closeDate || byName({ name: a.deal.agent }, { name: b.deal.agent }); });
@@ -1300,6 +1912,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     var onbActive = onbList().filter(function (c) { return !c.archived; }).length;
     var now = new Date();
     var admin = isAdmin(), off = office();
+    var ic = installCard(); if (ic) v.appendChild(ic); // phones in a browser tab: Get the App
 
     // welcome band + at-a-glance numbers (all from data already loaded)
     var w = el('section', 'welcome');
@@ -1327,7 +1940,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     function stat(label, value, sub, onClick, aria) {
       var d = el('button', 'gcell'); d.type = 'button'; d.setAttribute('aria-label', label + ': ' + value + '. ' + aria);
       d.appendChild(el('div', 'lab', label));
-      var vr = el('div', 'grow'); vr.appendChild(el('div', 'val', value)); vr.appendChild(svgIcon('arrow', 'ggo')); d.appendChild(vr);
+      var vr = el('div', 'grow'); vr.appendChild(markCount(el('div', 'val', value))); vr.appendChild(svgIcon('arrow', 'ggo')); d.appendChild(vr);
       if (sub) d.appendChild(el('div', 'sub', capLabel(sub)));
       d.addEventListener('click', onClick);
       gl.appendChild(d);
@@ -1344,6 +1957,9 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     stat('Onboarding', String(onbActive), onbActive ? (onbActive === 1 ? 'Active checklist' : 'Active checklists') : 'No active checklists', function () { go('onboarding'); }, 'Open the onboarding checklists');
     w.appendChild(gl);
     v.appendChild(w);
+    var gs = goalStrip(goalCtx(admin ? 'office' : 'me', deals)); if (gs) v.appendChild(gs); // 2027 GCI goal (hidden until Code.gs sends goals)
+    var hcb = admin ? null : commBlock(DEAL_YEAR); // an agent's average commission vs the brokerage, compact (hidden on the old Code.gs)
+    if (hcb) v.appendChild(commCard({ me: hcb.me, office: hcb.office, label: 'My Avg Commission', whose: 'your', year: DEAL_YEAR, compact: true }));
 
     // announcements + next closings
     var row = el('div', 'home-row');
@@ -1351,7 +1967,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
       .sort(function (a, b) { return (parseDate(b.date) || 0) - (parseDate(a.date) || 0); });
     var cN = el('section', 'card');
     var nh = el('div', 'cardhead'); nh.appendChild(el('h2', null, 'Announcements')); cN.appendChild(nh);
-    if (!news.length) cN.appendChild(el('p', 'empty', 'No announcements right now.'));
+    if (!news.length) cN.appendChild(emptyState('doc', 'No Announcements Right Now', 'Office news shows up here as soon as it is posted.'));
     else {
       var list = el('div', 'news');
       news.forEach(function (n) {
@@ -1378,7 +1994,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     uh.appendChild(el('h2', null, admin ? 'Next Closings' : 'My Next Closings'));
     uh.appendChild(textBtn(admin ? 'All Deals' : 'All My Deals', goDeals));
     cU.appendChild(uh);
-    if (!upcoming.length) cU.appendChild(el('p', 'empty', admin ? 'No upcoming closings have been submitted.' : 'You have no upcoming closings submitted yet.'));
+    if (!upcoming.length) cU.appendChild(emptyState('calendar', 'No Upcoming Closings', admin ? 'Deals submitted on the form show up here with their closing dates.' : 'Deals you submit show up here with their closing dates.', 'Submit a Deal', function () { go('submit'); }));
     else {
       var ul = el('ul', 'upc');
       upcoming.slice(0, 5).forEach(function (d) {
@@ -1388,8 +2004,12 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
         a.appendChild(el('span', null, whenFromToday(daysFromToday(d.closeDate))));
         li.appendChild(a);
         var b = el('div', 'ua');
-        b.appendChild(el('b', null, [d.address, d.town].filter(Boolean).join(', ') || 'Address not given'));
-        b.appendChild(el('span', null, (admin ? [d.agent, d.side] : [d.side, d.gci ? usdShort(d.gci) + ' GCI' : '']).filter(Boolean).join(' · ')));
+        var ob = el('button', 'upc-open'); ob.type = 'button'; ob.setAttribute('aria-haspopup', 'dialog');
+        ob.setAttribute('aria-label', MONTHS[d.closeDate.getMonth()] + ' ' + d.closeDate.getDate() + ': ' + dealLabel(d));
+        ob.appendChild(el('b', null, [d.address, d.town].filter(Boolean).join(', ') || 'Address not given'));
+        ob.appendChild(el('span', null, (admin ? [d.agent, d.side] : [d.side, d.gci ? usdShort(d.gci) + ' GCI' : '']).filter(Boolean).join(' · ')));
+        ob.addEventListener('click', function () { openDeal(d, ob); });
+        b.appendChild(ob);
         li.appendChild(b);
         ul.appendChild(li);
       });
@@ -1411,7 +2031,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     }
 
     // the sections, as a launcher
-    v.appendChild(el('h2', 'subhead', 'Portal Sections'));
+    v.appendChild(el('h2', 'subhead subhead--sec', 'Portal Sections'));
     var q = el('div', 'launch');
     // Ryan 17 Dec 2026: Success Cards removed from the portal (menu, Home and login page).
     visibleSections().slice(1).filter(function (s) { return s.id !== 'cards'; }).forEach(function (s) {
@@ -1473,9 +2093,13 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     var c = el('article', 'dcard dc' + (n < 0 ? ' past' : ''));
     var top = el('div', 'dc-top');
     var a = el('div', 'dc-where');
-    a.appendChild(el('div', 'dc-addr', d.address || 'Address not given'));
+    // the whole card opens the deal sheet: the address is the button, its ::after covers the card
+    var ob = el('button', 'dc-open'); ob.type = 'button'; ob.setAttribute('aria-haspopup', 'dialog'); ob.setAttribute('aria-label', dealLabel(d));
+    ob.appendChild(el('span', 'dc-addr', d.address || 'Address not given'));
     var sub = [d.town, d.side].filter(Boolean).join(' · ');
-    if (sub) a.appendChild(el('div', 'dc-town', sub));
+    if (sub) ob.appendChild(el('span', 'dc-town', sub));
+    ob.addEventListener('click', function () { openDeal(d, ob); });
+    a.appendChild(ob);
     top.appendChild(a);
     var g = el('div', 'dc-gci'); g.appendChild(el('span', 'dc-k', 'GCI')); g.appendChild(el('b', null, usd(d.gci)));
     top.appendChild(g);
@@ -1484,6 +2108,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     w.appendChild(svgIcon('calendar', 'dc-cal'));
     w.appendChild(el('b', null, fmtDate(d.closeDate)));
     w.appendChild(el('span', 'dc-rel' + (n >= 0 && n <= 30 ? ' soon' : ''), whenFromToday(n)));
+    w.appendChild(svgIcon('chev', 'dc-go'));
     c.appendChild(w);
     var dl = el('dl', 'dc-kv');
     var ld = parseDate(d.leadDate);
@@ -1525,7 +2150,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
       var g = sum(p.list, 'gci'), vol = sum(p.list, 'price');
       var pn = el('div', 'svb-p');
       var h = el('div', 'svb-h'); h.appendChild(el('i', p.sw)); h.appendChild(el('span', 'lab', p.name)); pn.appendChild(h);
-      pn.appendChild(el('div', 'svb-gci', usd(g)));
+      pn.appendChild(markCount(el('div', 'svb-gci', usd(g))));
       pn.appendChild(el('div', 'svb-share', gci ? gsh[pi] + '% of GCI' : 'No GCI yet'));
       var dl = el('dl');
       [['Deals', String(p.list.length)], ['Volume', usdShort(vol)], ['Avg GCI per Deal', p.list.length ? usdShort(g / p.list.length) : '—']].forEach(function (kv) {
@@ -1574,8 +2199,12 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     var soon = soonList.length, soonGci = soonList.reduce(function (s, d) { return s + d.gci; }, 0);
     var broker = deals.filter(isBroker).reduce(function (s, d) { return s + d.gci; }, 0);
     var k = el('div', 'kpis');
+    var gl = goals();
     if (admin) {
-      k.appendChild(tile('Total GCI', usd(gci), scope, true));
+      var ah = tile('Total GCI', usd(gci), scope, true);
+      // the goal row: All Agents = the office goal; filtered to themself = their own goal; another agent = none (never sent)
+      var gc = !gl ? null : !state.agent ? goalCtx('office', deals) : personKey(state.agent) === personKey(userName()) ? goalCtx('me', deals) : null;
+      k.appendChild(ah);
       k.appendChild(tile('Deals', String(deals.length), 'Under contract or closed'));
       k.appendChild(tile('Sales Volume', usdShort(vol), deals.length ? 'Avg price ' + usdShort(vol / deals.length) : ''));
       k.appendChild(tile('Avg GCI per Deal', deals.length ? usd(gci / deals.length) : '$0', deals.length ? 'Across ' + plural(deals.length, 'deal') : 'No deals yet'));
@@ -1588,6 +2217,8 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
       var ot = tile('Office GCI 2027', usd(off.gci2027 || 0), 'All agents · you: ' + pct(gci, off.gci2027) + '%');
       ot.className += ' office';
       ot.title = 'Every ProLegacy agent’s GCI on deals closing in 2027. Other agents’ figures are not shown.';
+      if (gl && goalNum(gl.office)) ot.querySelector('.sub').appendChild(el('span', 'sub-goal', 'Office Goal: ' + goalPct(off.gci2027 || 0, goalNum(gl.office)) + '% of\u00a0' + usdShort(goalNum(gl.office)) + ' Incl. Pending'));
+      var hg2 = heroGoal(goalCtx('me', deals)); if (hg2) hero.appendChild(hg2);
       if (!deals.length) { // nothing to average yet: no row of zeros
         k.className += ' few ' + (other.length ? 'n3' : 'n2');
         k.appendChild(hero);
@@ -1611,6 +2242,8 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
       }
     }
     v.appendChild(k);
+    if (admin) { var agc = goalStrip(gc); if (agc) v.appendChild(agc); }
+    var cmc = prodComm(admin); if (cmc) v.appendChild(cmc); // average commission vs the brokerage (hidden on the old Code.gs)
     if (other.length) {
       var allBefore = other.every(function (d) { return d.closeDate.getFullYear() < 2027; });
       var allAfter = other.every(function (d) { return d.closeDate.getFullYear() > 2027; });
@@ -1622,8 +2255,8 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     }
     if (!deals.length) {
       if (admin) {
-        var c0 = card('No Deals Yet', null);
-        c0.appendChild(el('p', 'empty', state.agent ? 'No deals closing in 2027 for ' + state.agent + ' yet.' : 'No deals closing in 2027 have been submitted yet.'));
+        var c0 = card(null, null);
+        c0.appendChild(emptyState('chart', 'No Deals Yet', state.agent ? 'No deals closing in 2027 for ' + state.agent + ' yet.' : 'No deals closing in 2027 have been submitted yet.'));
         v.appendChild(c0);
       } else {
         var e0 = el('section', 'card emptycard');
@@ -1698,6 +2331,18 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     v.appendChild(cT);
     return v;
   }
+  /** Production's average-commission card: an agent's own vs the brokerage; admins: the office figure (All Agents) or the
+   *  chosen agent vs the brokerage (from the deals admins hold, same rule as Code.gs). null on the old Code.gs. */
+  function prodComm(admin) {
+    var cb = commBlock(DEAL_YEAR); if (!cb) return null;
+    if (!admin) return commCard({ me: cb.me, office: cb.office, label: 'My Avg Commission', whose: 'your', year: DEAL_YEAR });
+    if (!state.agent) return commCard({ me: null, office: cb.office, label: 'Brokerage Avg Commission', year: DEAL_YEAR });
+    var self = personKey(state.agent) === personKey(userName());
+    var me = commFromDeals((state.data.deals || []).filter(function (d) { return d.agent === state.agent; }), DEAL_YEAR);
+    return commCard({ me: me, office: cb.office, label: self ? 'My Avg Commission' : possessive(state.agent) + ' Avg Commission', whose: self ? 'your' : possessive(state.agent), year: DEAL_YEAR });
+  }
+  /** AP possessive: "Agent Two’s", but "Ashley Matyas’" (a name ending in s takes only the apostrophe). */
+  function possessive(name) { name = String(name || ''); return /s$/i.test(name) ? name + '\u2019' : name + '\u2019s'; }
   // the deals table (wide screens) / deal cards (below 1200px), soonest first. An agent's own table has no Agent column.
   function dealTable(list) {
     var admin = isAdmin();
@@ -1712,6 +2357,17 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     var t = table(heads, rows, admin ? [5, 6] : [4, 5],
       function (ri) { return daysFromToday(sorted[ri].closeDate) < 0 ? 'past' : null; },
       { mode: 'wide', card: function (ri) { return dealCard(sorted[ri]); } });
+    // wide screens: the address is a button, and a click anywhere on the row (not while selecting text) opens the deal sheet
+    var addrCol = admin ? 2 : 1;
+    [].forEach.call(t.querySelectorAll('tbody tr'), function (tr, ri) {
+      var d = sorted[ri], td = tr.cells[addrCol]; if (!d || !td) return;
+      tr.classList.add('is-open');
+      var b = el('button', 'cell-open', d.address || 'Address not given'); b.type = 'button';
+      b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-label', dealLabel(d));
+      td.textContent = ''; td.appendChild(b);
+      b.addEventListener('click', function (e) { e.stopPropagation(); openDeal(d, b); });
+      tr.addEventListener('click', function () { if (window.getSelection && String(window.getSelection())) return; openDeal(d, b); });
+    });
     foldDealCards(t.querySelector('.rt-cards'), sorted);
     return t;
   }
@@ -1750,7 +2406,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     var t2 = tile('Office Transactions', String(tot.deals), 'All agents · you: ' + pct(me ? me.deals : 0, tot.deals) + '%'); t2.className += ' office'; k.appendChild(t2);
     v.appendChild(k);
     var c = card('My Share of the Office, 2026', 'Source: 2026 Summary tab. The rest of the office is shown as one total.');
-    if (!me) c.appendChild(el('p', 'empty', 'The 2026 Summary tab has no row for you. If you closed deals in 2026, ask the office to add them.'));
+    if (!me) c.appendChild(emptyState('chart', 'No 2026 Row for You', 'The 2026 Summary tab has no row for you. If you closed deals in 2026, ask the office to add them.'));
     else {
       c.appendChild(segbar('Sales Volume', [{ name: 'You', color: 's2', value: me.volume }, { name: 'Rest of the Office', color: 's3', value: Math.max(0, tot.volume - me.volume) }], usdShort));
       c.appendChild(segbar('Transactions', [{ name: 'You', color: 's2', value: me.deals }, { name: 'Rest of the Office', color: 's3', value: Math.max(0, tot.deals - me.deals) }], function (n) { return plural(n, 'transaction'); }));
@@ -1793,13 +2449,107 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   }
 
   // ---------- Lenders & Title (admins only) ----------
-  function pct2(n) { return n === null || n === undefined ? '—' : n.toFixed(2) + '%'; }
+  // rates are shown and compared at 2 decimals, rounded the way Code.gs rounds them (2.375 -> 2.38)
+  // half-up, also for halves binary numbers can't hold (2.345 -> 2.35, 1.005 -> 1.01); the same expression as Code.gs round2_
+  function hund(n) { return Math.round(n * 100 + 1e-7); }
+  function round2(n) { return hund(n) / 100; }
+  // a rate that is averaged: above 0 and no higher than RATE_MAX (10%). Above that it is a typo: Check These Deals lists it
+  // as "looks wrong" and it is left out of every average, here and in Code.gs (rateOk_), so one typo can't move the brokerage
+  // average every agent sees.
+  var RATE_MAX = 10;
+  function rateOk(r) { return typeof r === 'number' && isFinite(r) && r > 0 && r <= RATE_MAX; }
+  function pct2(n) { return n === null || n === undefined ? '—' : round2(n).toFixed(2) + '%'; }
   function rateRange(lo, hi) { return lo === null ? '—' : lo === hi ? pct2(lo) : pct2(lo) + '–' + pct2(hi); }
-  function notAveraged(flat, missing) {
+  function notAveraged(flat, missing, wrong) {
     var p = [];
     if (flat) p.push('+' + flat + ' Flat-Fee Deal' + (flat === 1 ? '' : 's'));
-    if (missing) p.push(missing + ' Rate Missing');
-    return p.join(' · ');
+    if (missing) p.push(missing === 1 ? '1 Rate Missing' : missing + ' Rates Missing');
+    if (wrong) p.push(wrong === 1 ? '1 Rate Looks Wrong' : wrong + ' Rates Look Wrong');
+    return p.join(' \u00b7 ');
+  }
+
+  // ---------- Average commission: a person vs the brokerage (25 Dec 2026) ----------
+  // Ryan: "Add average commission on each agent portal and show brokerage average commission. Red is they are below and
+  // green is they are above the brokerage average. Add a disclaimer Commission is always negotiable."
+  // Same definition as Lenders & Title (partnerStats) and Code.gs commission_: a simple average of each deal's Commission
+  // Rate over the deals closing in that year with a rate above 0 (flat-fee deals and deals with no rate are left out).
+  // state.data.commission = { "2027": { me: {avg, n}, office: {avg, n} } } from the updated Code.gs; an agent's answer holds
+  // only those aggregates. No commission key (the old Code.gs) hides every average-commission card (Lenders & Title, which
+  // admins already had, keeps working from the deals as before).
+  var COMM_NOTE = 'Commission is always negotiable.';
+  var COMM_CHIP = { above: ['Above Brokerage Avg', 'up'], below: ['Below Brokerage Avg', 'down'], even: ['Even With Brokerage Avg', 'even'] };
+  function commAgg(a) { // {avg, n} as sent, made safe: avg is a number above 0 or null; n a whole number
+    a = a && typeof a === 'object' ? a : {};
+    var avg = typeof a.avg === 'number' && isFinite(a.avg) && a.avg > 0 ? round2(a.avg) : null;
+    var n = typeof a.n === 'number' && isFinite(a.n) && a.n > 0 ? Math.round(a.n) : 0;
+    return { avg: avg, n: avg === null ? 0 : n };
+  }
+  function commBlock(year) {
+    var c = state.data && state.data.commission, y = c && typeof c === 'object' ? c[String(year)] : null;
+    if (!y || typeof y !== 'object' || !y.office || typeof y.office !== 'object') return null;
+    return { me: commAgg(y.me), office: commAgg(y.office) };
+  }
+  /** 'above' | 'below' | 'even', compared at the shown precision (2.37% vs 2.37% is even); null when either is missing. */
+  function commCmp(mine, office) {
+    if (mine === null || mine === undefined || office === null || office === undefined) return null;
+    var a = hund(mine), b = hund(office);
+    return a > b ? 'above' : a < b ? 'below' : 'even';
+  }
+  /** The status chip: words and an arrow, never colour alone (green above, red below, neutral even). */
+  function commChip(kind) {
+    var c = el('span', 'cmchip is-' + kind);
+    c.appendChild(svgIcon(COMM_CHIP[kind][1], 'cmchip-i'));
+    c.appendChild(el('span', null, COMM_CHIP[kind][0]));
+    return c;
+  }
+  function commNote(cls) { return el('p', 'cm-note' + (cls ? ' ' + cls : ''), COMM_NOTE); }
+  /** One person's average from the deals the page holds (admins only: agents' deals never carry a rate). */
+  function commFromDeals(list, year) {
+    var r = [];
+    list.forEach(function (d) {
+      var c = d.closeDate || parseDate(d.close);
+      if (c && c.getFullYear() === year && rateOk(d.rate)) r.push(d.rate);
+    });
+    var a = avgOf(r);
+    return { avg: a === null ? null : round2(a), n: r.length };
+  }
+  /**
+   * The average-commission card. o = { me: {avg, n} | null (office only), office: {avg, n}, label, whose, year, compact }.
+   * Person: label, big figure (or "No Commission Rates Yet"), status chip, "Brokerage Avg 2.37%", the disclaimer right
+   * under the figures, and (not compact) what was averaged. Office only (admin, All Agents): the office figure, the deal
+   * count and the disclaimer.
+   */
+  function commCard(o) {
+    var person = !!o.me, kind = person ? commCmp(o.me.avg, o.office.avg) : null;
+    var s = el('section', 'card commcard' + (o.compact ? ' commcard--compact' : '') + (person ? '' : ' commcard--office') + (kind ? ' is-' + kind : ''));
+    var fig = el('div', 'cm-fig');
+    var h = el('h2', 'cm-lab', o.label); fig.appendChild(h);
+    var row = el('div', 'cm-row');
+    var avg = person ? o.me.avg : o.office.avg;
+    if (avg === null) row.appendChild(el('div', 'cm-val is-none', person ? 'No Commission Rates Yet' : 'No Rates Yet'));
+    else row.appendChild(markCount(el('div', 'cm-val', pct2(avg))));
+    if (kind) row.appendChild(commChip(kind));
+    fig.appendChild(row);
+    var cmp = el('div', 'cm-cmp'); // the brokerage figure and the disclaimer, right under the person's figure
+    if (person) {
+      var sub = el('div', 'cm-sub');
+      sub.appendChild(document.createTextNode('Brokerage Avg '));
+      sub.appendChild(el('b', null, o.office.avg === null ? 'Not Enough Deals Yet' : pct2(o.office.avg)));
+      cmp.appendChild(sub);
+    } else cmp.appendChild(el('div', 'cm-sub', o.office.n ? 'Across ' + plural(o.office.n, 'Deal') + ' Closing in ' + o.year : 'No ' + o.year + ' Deals With a Rate Yet'));
+    cmp.appendChild(commNote());
+    fig.appendChild(cmp);
+    s.appendChild(fig);
+    if (!o.compact) {
+      var why = person
+        ? (o.me.n ? capFirst(o.whose) + ' average covers ' + plural(o.me.n, 'deal') + ' closing in ' + o.year + ' with a commission rate; '
+          : 'None of ' + o.whose + ' deals closing in ' + o.year + ' has a commission rate yet; ') +
+          (o.office.avg !== null ? 'the brokerage average covers ' + plural(o.office.n, 'deal') + ' across the office. '
+            : 'the brokerage average shows once enough deals across the office have a rate. ')
+        : 'Every agent’s deals closing in ' + o.year + ' with a commission rate. Agents see their own average beside this figure. ';
+      s.appendChild(el('p', 'cm-basis', why + 'A simple average of the rate on each deal; flat-fee deals, deals with no rate and rates above ' + RATE_MAX + '% are left out.'));
+    }
+    return s;
   }
   // a compact table (stays a table on phone: short columns). heads: [[label, cls]]; rows: { cells: [...], cls }.
   // A number cell is money: the full figure, shortened ($1.1M) below 480px so five columns fit a 360px phone.
@@ -1860,8 +2610,8 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     var s = partnerStats(all, { year: DEAL_YEAR, closedOnly: closedOnly, today: today });
     var scope = closedOnly ? 'Deals closed so far in ' + DEAL_YEAR + ' (projected close)' : 'All deals closing in ' + DEAL_YEAR;
     if (!s.deals.length) {
-      var c0 = card('No Deals Yet', null);
-      c0.appendChild(el('p', 'empty', closedOnly ? 'None of the ' + DEAL_YEAR + ' deals has reached its projected closing date yet. Choose All ' + DEAL_YEAR + ' Deals to see every deal.'
+      var c0 = card(null, null);
+      c0.appendChild(emptyState('bank', 'No Deals Yet', closedOnly ? 'None of the ' + DEAL_YEAR + ' deals has reached its projected closing date yet. Choose All ' + DEAL_YEAR + ' Deals to see every deal.'
         : 'No deals closing in ' + DEAL_YEAR + ' have been submitted yet.'));
       v.appendChild(c0);
       return v;
@@ -1871,8 +2621,10 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     var k = el('div', 'kpis four');
     k.appendChild(tile('Loan Volume', usdShort(s.loanVol), scope + '. Loan Amount only.', true));
     k.appendChild(tile('Financed Deals', String(s.financed), s.noLoan + ' cash or no loan'));
-    k.appendChild(tile('Kelly Title Group', plural(s.kelly.deals, 'deal'), usdShort(s.kelly.sale) + ' sale volume\u00a0· ' + s.kelly.share + '% of deals'));
-    k.appendChild(tile('Office Avg Commission', pct2(s.office.avg), s.office.n ? 'Across ' + plural(s.office.n, 'deal') : 'No commission rates yet'));
+    k.appendChild(tile('Kelly Title Group', plural(s.kelly.deals, 'deal'), usdShort(s.kelly.sale) + ' sale volume · ' + s.kelly.share + '% of deals'));
+    var oc = tile('Brokerage Avg Commission', pct2(s.office.avg), s.office.n ? 'Across ' + plural(s.office.n, 'deal') : 'No commission rates yet');
+    oc.querySelector('.sub').appendChild(el('span', 'sub-note', COMM_NOTE)); // inside .sub: the tile keeps its 3 grid rows (phone subgrid)
+    k.appendChild(oc);
     v.appendChild(k);
 
     // Loan Volume by Lender: bars beside the ranked table (stacked below 1100px), like GCI by Lead Source
@@ -1943,12 +2695,13 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     v.appendChild(cA);
 
     // Average Commission by Agent: table on wide screens, cards below 700px
-    var cC = card('Average Commission by Agent', scope + '. A simple average of the commission rate on each deal, highest first. Flat-fee deals and deals with no rate are left out of the average.');
+    var cC = card('Average Commission by Agent', scope + '. A simple average of the commission rate on each deal, highest first. Flat-fee deals, deals with no rate and rates above ' + RATE_MAX + '% are left out of the average. Each agent is marked Above, Below or Even With the brokerage average.');
+    cC.appendChild(commNote('cm-note--card'));
     var crow = s.commission.map(function (a) {
-      return [a.crank ? String(a.crank) : '', a.name, pct2(a.avg), String(a.rates.length), rateRange(a.low, a.high), notAveraged(a.flat, a.missing)];
+      return [a.crank ? String(a.crank) : '', a.name, pct2(a.avg), String(a.rates.length), rateRange(a.low, a.high), notAveraged(a.flat, a.missing, a.wrong)];
     });
-    crow.push(['', 'Office Average', pct2(s.office.avg), String(s.office.n), rateRange(s.office.low, s.office.high), notAveraged(s.office.flat, s.office.missing)]);
-    cC.appendChild(table(['#', 'Agent', 'Avg Commission', 'Deals Averaged', 'Low–High', 'Not Averaged'], crow, [2, 3, 4],
+    crow.push(['', 'Brokerage Average', pct2(s.office.avg), String(s.office.n), rateRange(s.office.low, s.office.high), notAveraged(s.office.flat, s.office.missing, s.office.wrong)]);
+    var ctab = table(['#', 'Agent', 'Avg Commission', 'Deals Averaged', 'Low–High', 'Not Averaged'], crow, [2, 3, 4],
       function (ri) { return ri === s.commission.length ? 'total' : null; },
       { mode: 'narrow', card: function (ri) {
         var r = crow[ri], tot = ri === s.commission.length;
@@ -1957,9 +2710,11 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
         var who = el('div'); who.appendChild(el('h3', null, r[1]));
         if (r[0]) who.appendChild(el('div', 'pa-sub', 'Rank ' + r[0]));
         top.appendChild(who);
-        var av = el('div', 'cm-avg'); av.appendChild(el('span', 'dc-k', 'Avg Commission')); av.appendChild(el('b', null, r[2]));
+        var ck = tot ? null : commCmp(s.commission[ri].avg, s.office.avg);
+        var av = el('div', 'cm-avg'); av.appendChild(el('span', 'dc-k', 'Avg Commission')); av.appendChild(el('b', ck ? 'is-' + ck : null, r[2]));
         top.appendChild(av);
         c.appendChild(top);
+        if (ck) { var vs = el('div', 'cm-vs'); vs.appendChild(commChip(ck)); c.appendChild(vs); }
         var dl = el('dl');
         [['Deals Averaged', r[3]], ['Low–High', r[4]], ['Not Averaged', r[5]]].forEach(function (p) {
           if (p[0] === 'Not Averaged' && !p[1]) return;
@@ -1967,7 +2722,17 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
         });
         c.appendChild(dl);
         return c;
-      } }));
+      } });
+    // wide screens: each agent's average gets the same Above / Below / Even With chip as the phone cards
+    [].forEach.call(ctab.querySelectorAll('tbody tr'), function (tr, ri) {
+      var a = s.commission[ri], td = tr.cells[2], ck = a ? commCmp(a.avg, s.office.avg) : null;
+      if (!ck || !td) return;
+      td.textContent = ''; td.className += ' cm-td';
+      td.appendChild(el('div', 'cm-cellv is-' + ck, pct2(a.avg)));
+      td.appendChild(commChip(ck));
+    });
+    cC.appendChild(ctab);
+    cC.appendChild(commNote('cm-note--end')); // phones: the list runs several screens, so the note is at its end too
     v.appendChild(cC);
 
     // Check These Deals: what to fix on the deal sheet
@@ -1983,7 +2748,17 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
             : 'No commission rate');
         }).join('; ')];
       });
-      cX.appendChild(table(['Agent', 'Address', 'Projected Close', 'What’s Missing'], xrows, [], null, { mode: 'narrow' }));
+      cX.appendChild(table(['Agent', 'Address', 'Projected Close', 'What’s Missing'], xrows, [], null, { mode: 'narrow', card: function (ri) {
+        var r = xrows[ri], c = el('article', 'dcard');
+        c.appendChild(el('h3', null, r[1]));
+        c.appendChild(el('div', 'pa-sub', r[0]));
+        var dl = el('dl');
+        [['Projected Close', r[2]], ['What’s Missing', r[3]]].forEach(function (p) {
+          var x = el('div', p[0] === 'What’s Missing' ? 'wide' : null); x.appendChild(el('dt', null, p[0])); x.appendChild(el('dd', null, p[1] || '—')); dl.appendChild(x);
+        });
+        c.appendChild(dl);
+        return c;
+      } }));
       v.appendChild(cX);
     }
     return v;
@@ -2008,7 +2783,13 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
       fr.title = 'Transaction Submission Form';
       fr.src = url + (url.indexOf('?') > 0 ? '&' : '?') + 'embedded=true';
       fr.loading = 'lazy';
-      v.appendChild(fr);
+      var fw = el('div', 'formwrap');
+      var fs = el('div', 'formskel'); fs.setAttribute('aria-hidden', 'true');
+      ['sk sk-t w60', 'sk sk-l w90', 'sk sk-l w75', 'sk sk-box', 'sk sk-box', 'sk sk-box'].forEach(function (k) { fs.appendChild(el('span', k)); });
+      var dropSkel = function () { if (fs.parentNode) fs.parentNode.removeChild(fs); };
+      fr.addEventListener('load', dropSkel); setTimeout(dropSkel, 12000);
+      fw.appendChild(fr); fw.appendChild(fs);
+      v.appendChild(fw);
     }
     return v;
   }
@@ -2031,7 +2812,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
         ? (c.section === 'resources' || ['announcements', 'announcement', 'onboarding', 'training', 'links'].indexOf(c.section) < 0)
         : c.section === sectionId;
     });
-    if (!items.length) { var c = card(null, null); c.appendChild(el('p', 'empty', emptyText)); v.appendChild(c); return v; }
+    if (!items.length) { var c = card(null, null); c.appendChild(emptyState(sectionId === 'training' ? 'play' : 'folder', 'Coming Soon', emptyText)); v.appendChild(c); return v; }
     var grid = el('div', 'rgrid');
     items.forEach(function (it) {
       var a = el('a', 'rcard');
@@ -2062,7 +2843,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     var v = el('div');
     v.appendChild(sechead('Useful Links', 'Office forms, MLS, mortgage tools and license logins in one place.'));
     var items = (state.data.content || []).filter(function (c) { return c.section === 'links' && c.link; });
-    if (!items.length) { var e = card(null, null); e.appendChild(el('p', 'empty', 'Links will appear here soon.')); v.appendChild(e); return v; }
+    if (!items.length) { var e = card(null, null); e.appendChild(emptyState('link', 'Coming Soon', 'Links will appear here soon.')); v.appendChild(e); return v; }
     var groups = [], byName = {};
     items.forEach(function (it) {
       var g = it.details || 'More';
@@ -2137,7 +2918,12 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   function progressBar(pct, cls) {
     var b = el('div', 'prog' + (cls ? ' ' + cls : '')); b.setAttribute('role', 'progressbar');
     b.setAttribute('aria-valuemin', '0'); b.setAttribute('aria-valuemax', '100'); b.setAttribute('aria-valuenow', String(pct));
-    var i = el('i'); i.style.width = pct + '%'; b.appendChild(i); return b;
+    var i = el('i');
+    if (state.anim && pct > 0 && !reducedMotion() && window.requestAnimationFrame) {
+      i.style.width = '0%'; b.className += ' prog--grow';
+      requestAnimationFrame(function () { requestAnimationFrame(function () { i.style.width = pct + '%'; }); });
+    } else i.style.width = pct + '%';
+    b.appendChild(i); return b;
   }
   function statusEl() {
     var s = el('span', 'onb-status' + (onb.status === 'error' ? ' bad' : ''), onb.status === 'saving' ? 'Saving…' : onb.status === 'saved' ? 'All changes saved' : onb.status === 'error' ? onb.err : '');
@@ -2159,7 +2945,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
       fetch(API, { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', cache: 'no-store', redirect: 'follow' })
         .then(function (r) { return r.json(); })
         .then(done)
-        .catch(function () { done({ ok: false, error: 'the server did not answer. Check your connection and try again.' }); });
+        .catch(function () { done({ ok: false, offline: true, error: 'the server did not answer. Check your connection and try again.' }); });
     }
   }
   function callApi(payload, done) {
@@ -2168,12 +2954,12 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     post(body, 'portalAction', done);
   }
   function onbSave(payload, apply, after) {
-    var before = JSON.stringify(onbList());
+    var before = JSON.stringify(onbList()), gen = sessGen;
     if (apply) apply();
     onb.pending++; onb.status = 'saving'; onb.err = '';
     onbRender();
     callApi(payload, function (res) {
-      if (!state.data) return; // signed out while this was on its way
+      if (gen !== sessGen || !state.data) return; // signed out (or someone else signed in) while this was on its way
       onb.pending = Math.max(0, onb.pending - 1);
       if (signInGone(res)) return;
       if (res && res.ok && res.onboarding) {
@@ -2198,8 +2984,9 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   }
   function onbPoll() {
     if (state.tab !== 'onboarding' || !state.auth || onb.pending || document.hidden || $('portal').hidden || !onbTemplate()) return;
+    var gen = sessGen;
     callApi({ action: 'onbList' }, function (res) {
-      if (!state.data || signInGone(res)) return;
+      if (gen !== sessGen || !state.data || signInGone(res)) return;
       if (!res || !res.ok || !res.onboarding || onb.pending) return;
       if (JSON.stringify(res.onboarding) === JSON.stringify(onbList())) return;
       state.data.onboarding = res.onboarding;
@@ -2226,13 +3013,14 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     }
     c.appendChild(head);
     if (!tpl) {
-      c.appendChild(el('p', 'empty', 'The onboarding checklist is being set up. Check back soon.'));
+      c.appendChild(emptyState('list', 'Coming Soon', 'The onboarding checklist is being set up. Check back soon.'));
     } else {
       if (onb.form === 'new') c.appendChild(onbInfoForm(null));
       var all = onbList().slice().sort(function (a, b) { return String(b.created).localeCompare(String(a.created)); });
       var active = all.filter(function (x) { return !x.archived; }), archived = all.filter(function (x) { return x.archived; });
       var shown = onb.archived ? archived : active;
-      if (!shown.length) c.appendChild(el('p', 'empty', onb.archived ? 'No archived checklists.' : 'No checklists yet. Start one when a new agent joins.'));
+      if (!shown.length) c.appendChild(onb.archived ? emptyState('list', 'No Archived Checklists', 'Checklists you archive are kept here.')
+        : emptyState('list', 'No Checklists Yet', 'Start one when a new agent joins.', onb.form === 'new' ? null : 'Start a Checklist', function () { onb.form = 'new'; render(); var f = document.getElementById('onbAgent'); if (f) f.focus(); }));
       else {
         var list = el('div', 'onb-list');
         shown.forEach(function (x) {
@@ -2251,7 +3039,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
           pr.appendChild(el('span', 'prog-l', k.done + ' of ' + k.total + ' · ' + k.pct + '%'));
           b.appendChild(pr);
           var nx = el('div', 'onb-next');
-          nx.appendChild(el('span', 'onb-k', k.next ? 'Next up' : 'Status'));
+          nx.appendChild(el('span', 'onb-k', k.next ? 'Next Up' : 'Status'));
           nx.appendChild(el('span', null, k.next ? onbLabel(k.next) : 'Complete'));
           b.appendChild(nx);
           b.addEventListener('click', function () { onb.open = x.id; onb.item = null; onb.form = null; onb.confirmArchive = false; render(); window.scrollTo(0, 0); });
@@ -2260,7 +3048,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
         c.appendChild(list);
       }
       if (archived.length || onb.archived) {
-        var t = el('button', 'onb-textbtn', onb.archived ? '← Back to active checklists' : 'Show archived (' + archived.length + ')'); t.type = 'button';
+        var t = el('button', 'onb-textbtn', onb.archived ? '← Back to Active Checklists' : 'Show Archived (' + archived.length + ')'); t.type = 'button';
         t.addEventListener('click', function () { onb.archived = !onb.archived; render(); });
         c.appendChild(t);
       }
@@ -2531,6 +3319,888 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     return li;
   }
 
+  // ---------- app shell (spec 01): run modes, bottom tab bar, sheets, install help, splash, offline, toast, pull to refresh ----------
+  // The run mode was set on <html> by the head script: pl-frame (inside the Lofty iframe or Apps Script's own frame),
+  // pl-shell (the page on its own), pl-standalone (opened from the home screen), pl-native (the later store app).
+  function hasCls(c) { return (' ' + document.documentElement.className + ' ').indexOf(' ' + c + ' ') >= 0; }
+  var MODE = { frame: hasCls('pl-frame'), shell: hasCls('pl-shell'), standalone: hasCls('pl-standalone'), native: hasCls('pl-native') };
+  function mq(q) { try { return window.matchMedia ? window.matchMedia(q) : null; } catch (e) { return null; } }
+  var TABBAR_MQ = mq('(max-width:899px)'), COARSE_MQ = mq('(pointer:coarse)'), REDUCED_MQ = mq('(prefers-reduced-motion: reduce)');
+  function tabbarOn() { return MODE.shell && !!TABBAR_MQ && TABBAR_MQ.matches; }
+  function reducedMotion() { return !!(REDUCED_MQ && REDUCED_MQ.matches); }
+  function inAppsScript() { return !!(window.google && google.script); }
+  var PRIMARY = ['home', 'production', 'submit', 'links']; // the bottom bar; every other section sits in More
+  var SHORT = { submit: 'Submit', links: 'Links' };      // phone labels (the full label from 600px)
+  var deferredPrompt = null; // Chrome's install prompt, kept for the Install button (never shown inside the iframe)
+
+  function scrollTopNow() {
+    try { window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+  }
+  function buildTabbar() {
+    var bar = $('tabbar'); if (!bar) return;
+    bar.textContent = '';
+    bar.hidden = !MODE.shell; // never in Frame mode; CSS shows it only when signed in and below 900px
+    visibleSections().forEach(function (s) {
+      if (PRIMARY.indexOf(s.id) < 0) return;
+      var b = el('button'); b.type = 'button'; b.setAttribute('data-nav', s.id);
+      var short = SHORT[s.id] || s.label;
+      b.appendChild(svgIcon(s.icon, 'ti'));
+      b.appendChild(el('span', 'tb-short', short));
+      b.appendChild(el('span', 'tb-full', s.label));
+      if (short !== s.label) b.setAttribute('aria-label', s.label);
+      b.addEventListener('click', function () {
+        if (state.tab === s.id && !state.psub && !(s.id === 'onboarding' && onb.open)) scrollTopNow(); // the current section: back to the top
+        else go(s.id);
+      });
+      bar.appendChild(b);
+    });
+    var m = el('button'); m.type = 'button'; m.setAttribute('data-nav', 'more');
+    m.setAttribute('aria-haspopup', 'dialog'); m.setAttribute('aria-expanded', 'false'); m.setAttribute('aria-controls', 'more');
+    m.appendChild(svgIcon('more', 'ti')); m.appendChild(el('span', null, 'More'));
+    m.addEventListener('click', function () { openSheet($('more'), m); });
+    bar.appendChild(m);
+    markTabbar();
+  }
+  function buildMore() {
+    var list = $('morelist'); if (!list) return;
+    list.textContent = '';
+    visibleSections().forEach(function (s) {
+      if (PRIMARY.indexOf(s.id) >= 0) return;
+      var b = el('button', 'moreitem'); b.type = 'button'; b.setAttribute('data-go', s.id);
+      b.appendChild(svgIcon(s.icon, 'ti'));
+      var t = el('span'); t.appendChild(el('b', null, s.label)); t.appendChild(el('small', null, s.blurb)); b.appendChild(t);
+      b.addEventListener('click', function () { go(s.id); }); // go() closes the sheet
+      list.appendChild(b);
+    });
+    var util = $('moreutil'); util.textContent = '';
+    util.hidden = MODE.native; // the store app never points people to a web install
+    if (!MODE.native) {
+      var u = el('button', 'moreitem'); u.type = 'button'; u.id = 'moreinstall';
+      u.appendChild(svgIcon('phone', 'ti'));
+      var ut = el('span');
+      ut.appendChild(el('b', null, MODE.standalone ? 'Install on Another Device' : 'Get the App'));
+      ut.appendChild(el('small', null, MODE.standalone ? 'Steps for another phone, tablet or computer.' : 'Put the portal on your home screen.'));
+      u.appendChild(ut);
+      u.addEventListener('click', function () { openInstall(document.querySelector('#tabbar [data-nav="more"]') || u); });
+      util.appendChild(u);
+    }
+    markTabbar();
+  }
+  // the current section in the bottom bar (More holds it when it isn't one of the four) and in the More list
+  function markTabbar() {
+    var inPrimary = PRIMARY.indexOf(state.tab) >= 0;
+    document.querySelectorAll('#tabbar button').forEach(function (b) {
+      var nav = b.getAttribute('data-nav');
+      if (nav === state.tab || (nav === 'more' && !inPrimary)) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('#morelist button').forEach(function (b) {
+      if (b.getAttribute('data-go') === state.tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+  }
+  // #meta (name, Updated, Refresh, Lock) lives in the More sheet while the bottom bar shows, in the header otherwise
+  function placeMeta() {
+    var meta = $('meta'), acct = $('moreacct'), panel = $('navpanel');
+    if (!meta || !acct || !panel) return;
+    var inSheet = tabbarOn() && !!state.data;
+    if (inSheet && meta.parentNode !== acct) acct.appendChild(meta);
+    else if (!inSheet && meta.parentNode !== panel) panel.appendChild(meta);
+    $('lock').textContent = inSheet ? 'Sign Out' : 'Lock';
+    // More has its own Get the App row. The installed app keeps the header button from 900px (no More sheet there): it opens
+    // the install sheet titled Install on Another Device. The native (store) app never shows it.
+    $('getapp').hidden = inSheet || MODE.native;
+    if (!inSheet && sheetOpen && sheetOpen.id === 'more') closeSheet(sheetOpen, false, true);
+  }
+
+  // ---- sheets (More, Get the App; the deal sheet reuses openSheet / closeSheet) ----
+  var sheetOpen = null, sheetOpener = null;
+  var SHEET_INERT = ['top', 'login', 'offline', 'portal', 'tabbar'];
+  function focusables(root) {
+    return [].slice.call(root.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])'))
+      .filter(function (n) { return n.offsetParent !== null && !n.closest('[hidden]'); });
+  }
+  function setInert(on) {
+    SHEET_INERT.forEach(function (id) {
+      var n = $(id); if (!n) return;
+      if (on) { n.setAttribute('inert', ''); n.setAttribute('aria-hidden', 'true'); }
+      else { n.removeAttribute('inert'); n.removeAttribute('aria-hidden'); }
+    });
+  }
+  /** Opens a sheet (bottom sheet on phones, centred panel from 900px). Android back, Esc, the close button and the scrim close it. */
+  function openSheet(node, opener) {
+    if (!node) return;
+    var swap = !!sheetOpen && sheetOpen !== node;
+    if (sheetOpen === node) return;
+    if (swap) closeSheet(sheetOpen, true, true); // one sheet at a time; the history entry is reused below
+    hideTip(); setNav(false);
+    sheetOpen = node; sheetOpener = opener || document.activeElement;
+    $('scrim').hidden = false; node.hidden = false;
+    // a sheet always opens at its top (the deal sheet is reused: the last deal's scroll position must not carry over)
+    node.scrollTop = 0; [].forEach.call(node.querySelectorAll('.sheet-body'), function (b) { b.scrollTop = 0; });
+    document.documentElement.classList.add('sheet-open');
+    setInert(true);
+    if (sheetOpener && sheetOpener.hasAttribute && sheetOpener.hasAttribute('aria-expanded')) sheetOpener.setAttribute('aria-expanded', 'true');
+    var f = focusables(node.querySelector('.sheet-body') || node)[0] || node.querySelector('.sheet-x');
+    try { f.focus({ preventScroll: true }); } catch (e) { try { f.focus(); } catch (e1) {} }
+    if (!inAppsScript()) { // a history entry, so the phone's back button closes the sheet
+      try { if (swap && history.state && history.state.plSheet) history.replaceState({ plSheet: node.id }, ''); else history.pushState({ plSheet: node.id }, ''); } catch (e2) {}
+    }
+  }
+  function closeSheet(node, fromPop, noFocus) {
+    if (!node || node.hidden) return;
+    node.hidden = true;
+    if (sheetOpen === node) {
+      $('scrim').hidden = true;
+      document.documentElement.classList.remove('sheet-open');
+      setInert(false);
+    }
+    var op = sheetOpener;
+    sheetOpen = null; sheetOpener = null;
+    if (op && op.hasAttribute && op.hasAttribute('aria-expanded')) op.setAttribute('aria-expanded', 'false');
+    if (!fromPop) { try { if (history.state && history.state.plSheet === node.id) history.back(); } catch (e) {} }
+    if (!noFocus && op && op.focus && document.body.contains(op) && op.offsetParent !== null) { try { op.focus(); } catch (e1) {} }
+  }
+  function closeAllSheets() { if (sheetOpen) closeSheet(sheetOpen, false, true); }
+
+  // ---- install help ----
+  function platform() {
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    return { os: ios ? 'ios' : /Android/.test(ua) ? 'android' : 'desktop', iosOther: ios && /CriOS|FxiOS|EdgiOS/.test(ua) };
+  }
+  var SHARE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11"/><path d="m8 7.5 4-4 4 4"/><path d="M7 10.5H6a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-1"/></svg>';
+  function steps(list) {
+    var ol = el('ol', 'inst-steps');
+    list.forEach(function (x) { var li = el('li'); if (typeof x === 'string') li.textContent = x; else li.appendChild(x); ol.appendChild(li); });
+    return ol;
+  }
+  function promptButton(box) {
+    var b = el('button', 'btn btn--gold btn--lg', 'Install the App'); b.type = 'button';
+    b.addEventListener('click', function () {
+      var e = deferredPrompt; if (!e) return;
+      try { e.prompt(); } catch (x) {}
+      Promise.resolve(e.userChoice).then(function (c) {
+        if (!c || c.outcome !== 'accepted') return;
+        deferredPrompt = null;
+        box.textContent = '';
+        box.appendChild(el('p', 'inst-done', 'Installed. Open ProLegacy from your home screen.'));
+        $('status-live').textContent = 'Installed. Open ProLegacy from your home screen.';
+        var card = document.querySelector('.instcard'); if (card) card.parentNode.removeChild(card);
+      }, function () {});
+    });
+    return b;
+  }
+  function installIos(p) {
+    var d = el('div');
+    var s2 = document.createDocumentFragment();
+    s2.appendChild(document.createTextNode('Tap the Share button '));
+    var ic = el('span', 'inst-share'); ic.innerHTML = SHARE_SVG; s2.appendChild(ic);
+    s2.appendChild(document.createTextNode(' at the bottom of the screen (top right on iPad).'));
+    var s2w = el('span'); s2w.appendChild(s2);
+    d.appendChild(steps([
+      p.iosOther ? 'Open this page in Safari. You are in another browser: copy the link below, open Safari and paste it.' : 'Open this page in Safari.',
+      s2w, 'Scroll down and tap Add to Home Screen.', 'Tap Add. The ProLegacy icon appears on your home screen.']));
+    d.appendChild(el('p', 'inst-note', 'Sign in once inside the app. It keeps its own sign-in, separate from Safari.'));
+    return d;
+  }
+  function installAndroid() {
+    var d = el('div');
+    if (deferredPrompt) { var box = el('div', 'inst-act'); box.appendChild(promptButton(box)); d.appendChild(box); }
+    else d.appendChild(steps(['Open this page in Chrome.', 'Tap the menu (three dots) at the top right.', 'Tap Install App or Add to Home Screen.']));
+    return d;
+  }
+  function installDesktop() {
+    var d = el('div');
+    if (deferredPrompt) { var box = el('div', 'inst-act'); box.appendChild(promptButton(box)); d.appendChild(box); }
+    else d.appendChild(el('p', 'inst-note', 'In Chrome or Edge, click the install icon at the right end of the address bar, or open the browser menu and choose Install ProLegacy Realty. On a Mac in Safari, choose File, then Add to Dock.'));
+    return d;
+  }
+  function buildInstall() {
+    var body = $('installbody'); body.textContent = '';
+    $('install-h').textContent = MODE.standalone ? 'Install on Another Device' : 'Get the App';
+    body.appendChild(el('p', 'inst-intro', 'Put the portal on your home screen. It opens full screen, like any other app.'));
+    var p = platform();
+    var parts = [
+      { os: 'ios', title: 'On an iPhone or iPad', make: function () { return installIos(p); } },
+      { os: 'android', title: 'On an Android Phone', make: installAndroid },
+      { os: 'desktop', title: 'On a Computer', make: installDesktop }
+    ];
+    parts.sort(function (a, b) { return (a.os === p.os ? 0 : 1) - (b.os === p.os ? 0 : 1); });
+    parts.forEach(function (x, i) {
+      if (!i) { var sec = el('section', 'inst-sec'); sec.appendChild(el('h3', null, x.title)); sec.appendChild(x.make()); body.appendChild(sec); return; }
+      var det = el('details', 'inst-more'); det.appendChild(el('summary', null, x.title)); det.appendChild(x.make()); body.appendChild(det);
+    });
+    var foot = el('div', 'inst-foot');
+    var url = el('p', 'inst-url');
+    // a line break may come only after a slash or a dot, never inside a word or at a hyphen: each piece up to and
+    // including a / or . is unbreakable, with a <wbr> after it
+    (PUBLIC_URL.match(/[^\/.]*[\/.]|[^\/.]+$/g) || [PUBLIC_URL]).forEach(function (part) {
+      url.appendChild(el('span', null, part));
+      url.appendChild(document.createElement('wbr'));
+    });
+    foot.appendChild(url);
+    var cp = el('button', 'btn btn--line', 'Copy Link'); cp.type = 'button';
+    cp.addEventListener('click', function () { copyLink(cp); });
+    foot.appendChild(cp);
+    body.appendChild(foot);
+  }
+  function copyLink(btn) {
+    function done(ok) {
+      if (!ok) return;
+      btn.textContent = 'Copied'; $('status-live').textContent = 'Link copied.';
+      setTimeout(function () { btn.textContent = 'Copy Link'; }, 2000);
+    }
+    function fallback() {
+      var t = document.createElement('textarea'); t.value = PUBLIC_URL; t.setAttribute('readonly', '');
+      t.style.position = 'fixed'; t.style.top = '0'; t.style.left = '0'; t.style.width = '1px'; t.style.height = '1px'; t.style.opacity = '0';
+      $('installbody').appendChild(t); t.select(); var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      t.parentNode.removeChild(t); try { btn.focus(); } catch (e1) {}
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(PUBLIC_URL).then(function () { done(true); }, function () { done(fallback()); });
+    else done(fallback());
+  }
+  function openInstall(opener) { buildInstall(); openSheet($('install'), opener); }
+  // Home, phones in a browser tab: a small card until the app is installed or "Not Now" is tapped
+  function installCard() {
+    if (!MODE.shell || MODE.standalone || MODE.native || !tabbarOn() || !(COARSE_MQ && COARSE_MQ.matches)) return null;
+    var off = false; try { off = lsStore().getItem('pl_install_dismissed') === '1'; } catch (e) { off = false; }
+    if (off) return null;
+    var c = el('section', 'card instcard'); c.setAttribute('aria-labelledby', 'instcard-h');
+    var t = el('div', 'txt'); var h = el('h2', null, 'Get the App on Your Phone'); h.id = 'instcard-h'; t.appendChild(h);
+    t.appendChild(el('p', null, 'Open the portal from your home screen in one tap.'));
+    c.appendChild(t);
+    var a = el('div', 'actions');
+    var go1 = el('button', 'btn btn--gold', deferredPrompt ? 'Install' : 'See How'); go1.type = 'button';
+    go1.addEventListener('click', function () {
+      if (deferredPrompt) { var e = deferredPrompt; try { e.prompt(); } catch (x) {} Promise.resolve(e.userChoice).then(function (r) { if (r && r.outcome === 'accepted') { deferredPrompt = null; if (c.parentNode) c.parentNode.removeChild(c); } }, function () {}); }
+      else openInstall(go1);
+    });
+    a.appendChild(go1);
+    var nn = el('button', 'textlink', 'Not Now'); nn.type = 'button';
+    a.appendChild(nn);
+    nn.addEventListener('click', (function () {
+      try { lsStore().setItem('pl_install_dismissed', '1'); } catch (e) {}
+      if (c.parentNode) c.parentNode.removeChild(c);
+      var h2 = document.querySelector('#view h2'); if (h2) { h2.setAttribute('tabindex', '-1'); try { h2.focus(); } catch (e1) {} }
+    }));
+    c.appendChild(a);
+    return c;
+  }
+
+  // ---- splash (installed app, once per launch) ----
+  var splashT0 = Date.now(), splashDone = false;
+  function hideSplash() {
+    if (splashDone || !hasCls('pl-splash')) return;
+    splashDone = true;
+    try { ssStore().setItem('pl_splashed', '1'); } catch (e) {}
+    setTimeout(function () {
+      var s = $('splash'); if (s) s.className += ' out';
+      setTimeout(function () { document.documentElement.classList.remove('pl-splash'); }, 300);
+    }, Math.max(0, 350 - (Date.now() - splashT0)));
+  }
+
+  // ---- messages: an inline notice in Frame mode, a toast elsewhere ----
+  var toastT = null;
+  function hideToast() { clearTimeout(toastT); var t = $('toast'); if (t) t.hidden = true; }
+  function toast(msg, opts) {
+    opts = opts || {};
+    var t = $('toast'); clearTimeout(toastT);
+    t.hidden = false; t.textContent = '';
+    t.appendChild(el('span', 'toast-t', msg));
+    if (opts.action) {
+      var a = el('button', 'btn btn--gold', opts.action); a.type = 'button';
+      a.addEventListener('click', function () { hideToast(); if (opts.onAction) opts.onAction(); });
+      t.appendChild(a);
+    }
+    if (opts.sticky) {
+      var x = el('button', 'toast-x'); x.type = 'button'; x.setAttribute('aria-label', 'Dismiss'); x.innerHTML = svgMarkup('x');
+      x.addEventListener('click', hideToast);
+      t.appendChild(x);
+    }
+    t.classList.remove('toast-in'); void t.offsetWidth; t.classList.add('toast-in');
+    if (!opts.sticky) toastT = setTimeout(hideToast, 4500);
+  }
+  function say(msg, opts) {
+    if (MODE.frame) { var n = $('notice'); n.textContent = msg; n.hidden = false; return; }
+    toast(msg, opts);
+  }
+
+  // ---- refresh: the one entry point for the Refresh button, pull to refresh and Try Again ----
+  function refreshNow(done) {
+    if (!state.auth || state.loading) { if (done) done(null); return; }
+    load(state.auth, 'refresh', function (res) { if (done) done(res); });
+  }
+
+  // ---- pull to refresh: the installed app on touch, only at the very top, never against normal scrolling ----
+  function ptrInit() {
+    if (!(MODE.standalone || MODE.native) || MODE.frame || !('ontouchstart' in window)) return;
+    var ptr = $('ptr'), lab = ptr.querySelector('.ptr-t'), ic = ptr.querySelector('.ptr-ic');
+    ic.innerHTML = svgMarkup('refresh');
+    var armed = false, engaged = false, busy = false, x0 = 0, y0 = 0, pull = 0;
+    function atTop() { return (document.scrollingElement || document.documentElement).scrollTop <= 0; }
+    function show(p) {
+      ptr.style.transform = 'translate(-50%,' + Math.round(p - 48) + 'px)';
+      ic.style.transform = reducedMotion() ? '' : 'rotate(' + Math.round(p / 64 * 180) + 'deg)';
+    }
+    function settle() {
+      ptr.classList.add('settle'); ptr.style.transform = 'translate(-50%,-80px)';
+      setTimeout(function () { ptr.classList.remove('on'); ptr.classList.remove('settle'); ic.style.transform = ''; lab.textContent = 'Pull to Refresh'; busy = false; }, 200);
+    }
+    document.addEventListener('touchstart', function (e) {
+      armed = false; engaged = false;
+      if (busy || !document.body.classList.contains('signed-in') || sheetOpen || state.loading || !e.touches || e.touches.length !== 1 || !atTop()) return;
+      var t = e.target;
+      if (t && t.closest && t.closest('input, select, textarea, iframe, .tablewrap, .mwrap, .sheet, [data-noptr]')) return;
+      armed = true; pull = 0; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+    }, { passive: true });
+    document.addEventListener('touchmove', function (e) {
+      if (!armed) return;
+      var dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
+      if (!engaged) {
+        if (dy < 0 || Math.abs(dx) > Math.abs(dy)) { armed = false; return; } // scrolling up or sideways: not ours
+        if (dy < 10) return;
+        if (!atTop()) { armed = false; return; }
+        engaged = true; ptr.classList.remove('settle'); ptr.classList.add('on');
+      }
+      if (e.cancelable) e.preventDefault();
+      pull = Math.max(0, Math.min(dy * 0.5, 110));
+      show(pull);
+      lab.textContent = pull >= 64 ? 'Release to Refresh' : 'Pull to Refresh';
+    }, { passive: false });
+    function end() {
+      if (!armed) return;
+      armed = false;
+      if (!engaged) return;
+      engaged = false;
+      if (pull < 64) { settle(); return; }
+      busy = true; lab.textContent = 'Refreshing…'; show(64);
+      var t0 = Date.now();
+      refreshNow(function () { setTimeout(settle, Math.max(0, 500 - (Date.now() - t0))); });
+    }
+    document.addEventListener('touchend', end);
+    document.addEventListener('touchcancel', end);
+  }
+
+  // ---- service worker: only the GitHub Pages app (never Apps Script, never inside the iframe, never a file preview) ----
+  function swInit() {
+    if (!window.PL_BUILD || !('serviceWorker' in navigator) || MODE.frame || inAppsScript()) return;
+    if (location.protocol !== 'https:' && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+    if (window.PL_SW_RETIRE) { // build-pages.js --retire (before a site move): no new worker, and drop any old one
+      try { navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); })['catch'](function () {}); } catch (e) {}
+      return;
+    }
+    var had = !!navigator.serviceWorker.controller, reloading = false, lastCheck = Date.now();
+    function reg() {
+      navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' }).then(function (r) {
+        document.addEventListener('visibilitychange', function () { // the app brought back to the front: look for a new version
+          if (!document.hidden && Date.now() - lastCheck > 30 * 60 * 1000) { lastCheck = Date.now(); r.update()['catch'](function () {}); }
+        });
+      })['catch'](function () {});
+    }
+    if (document.readyState === 'complete') reg(); else window.addEventListener('load', reg);
+    // the worker's build id (it answers {type:'build'}); null when it doesn't answer within 2 seconds
+    function askBuild(cb) {
+      var c = navigator.serviceWorker.controller, done = false;
+      function fin(b) { if (done) return; done = true; navigator.serviceWorker.removeEventListener('message', onMsg); cb(b); }
+      function onMsg(e) { if (e.data && e.data.type === 'build') fin(e.data.build || null); }
+      if (!c) { cb(null); return; }
+      navigator.serviceWorker.addEventListener('message', onMsg);
+      try { c.postMessage({ type: 'build' }); } catch (e) { fin(null); return; }
+      setTimeout(function () { fin(null); }, 2000);
+    }
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!had) { had = true; return; } // first install: nothing to announce
+      if (reloading) return;
+      askBuild(function (b) {
+        if (b && b === window.PL_BUILD) return; // this page already is the new version (it was opened after the publish)
+        // never reload by itself: someone may be typing initials or a goal
+        toast('The portal was updated.', { action: 'Reload', sticky: true, onAction: function () { reloading = true; location.reload(); } });
+      });
+    });
+  }
+
+  function shellInit() {
+    // sheets: close button, scrim, Esc, Tab kept inside, Android back
+    document.querySelectorAll('.sheet [data-close]').forEach(function (b) {
+      b.innerHTML = svgMarkup('x');
+      b.addEventListener('click', function () { closeSheet(b.closest('.sheet')); });
+    });
+    $('scrim').addEventListener('click', function () { if (sheetOpen) closeSheet(sheetOpen); });
+    document.addEventListener('keydown', function (e) {
+      if (!sheetOpen) return;
+      if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); closeSheet(sheetOpen); return; }
+      if (e.key !== 'Tab') return;
+      var f = focusables(sheetOpen); if (!f.length) { e.preventDefault(); return; }
+      var first = f[0], last = f[f.length - 1], a = document.activeElement, inside = sheetOpen.contains(a);
+      if (e.shiftKey && (a === first || !inside)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (a === last || !inside)) { e.preventDefault(); first.focus(); }
+    });
+    window.addEventListener('popstate', function (e) {
+      if (sheetOpen && !(e.state && e.state.plSheet === sheetOpen.id)) closeSheet(sheetOpen, true);
+    });
+    if (TABBAR_MQ) {
+      var onMq = function () { placeMeta(); if (state.data) render(); };
+      if (TABBAR_MQ.addListener) TABBAR_MQ.addListener(onMq); else if (TABBAR_MQ.addEventListener) TABBAR_MQ.addEventListener('change', onMq);
+    }
+    // phone keyboard up: hide the bottom bar so it never sits on top of the field
+    function isField(t) { return !!(t && t.matches && t.matches('input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),select,textarea')); }
+    document.addEventListener('focusin', function (e) { if (COARSE_MQ && COARSE_MQ.matches && isField(e.target)) document.body.classList.add('kb-open'); });
+    document.addEventListener('focusout', function (e) {
+      if (!isField(e.target)) return;
+      setTimeout(function () { if (!isField(document.activeElement)) document.body.classList.remove('kb-open'); }, 100);
+    });
+    // Get the App: the install sheet on the page itself; a plain link (new tab to github.io) inside the iframe; hidden in the app
+    [['getapp', 'getapp'], ['loginapp', 'loginappLink']].forEach(function (p) {
+      var wrap = $(p[0]), link = $(p[1]);
+      if (!wrap || !link) return;
+      if (MODE.native || (MODE.standalone && p[0] === 'loginapp')) { wrap.hidden = true; return; }
+      if (MODE.frame) return;
+      link.addEventListener('click', function (e) { e.preventDefault(); setNav(false); openInstall(link); });
+    });
+    // Chrome's install prompt and the installed event: the page on its own only (inside the iframe the browser keeps its default)
+    if (!MODE.frame) {
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault(); deferredPrompt = e;
+        if (sheetOpen && sheetOpen.id === 'install') { buildInstall(); var f = focusables($('installbody'))[0]; if (f) f.focus(); }
+        if (document.querySelector('.instcard') && state.data && state.tab === 'home') render();
+      });
+      window.addEventListener('appinstalled', function () {
+        deferredPrompt = null;
+        var c = document.querySelector('.instcard'); if (c) c.parentNode.removeChild(c);
+        toast('ProLegacy Is on Your Home Screen.');
+      });
+    }
+    // offline: Try Again on its own when the connection comes back
+    window.addEventListener('online', function () { if (!$('offline').hidden) retryBoot(); });
+    placeMeta();
+  }
+
+  // ---------- motion (spec 02 section 1): bars grow in the first time they scroll into view, headline figures count up ----------
+  // Inline widths / heights are never changed: a class on the group holds the marks at zero with a transform (or a clip for
+  // the share bars), so fitSegLabels, alignSrc, the tests and print always see the final geometry. A counting figure keeps
+  // its real text (transparent) for tests and screen readers; the moving number is a CSS ::after with empty alt text.
+  // Each view animates once per sign-in (animSeen): Refresh and pull to refresh never replay it. Off with reduced motion.
+  var animSeen = {}, animIO = null, animW = window.innerWidth;
+  function animKey() { return [state.tab, state.psub || '', state.year, state.agent || '', state.pclosed ? 1 : 0].join('|'); }
+  function animStop() { if (animIO) { animIO.disconnect(); animIO = null; } }
+  function prepAnim(root) {
+    var key = animKey();
+    if (reducedMotion() || animSeen[key] || !('IntersectionObserver' in window)) return; // no class = final state at once
+    animSeen[key] = 1;
+    animStop();
+    animIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { if (animIO) animIO.unobserve(e.target); playAnim(e.target._animG || e.target); } });
+    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+    [].forEach.call(root.querySelectorAll('.hbars, .cols, .mrows, .segbar, .gring:not(.is-empty), [data-cu]'), function (g) {
+      if (g.hasAttribute('data-cu')) cuPrep(g);
+      else {
+        g.classList.add('anim-pre');
+        if (!g.classList.contains('segbar') && !g.classList.contains('gring')) {
+          for (var i = 0; i < g.children.length; i++) { var m = g.children[i].querySelector('.hbar,.cbar,.mbar'); if (m) m.style.transitionDelay = Math.min(i * 45, 360) + 'ms'; }
+        }
+      }
+      // a clipped share bar has no visible area for the observer: watch its (unclipped) wrapper instead
+      var watch = g.classList.contains('segbar') && g.parentNode ? g.parentNode : g;
+      if (watch !== g) watch._animG = g;
+      animIO.observe(watch);
+    });
+  }
+  function playAnim(g) {
+    if (g.hasAttribute('data-cu')) { cuRun(g); return; }
+    g.classList.remove('anim-pre');
+    setTimeout(function () { [].forEach.call(g.querySelectorAll('.hbar,.cbar,.mbar'), function (m) { m.style.transitionDelay = ''; }); }, 1200);
+  }
+  /** Everything to its final state now (rotation / resize, print, reduced motion switched on). */
+  function flushAnim(root) {
+    animStop();
+    [].forEach.call(root.querySelectorAll('.anim-pre'), function (g) { g.classList.remove('anim-pre'); });
+    [].forEach.call(root.querySelectorAll('[data-cu].is-counting'), cuEnd);
+  }
+  /** After a goal is saved: the rings on screen draw again from zero (only they; nothing else replays). */
+  function replayRings() {
+    if (reducedMotion()) return;
+    var rings = [].slice.call(document.querySelectorAll('#view .gring:not(.is-empty)'));
+    rings.forEach(function (g) { g.classList.add('anim-pre'); var c = g.querySelector('[data-cu]'); if (c) cuPrep(c); });
+    void document.body.offsetWidth;
+    requestAnimationFrame(function () { rings.forEach(function (g) { g.classList.remove('anim-pre'); var c = g.querySelector('[data-cu]'); if (c) cuRun(c); }); });
+  }
+  // "$178,887" | "$7.23M" | "169 Days" | "2" | "72%" -> {pre, n, dec, sep, suf}; anything else -> null (never counts)
+  function cuParse(s) {
+    var m = String(s).match(/^(\$?)(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?([KM%]?)((?:\s.*)?)$/);
+    if (!m) return null;
+    return { pre: m[1], n: parseFloat((m[2] + (m[3] || '')).replace(/,/g, '')), dec: m[3] ? m[3].length - 1 : 0, sep: m[2].indexOf(',') >= 0, suf: m[4] + m[5] };
+  }
+  function cuFmt(p, x) {
+    var s = x.toFixed(p.dec);
+    if (p.sep) { var parts = s.split('.'); parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); s = parts.join('.'); }
+    return p.pre + s + p.suf;
+  }
+  /** Marks a headline figure to count up (only real positive numbers; "—", 0 and names never count). */
+  function markCount(node) {
+    var p = cuParse(node.textContent);
+    if (p && p.n > 0) { node.setAttribute('data-cu', ''); node._cu = p; }
+    return node;
+  }
+  function cuPrep(node) {
+    if (!node._cu) return;
+    node.classList.remove('is-counting'); node.style.removeProperty('--cu-ink');
+    node.style.setProperty('--cu-ink', getComputedStyle(node).color);
+    node.setAttribute('data-cu-now', cuFmt(node._cu, 0));
+    node.classList.add('is-counting');
+  }
+  function cuRun(node) {
+    var p = node._cu, t0 = null, D = 700;
+    if (!p || !node.classList.contains('is-counting')) return;
+    function step(ts) {
+      if (!node.classList.contains('is-counting')) return;
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / D), e = 1 - Math.pow(1 - k, 3); // ease-out cubic
+      node.setAttribute('data-cu-now', cuFmt(p, p.n * e));
+      if (k < 1) requestAnimationFrame(step); else cuEnd(node);
+    }
+    requestAnimationFrame(step);
+  }
+  function cuEnd(node) { node.classList.remove('is-counting'); node.removeAttribute('data-cu-now'); node.style.removeProperty('--cu-ink'); }
+
+  // ---------- 2027 GCI goal (spec 02 section 2; server half in Code.gs readGoals_ / setGoal_) ----------
+  // state.data.goals = {year, mine, office, canSetOffice} from the updated Code.gs. No goals key (the old Code.gs) hides
+  // every goal piece, so this page can go live before or after the redeploy. Nobody is ever sent another agent's goal.
+  var GOAL_YEAR = 2027, GOAL_LIM = { me: [1000, 5000000], office: [10000, 50000000] }, RING_C = 2 * Math.PI * 52;
+  function goals() {
+    var g = state.data && state.data.goals;
+    return g && typeof g === 'object' && Number(g.year) === GOAL_YEAR ? g : null;
+  }
+  function goalNum(v) { return typeof v === 'number' && isFinite(v) && v > 0 ? Math.round(v) : 0; }
+  /** Percent of a goal for display: never 100% before the goal is reached (99.7% shows 99%), and 1% once anything counts. */
+  function goalPct(part, whole) {
+    if (!whole) return 0;
+    if (part >= whole) return Math.round(part / whole * 100);
+    return Math.min(99, Math.max(part > 0 ? 1 : 0, Math.round(part / whole * 100)));
+  }
+  function personKey(s) { return String(s || '').toLowerCase().replace(/[^a-z]/g, ''); }
+  /** One goal and its progress. kind 'me' | 'office'; list = the deals that count (already filtered by the caller). */
+  function goalCtx(kind, list) {
+    var g = goals(); if (!g) return null;
+    var office = kind === 'office';
+    var c = { scope: office ? 'office' : 'me', goal: goalNum(office ? g.office : g.mine), gci: 0, closed: 0, deals: 0,
+      canEdit: office ? !!g.canSetOffice : true,
+      title: office ? '2027 Office GCI Goal' : 'My 2027 GCI Goal', setLabel: office ? 'Set the 2027 Office Goal' : 'Set My 2027 Goal' };
+    (list || []).forEach(function (d) {
+      if (!d.closeDate || d.closeDate.getFullYear() !== GOAL_YEAR) return;
+      c.gci += d.gci || 0; c.deals++;
+      if (daysFromToday(d.closeDate) <= 0) c.closed += d.gci || 0; // projected close today or earlier, as Lenders & Title counts it
+    });
+    c.gci = Math.round(c.gci); c.closed = Math.round(c.closed);
+    // one story on every goal card (25 Dec 2026): the ring centre and the headline count CLOSED GCI only; pending deals
+    // are the outer gold segment and their own line, never folded into a percent that reads like progress made
+    c.pending = c.gci - c.closed;
+    c.pct = goalPct(c.gci, c.goal);            // closed + pending (Office Goal line only)
+    c.closedPct = goalPct(c.closed, c.goal);   // the ring centre: 99% until closed GCI really reaches the goal
+    c.toGo = Math.max(0, c.goal - c.gci);                             // still needed after the pending deals close
+    return c;
+  }
+  function svgEl(tag, attrs) {
+    var n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+  /** The progress ring: closed so far (dark gold), still to close (gold), the rest of the goal (track). */
+  function goalRing(c, dark) {
+    var w = el('div', 'gring' + (dark ? ' gring--dark' : '') + (c.goal ? '' : ' is-empty'));
+    w.setAttribute('role', 'img');
+    w.setAttribute('aria-label', c.goal
+      ? (c.scope === 'office' ? '2027 office GCI goal: ' : 'My 2027 GCI goal: ') + usd(c.closed) + ' closed of ' + usd(c.goal) + ' (' + c.closedPct + '%). ' +
+        (c.pending > 0 ? usd(c.pending) + ' pending. ' : '') + goalSentence(c)
+      : (c.scope === 'office' ? 'No 2027 office GCI goal set yet.' : 'No 2027 GCI goal set yet.'));
+    var svg = svgEl('svg', { viewBox: '0 0 120 120', 'aria-hidden': 'true', focusable: 'false' });
+    svg.appendChild(svgEl('circle', { 'class': 'gr-track', cx: 60, cy: 60, r: 52 }));
+    if (c.goal) {
+      var fc = Math.min(c.closed, c.goal) / c.goal, fp = Math.max(0, Math.min(c.gci, c.goal) / c.goal - fc);
+      var gap = fc > 0 && fp > 0 ? 2 : 0, gapEnd = fc > 0 && fc + fp >= 0.999 ? 2 : 0; // 2px surface gaps between the parts
+      var a = svgEl('circle', { 'class': 'gr-closed', cx: 60, cy: 60, r: 52, transform: 'rotate(-90 60 60)' });
+      a.style.strokeDasharray = Math.max(0, fc * RING_C - (fp > 0 ? 0 : gapEnd)).toFixed(2) + ' ' + RING_C.toFixed(2);
+      var b = svgEl('circle', { 'class': 'gr-pending', cx: 60, cy: 60, r: 52, transform: 'rotate(-90 60 60)' });
+      b.style.strokeDasharray = Math.max(0, fp * RING_C - gap - (fp > 0 ? gapEnd : 0)).toFixed(2) + ' ' + RING_C.toFixed(2);
+      b.style.strokeDashoffset = (-(fc * RING_C + gap)).toFixed(2);
+      svg.appendChild(a); svg.appendChild(b);
+    }
+    w.appendChild(svg);
+    var mid = el('div', 'gr-c'); mid.setAttribute('aria-hidden', 'true');
+    mid.appendChild(c.goal ? markCount(el('b', null, c.closedPct + '%')) : el('b', null, '—'));
+    mid.appendChild(el('span', null, c.goal ? 'Closed' : 'No Goal'));
+    w.appendChild(mid);
+    return w;
+  }
+  /** 'done' when closed GCI covers the goal; 'track' when closed + pending covers it; else 'short'. */
+  function goalState(c) { return c.closed >= c.goal ? 'done' : c.gci >= c.goal ? 'track' : 'short'; }
+  /** The status, one part per line: Goal Reached / On Track With Pending Deals / $X Still Needed. */
+  function goalStatus(c) {
+    var st = goalState(c);
+    if (st === 'done') return ['Goal Reached'].concat(c.closed > c.goal ? [usd(c.closed - c.goal) + ' Over Goal'] : []);
+    if (st === 'track') return ['On Track With Pending Deals', usd(c.goal - c.closed) + ' Left to Close'];
+    return [usd(c.toGo) + ' Still Needed'].concat(c.pending > 0 ? ['After ' + usd(c.pending) + ' Pending'] : []);
+  }
+  function goalSentence(c) {
+    var st = goalState(c);
+    return st === 'done' ? 'Goal reached.' : st === 'track' ? 'On track with pending deals: ' + usd(c.goal - c.closed) + ' left to close.' : usd(c.toGo) + ' still needed.';
+  }
+  /** The status lines under the goal figure (one line per part, so no separator is left hanging on a wrap). */
+  function goalStatusEl(c) {
+    var st = goalStatus(c), p = el('p', 'gc-status' + (goalState(c) === 'done' ? ' is-done' : ''));
+    st.forEach(function (part, i) { if (i) p.appendChild(document.createTextNode(' ')); p.appendChild(el('span', 'gc-line', part)); });
+    return p;
+  }
+  function goalButton(c, cls, label) {
+    var b = el('button', cls, label); b.type = 'button';
+    b.setAttribute('data-goal', c.scope); b.setAttribute('aria-haspopup', 'dialog');
+    b.addEventListener('click', function () { openGoal(c.scope, b); });
+    return b;
+  }
+  /** The goal card: Home under the welcome band (agents: their own goal; admins: the office goal), and admins' Production
+   *  under the figures (the six-tile row has no room for a ring in its hero). */
+  function goalStrip(c) {
+    if (!c || (!c.goal && !c.canEdit)) return null;
+    var s = el('section', 'card goalcard'); s.setAttribute('aria-labelledby', 'goalcard-h');
+    s.appendChild(goalRing(c));
+    var t = el('div', 'gc-main');
+    var h = el('h2', null, c.goal ? c.title : c.setLabel); h.id = 'goalcard-h';
+    t.appendChild(h);
+    if (c.goal) {
+      var num = el('div', 'gc-num');
+      num.appendChild(markCount(el('span', null, usd(c.closed))));
+      num.appendChild(document.createTextNode(' '));
+      num.appendChild(el('small', null, 'Closed of\u00a0' + usd(c.goal))); // "of $300,000" never splits
+      t.appendChild(num);
+      t.appendChild(goalStatusEl(c));
+    } else {
+      t.appendChild(el('p', 'gc-text', c.scope === 'office' ? 'Set the office’s 2027 GCI target. Agents see it under Office GCI.'
+        : 'Pick a GCI number for 2027 and watch it fill as your deals close.'));
+    }
+    s.appendChild(t);
+    if (c.goal) {
+      // Still Needed (the grey part of the ring) only while there is one: when pending deals or closed GCI cover the goal the
+      // status line says "$X Left to Close" / "Goal Reached", and a "Still Needed $0" row beside it would contradict it
+      var lg = [['Closed', c.closed, 'is-closed'], ['Pending', c.pending, 'is-pending']];
+      if (c.toGo > 0) lg.push(['Still Needed', c.toGo, 'is-none']);
+      var dl = el('dl', 'gr-legend' + (lg.length === 2 ? ' gr-legend--2' : ''));
+      lg.forEach(function (r) {
+        var x = el('div'), dt = el('dt'); dt.appendChild(el('i', r[2])); dt.appendChild(document.createTextNode(r[0])); x.appendChild(dt);
+        var dd = el('dd'); dd.appendChild(el('span', 'vf', usd(r[1]))); dd.appendChild(el('span', 'vs', usdShort(r[1]))); x.appendChild(dd);
+        dl.appendChild(x);
+      });
+      s.appendChild(dl);
+    } else {
+      var so = el('p', 'gc-so');
+      so.appendChild(document.createTextNode('So far: '));
+      so.appendChild(el('b', null, usd(c.gci)));
+      so.appendChild(document.createTextNode(' GCI on ' + plural(c.deals, 'deal') + ' closing in ' + GOAL_YEAR + '.'));
+      s.appendChild(so);
+    }
+    if (c.canEdit) s.appendChild(goalButton(c, 'btn ' + (c.goal ? 'btn--line' : 'btn--gold') + ' gc-edit', c.goal ? 'Edit Goal' : c.setLabel));
+    return s;
+  }
+  /** Production: the goal row inside the black hero tile. */
+  function heroGoal(c) {
+    if (!c || (!c.goal && !c.canEdit)) return null;
+    var r = el('div', 'hero-goal');
+    if (c.goal) r.appendChild(goalRing(c, true));
+    var t = el('div', 'hg-t');
+    var p = el('p', 'hg-s');
+    if (c.goal) { // the same story as the goal card: status, then closed of the goal (the ring's centre), then pending
+      var gs = goalState(c);
+      p.appendChild(el('b', 'hg-line', gs === 'done' ? 'Goal Reached' : gs === 'track' ? 'On Track With Pending Deals' : usdShort(c.toGo) + ' Still Needed'));
+      p.appendChild(document.createTextNode(' '));
+      var full = gs !== 'done' && usdShort(c.closed) === usdShort(c.goal); // "$179K Closed of a $179K Goal" would read as reached
+      p.appendChild(el('span', 'hg-line', (full ? usd(c.closed) : usdShort(c.closed)) + ' Closed of a ' + (full ? usd(c.goal) : usdShort(c.goal)) + ' Goal'));
+      if (c.pending > 0) { p.appendChild(document.createTextNode(' ')); p.appendChild(el('span', 'hg-line', usdShort(c.pending) + ' Pending')); }
+    } else p.textContent = c.scope === 'office' ? 'No office goal set for ' + GOAL_YEAR + ' yet.' : 'No goal set for ' + GOAL_YEAR + ' yet.';
+    t.appendChild(p);
+    if (c.canEdit) t.appendChild(goalButton(c, 'textlink textlink--dark', c.goal ? 'Edit Goal' : c.setLabel));
+    r.appendChild(t);
+    return r;
+  }
+  function capFirst(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
+  function moneyIn(n) { return Math.round(n).toLocaleString('en-US'); }
+  /** The goal dialog (a bottom sheet on phones, a centred panel on wider screens). */
+  function openGoal(scope, opener) {
+    var g = goals(); if (!g) return;
+    var office = scope === 'office';
+    if (office && !g.canSetOffice) return;
+    var admin = isAdmin();
+    var list = datedDeals();
+    if (!office && admin) list = list.filter(function (d) { return personKey(d.agent) === personKey(userName()); });
+    var c = goalCtx(office ? 'office' : 'me', list);
+    var lim = GOAL_LIM[office ? 'office' : 'me'];
+    $('goal-h').textContent = c.title;
+    var body = $('goalbody'); body.textContent = ''; body.removeAttribute('aria-busy');
+    var f = el('form', 'goal-form'); f.setAttribute('novalidate', '');
+    f.appendChild(el('p', 'goal-intro', office ? 'The office’s ' + GOAL_YEAR + ' GCI target. Every agent sees it under Office GCI.'
+      : 'Your gross commission target for deals closing in ' + GOAL_YEAR + '. Other agents never see it.'));
+    var lab = el('label', null, 'Goal (GCI)'); lab.htmlFor = 'goalIn'; f.appendChild(lab);
+    var wrap = el('div', 'goal-in');
+    var dollar = el('span', null, '$'); dollar.setAttribute('aria-hidden', 'true'); wrap.appendChild(dollar);
+    var inp = el('input'); inp.id = 'goalIn'; inp.type = 'text'; inp.setAttribute('inputmode', 'numeric'); inp.setAttribute('autocomplete', 'off');
+    inp.maxLength = 12; inp.setAttribute('aria-describedby', 'goalHint goalErr'); inp.value = c.goal ? moneyIn(c.goal) : '';
+    wrap.appendChild(inp); f.appendChild(wrap);
+    // quick picks: the next three round amounts above the GCI so far
+    var step = office ? 100000 : 25000, low = office ? 100000 : 50000;
+    var first = Math.max(low, Math.floor(c.gci / step) * step + step), picks = [];
+    for (var i = 0; i < 3; i++) if (first + i * step <= lim[1]) picks.push(first + i * step);
+    var fs = el('fieldset', 'goal-picks');
+    fs.appendChild(el('legend', null, 'Quick Picks'));
+    function markPicks() {
+      var v = Number(inp.value.replace(/[$,\s]/g, ''));
+      [].forEach.call(fs.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-v')) === v)); });
+    }
+    picks.forEach(function (v) {
+      var b = el('button', null, usdShort(v)); b.type = 'button'; b.setAttribute('data-v', String(v));
+      b.setAttribute('aria-label', 'Set the goal to ' + usd(v));
+      b.addEventListener('click', function () { inp.value = moneyIn(v); err.textContent = ''; markPicks(); });
+      fs.appendChild(b);
+    });
+    if (picks.length) f.appendChild(fs);
+    var hint = el('p', 'goal-hint', 'Between ' + usd(lim[0]) + ' and ' + usd(lim[1]) + '.' + (c.deals ? ' So far: ' + usd(c.gci) + ' on ' + plural(c.deals, 'deal') + ' closing in ' + GOAL_YEAR + '.' : ''));
+    hint.id = 'goalHint'; f.appendChild(hint);
+    var err = el('p', 'goal-err'); err.id = 'goalErr'; err.setAttribute('role', 'alert'); f.appendChild(err);
+    var act = el('div', 'goal-act');
+    var save = el('button', 'btn btn--gold', 'Save Goal'); save.type = 'submit'; act.appendChild(save);
+    var cancel = el('button', 'btn btn--line', 'Cancel'); cancel.type = 'button';
+    cancel.addEventListener('click', function () { closeSheet($('goalsheet')); });
+    act.appendChild(cancel);
+    var rm = null;
+    if (c.goal) {
+      rm = el('button', 'textlink', 'Remove Goal'); rm.type = 'button';
+      rm.addEventListener('click', function () { send(null); });
+      act.appendChild(rm);
+    }
+    f.appendChild(act);
+    inp.addEventListener('input', function () { err.textContent = ''; markPicks(); });
+    inp.addEventListener('blur', function () { var s = inp.value.replace(/[$,\s]/g, ''); if (/^\d{1,9}$/.test(s) && +s > 0) inp.value = moneyIn(+s); });
+    function busy(on) {
+      save.disabled = on; cancel.disabled = on; if (rm) rm.disabled = on; inp.readOnly = on;
+      save.textContent = on ? 'Saving…' : 'Save Goal';
+      if (on) body.setAttribute('aria-busy', 'true'); else body.removeAttribute('aria-busy');
+    }
+    function send(val) {
+      busy(true);
+      var gen = sessGen;
+      callApi({ action: 'setGoal', scope: scope, year: GOAL_YEAR, goal: val }, function (res) {
+        if (gen !== sessGen || !state.data) return; // signed out (or someone else signed in) while this was on its way
+        if (signInGone(res)) return;
+        busy(false);
+        if (res && res.ok && res.goals && typeof res.goals === 'object') {
+          state.data.goals = res.goals;
+          closeSheet($('goalsheet'), false, true);
+          render();
+          replayRings();
+          var nb = document.querySelector('#view [data-goal="' + scope + '"]');
+          if (nb) { try { nb.focus({ preventScroll: true }); } catch (e) { nb.focus(); } }
+          sessionNote(val === null ? 'Goal Removed.' : 'Goal Saved.');
+        } else {
+          err.textContent = res && res.error ? capFirst(res.error) : 'Not saved. The portal needs its latest update.';
+          inp.focus();
+        }
+      });
+    }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (save.disabled) return;
+      var s = inp.value.replace(/[$,\s]/g, '');
+      if (!s) { err.textContent = c.goal ? 'Enter a goal, or use Remove Goal.' : 'Enter a goal in dollars, like ' + moneyIn(picks[0] || lim[0] * 100) + '.'; inp.focus(); return; }
+      if (!/^\d{1,9}$/.test(s)) { err.textContent = 'Enter the goal in whole dollars, like ' + moneyIn(picks[0] || lim[0] * 100) + '.'; inp.focus(); return; }
+      var n = +s;
+      if (n < lim[0] || n > lim[1]) { err.textContent = 'Enter a goal between ' + usd(lim[0]) + ' and ' + usd(lim[1]) + '.'; inp.focus(); return; }
+      send(n);
+    });
+    body.appendChild(f);
+    markPicks();
+    openFloat($('goalsheet'), opener);
+  }
+
+  // ---------- deal detail sheet (spec 02 section 3) ----------
+  // Shows every field THIS login may see. The server already cut agents' deals down (Code.gs agentDeal_), and the sheet
+  // also checks isAdmin() before it reads a lender / title / loan / rate field: an agent's sheet never has those rows.
+  function dealLabel(d) { return [d.address || 'Address not given', d.town].filter(Boolean).join(', ') + '. Open deal details'; }
+  function openDeal(d, opener) {
+    var head = $('dealhead'), body = $('dealbody'), admin = isAdmin();
+    head.textContent = ''; body.textContent = '';
+    var cd = d.closeDate || parseDate(d.close), n = cd ? daysFromToday(cd) : null;
+    var eb = el('div', 'ds-eyebrow');
+    eb.appendChild(el('span', null, 'Projected Close'));
+    if (cd) { // each part stays whole; the dot travels with the part after it, so a wrap never leaves a dot hanging
+      eb.appendChild(document.createTextNode(' '));
+      eb.appendChild(el('span', null, '· ' + fmtDate(cd)));
+      eb.appendChild(document.createTextNode(' '));
+      eb.appendChild(el('span', 'ds-rel' + (n >= 0 && n <= 30 ? ' soon' : ''), '· ' + whenFromToday(n)));
+    }
+    head.appendChild(eb);
+    var h = el('h2', null, d.address || 'Address Not Given'); h.id = 'deal-h'; head.appendChild(h);
+    var sub = [d.town, d.side].filter(Boolean).join(' · ');
+    if (sub) head.appendChild(el('div', 'ds-sub', sub));
+    var fig = el('div', 'ds-fig');
+    fig.appendChild(el('span', 'lab', 'GCI'));
+    fig.appendChild(el('b', null, usd(d.gci || 0)));
+    fig.appendChild(el('small', null, admin ? 'The agent’s check before splits, as entered on the form.' : 'Your check before splits, as entered on the form.'));
+    body.appendChild(fig);
+    function rows(list, into) {
+      var dl = el('dl', 'ds-dl');
+      list.forEach(function (r) {
+        if (r[1] === null || r[1] === undefined || r[1] === '') { if (!r[2]) return; } // optional rows with no value are left out
+        var x = el('div'); x.appendChild(el('dt', null, r[0]));
+        var dd = el('dd', r[1] ? null : 'muted', r[1] || 'Not Given');
+        if (r[3]) dd.appendChild(el('small', null, r[3]));
+        x.appendChild(dd); dl.appendChild(x);
+      });
+      into.appendChild(dl);
+    }
+    var ct = parseDate(d.contract), ld = parseDate(d.leadDate);
+    var span = ld && cd ? Math.round((cd - ld) / 864e5) : null;
+    var subm = String(d.submitted || '').replace(/\s+/g, ' ').trim(), smd = parseDate(subm.split(' ')[0]);
+    var core = [];
+    if (admin) core.push(['Agent', typedText(d.agent), true]);
+    core.push(['Sale Price', d.price ? usd(d.price) : '', true]);
+    core.push(['Contract Date', ct ? fmtDate(ct) : typedText(d.contract), true]);
+    core.push(['Projected Close', cd ? fmtDate(cd) : '', true, cd ? whenFromToday(n) : '']);
+    core.push(['Lead Source', srcName(d), true]);
+    core.push(['Lead Type', leadTypeName(d), true]);
+    core.push(['Lead Received', ld ? fmtDate(ld) : '', false]);
+    core.push(['Lead to Close', span !== null && span >= 0 && span <= 1500 ? plural(span, 'Day') : '', false]);
+    core.push(['Submitted', smd ? fmtDate(smd) : subm.slice(0, 40), false]);
+    rows(core, body);
+    if (admin) { // admins only, and only what the deal has
+      var adm = [];
+      if (typedText(d.lender)) adm.push(['Lender', typedText(d.lender), false]);
+      if (+d.loan > 0) adm.push(['Loan Amount', usd(+d.loan), false, d.loanCheck ? 'The Loan Amount box has more than one amount.' : '']);
+      if (typedText(d.title)) adm.push(['Title Company', typedText(d.title), false]);
+      if (typeof d.rate === 'number' && isFinite(d.rate) && !(d.rate === 0 && +d.flatFee > 0)) adm.push(['Commission Rate', pct2(d.rate), false]);
+      else if (+d.flatFee > 0) adm.push(['Commission', 'Flat Fee ' + usd(+d.flatFee), false]);
+      if (adm.length) {
+        var box = el('section', 'ds-admin'); box.setAttribute('aria-labelledby', 'deal-adm-h');
+        var ah = el('h3', 'lab', 'Lender & Title (Admins Only)'); ah.id = 'deal-adm-h'; box.appendChild(ah);
+        rows(adm, box);
+        body.appendChild(box);
+      }
+    }
+    openFloat($('dealsheet'), opener);
+  }
+  /** openSheet, plus the iframe case: the sheet floats beside what was tapped (a fixed sheet could be off screen there). */
+  function openFloat(node, opener) {
+    var frame = MODE.frame, scr = $('scrim');
+    node.classList.toggle('sheet--float', frame);
+    scr.classList.toggle('is-abs', frame);
+    if (!frame) { node.style.top = ''; scr.style.height = ''; }
+    openSheet(node, opener);
+    if (!frame) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var r = opener && opener.getBoundingClientRect ? opener.getBoundingClientRect() : { top: 80 };
+    var docH = document.documentElement.scrollHeight;
+    var top = Math.max(16, Math.min(Math.round(r.top + y - 24), docH - node.offsetHeight - 16));
+    node.style.top = top + 'px';
+    scr.style.height = Math.max(docH, top + node.offsetHeight + 16) + 'px';
+    try { node.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+  }
+
   // ---------- shell ----------
   function buildTabs() {
     var nav = $('tabs'); nav.textContent = '';
@@ -2541,11 +4211,14 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
       b.addEventListener('click', function () { go(s.id); });
       nav.appendChild(b);
     });
+    buildTabbar(); // the app's bottom bar and the More sheet list follow the same sections
+    buildMore();
   }
   function go(id) {
     if (id === 'onboarding') { onb.open = null; onb.item = null; onb.form = null; onb.confirmArchive = false; } // the tab always opens the list
     if (id === 'production') state.psub = ''; // the Production menu tab always opens the main Production view
-    state.tab = id; hideTip(); setNav(false); render(); window.scrollTo(0, 0);
+    closeAllSheets();
+    state.tab = id; state.anim = true; hideTip(); setNav(false); render(); window.scrollTo(0, 0);
   }
   // phone / iPad portrait menu: one button that opens every section at once
   function setNav(open) {
@@ -2553,12 +4226,77 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     $('navtoggle').setAttribute('aria-expanded', String(!!open));
     $('navlab').textContent = open ? 'Close' : 'Menu';
   }
+  // ---------- loading skeleton (no spinners): the shape of the view on its way, while a saved sign-in opens ----------
+  // Built from the real grid classes so nothing jumps when the data arrives; flat pulse (none with reduced motion).
+  // It lives outside #portal, so #portal stays hidden until the portal is really there.
+  function skLine(cls) { return el('span', 'sk ' + cls); }
+  function skCard(rows) {
+    var c = el('div', 'card');
+    c.appendChild(skLine('sk-t w30'));
+    for (var i = 0; i < rows; i++) c.appendChild(skLine('sk-l w' + [70, 55, 80, 45, 65, 60][i % 6]));
+    return c;
+  }
+  function skBars() {
+    var c = el('div', 'card');
+    c.appendChild(skLine('sk-t w40')); c.appendChild(skLine('sk-l w65'));
+    var b = el('div', 'sk-bars');
+    [80, 62, 48, 35, 20].forEach(function (w) { var r = el('div', 'sk-bar'); r.appendChild(skLine('sk-l w30')); r.appendChild(skLine('sk-r w' + w)); b.appendChild(r); });
+    c.appendChild(b);
+    return c;
+  }
+  function skTile(hero) {
+    var t = el('div', 'tile' + (hero ? ' hero' : ''));
+    t.appendChild(skLine('sk-l w45')); t.appendChild(skLine('sk-n w' + (hero ? 70 : 55))); t.appendChild(skLine('sk-l w60'));
+    return t;
+  }
+  function skeleton(tab) {
+    var v = el('div', 'skel-view');
+    if (tab === 'home') {
+      var w = el('div', 'welcome'), wm = el('div', 'welcome-main');
+      wm.appendChild(skLine('sk-l w40')); wm.appendChild(skLine('sk-h w70')); wm.appendChild(skLine('sk-l w55'));
+      var a = el('div', 'actions'); a.appendChild(skLine('sk-b')); a.appendChild(skLine('sk-b')); wm.appendChild(a);
+      w.appendChild(wm);
+      var gl = el('div', 'glance');
+      for (var i = 0; i < 4; i++) { var g = el('div', 'gcell'); g.appendChild(skLine('sk-l w45')); g.appendChild(skLine('sk-n w60')); g.appendChild(skLine('sk-l w50')); gl.appendChild(g); }
+      w.appendChild(gl); v.appendChild(w);
+      var r = el('div', 'home-row'); r.appendChild(skCard(6)); r.appendChild(skCard(6)); v.appendChild(r);
+    } else if (tab === 'production') {
+      var sh = el('div', 'sechead'); sh.appendChild(skLine('sk-h w35')); sh.appendChild(skLine('sk-l w55')); v.appendChild(sh);
+      var f = el('div', 'filters'); f.appendChild(skLine('sk-b')); v.appendChild(f);
+      var k = el('div', 'kpis seven'); k.appendChild(skTile(true));
+      for (var j = 0; j < 6; j++) k.appendChild(skTile(false));
+      v.appendChild(k);
+      var g2 = el('div', 'grid2'); g2.appendChild(skBars()); g2.appendChild(skBars()); v.appendChild(g2);
+    } else {
+      var s2 = el('div', 'sechead'); s2.appendChild(skLine('sk-h w30')); s2.appendChild(skLine('sk-l w50')); v.appendChild(s2);
+      var rg = el('div', 'rgrid');
+      for (var n = 0; n < 3; n++) { var c = el('div', 'rcard'); c.appendChild(skLine('sk-ico')); c.appendChild(skLine('sk-t w60')); c.appendChild(skLine('sk-l w90')); c.appendChild(skLine('sk-l w70')); rg.appendChild(c); }
+      v.appendChild(rg);
+    }
+    return v;
+  }
+  function showSkeleton(tab) {
+    var s = $('skel'); s.textContent = ''; s.appendChild(skeleton(tab)); s.hidden = false;
+    // the app's bottom bar shows with the skeleton (inert until the data is there), so the shell never shifts when it lands
+    var bar = $('tabbar'); document.body.classList.add('sess-pending');
+    if (bar) { bar.setAttribute('inert', ''); bar.setAttribute('aria-hidden', 'true'); markTabbar(); }
+  }
+  function hideSkeleton() {
+    var s = $('skel'); if (s && !s.hidden) { s.hidden = true; s.textContent = ''; }
+    if (document.body.classList.contains('sess-pending')) {
+      document.body.classList.remove('sess-pending');
+      var bar = $('tabbar'); if (bar) { bar.removeAttribute('inert'); bar.removeAttribute('aria-hidden'); }
+    }
+  }
   function render() {
+    animStop(); // charts of the old view stop waiting to grow in
     var box = $('view'); box.textContent = '';
     // a section this login may not open (from ?tab= or a stale tab) falls back to Home; Lenders & Title is admins only
     if (!visibleSections().some(function (s) { return s.id === state.tab; })) state.tab = 'home';
     if (!isAdmin()) state.psub = '';
     document.querySelectorAll('#tabs button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)); });
+    markTabbar();
+    $('notice').hidden = true; // an inline message (Frame mode) lasts until the next redraw
     var t = state.tab;
     box.appendChild(
       t === 'production' ? viewProduction() :
@@ -2568,8 +4306,11 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
       t === 'training' ? viewLinks('training', 'Training', 'Videos and how-tos from the office.', 'Training will appear here soon.') :
       t === 'resources' ? viewLinks('resources', 'Resources', 'Forms, documents and brand files.', 'Resources will appear here soon.') :
       viewHome());
+    if (state.anim) { box.classList.remove('view-in'); void box.offsetWidth; box.classList.add('view-in'); } // only a section switch animates
+    state.anim = false;
     fitSegLabels(box);
     alignSrc(box);
+    prepAnim(box); // grow-in / count-up, once per view per sign-in (never on Refresh)
     var cur = SECTIONS.filter(function (s) { return s.id === t; })[0] || SECTIONS[0];
     $('navcur').textContent = cur.label;
     $('navico').innerHTML = svgMarkup(cur.icon);
@@ -2591,8 +4332,10 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     sel.disabled = true; $('go').disabled = true;
     post({ action: 'names' }, 'getPortal', function (res) {
       sel.textContent = '';
+      if (!state.loading) hideSplash(); // no saved sign-in on its way: the sign-in screen is ready
       if (!res || !res.ok || !res.names) { // no typed-name fallback: show a retry instead
         $('namerow').hidden = true; $('namefail').hidden = false; $('go').disabled = true;
+        if (res && res.offline && navigator.onLine === false && !state.data && !state.loading) showOffline(); // no connection at all
         return;
       }
       var o0 = el('option', null, res.names.length ? 'Choose your name' : 'No sign-ins are set up yet'); o0.value = ''; sel.appendChild(o0);
@@ -2605,34 +4348,113 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     });
   }
   function showLogin(msg) {
+    $('offline').hidden = true; hideSkeleton();
     $('login').hidden = false; $('portal').hidden = true; $('meta').hidden = true; $('tabs').hidden = true;
-    document.body.classList.remove('signed-in'); setNav(false);
+    document.body.classList.remove('signed-in'); setNav(false); placeMeta();
     $('err').textContent = msg || '';
   }
-  function load(auth, fromSaved) {
+  /**
+   * Opens the portal. mode: 'signin' (auth = {agent, password, keep} from the form), 'restore' (a saved sign-in when the
+   * page opens) or 'refresh' (state.auth while signed in). true is read as restore/refresh (older callers). after(res) is
+   * optional (pull to refresh, Try Again). The request holds {agent, password, keep} on sign-in, otherwise {agent, token}
+   * or {agent, password}: never both a pass and a password, and never keep outside sign-in.
+   */
+  function load(auth, mode, after) {
+    if (mode === true) mode = state.data ? 'refresh' : 'restore';
+    else if (mode !== 'restore' && mode !== 'refresh') mode = 'signin';
+    var req = mode === 'signin' ? { agent: auth.agent, password: auth.password, keep: auth.keep === true }
+      : auth.token ? { agent: auth.agent, token: auth.token } : { agent: auth.agent, password: auth.password };
+    var keep = mode === 'signin' ? auth.keep === true : sessKeep;
     $('go').disabled = true; $('err').textContent = '';
-    $('portal').classList.add('loading');
-    fetchData(auth, function (res) {
-      $('go').disabled = !$('namefail').hidden || $('who').disabled; $('portal').classList.remove('loading');
-      if (!res || !res.ok) {
-        try { sessionStorage.removeItem(KEY); } catch (e) {}
-        state.auth = null; state.data = null;
-        showLogin(res && res.locked ? 'Too many tries. Wait 15 minutes or ask the office.'
+    if (mode === 'signin') $('go').textContent = 'Signing In…'; // the sign-in screen stays: a wrong password shows here
+    if (mode === 'refresh') { $('refresh').textContent = 'Refreshing…'; $('refresh').setAttribute('aria-busy', 'true'); } // the view keeps full opacity
+    state.loading = true;
+    var gen = sessGen;
+    fetchData(req, function (res) {
+      // Lock / Sign Out was pressed while this was on its way: drop the answer (no portal, no saved pass, no state change).
+      // after() still runs with null so pull to refresh can settle.
+      if (gen !== sessGen) { if (after) after(null); return; }
+      state.loading = false;
+      hideSplash(); hideSkeleton();
+      $('go').textContent = 'Enter the Portal'; $('refresh').textContent = 'Refresh'; $('refresh').removeAttribute('aria-busy');
+      $('go').disabled = !$('namefail').hidden || $('who').disabled;
+      if (res && res.ok) {
+        if (res.token && typeof res.token === 'string' && TOKEN_SHAPE.test(res.token)) { // a new or renewed pass
+          state.auth = { agent: res.user.name, token: res.token };
+          saveTok(res.user.name, res.token, keep);
+        } else if (req.token) { // signed in with the saved pass; no renewal was due
+          state.auth = { agent: req.agent, token: req.token };
+        } else { // password, and the server gave no pass (Code.gs not updated yet): today's tab-only session
+          state.auth = { agent: req.agent, password: req.password };
+          try { lsStore().removeItem(TOK_KEY); } catch (e) {}
+          try { ssStore().removeItem(TOK_KEY); } catch (e1) {}
+          try { ssStore().setItem(KEY, JSON.stringify(state.auth)); } catch (e2) {}
+          sessKeep = false;
+        }
+        if (mode !== 'refresh') animSeen = {}; // a new sign-in animates again; a refresh never does
+        (res.deals || []).forEach(function (d) { if (d && typeof d.agent === 'string') d.agent = typedText(d.agent); });
+        state.data = res;
+        if (!isAdmin()) state.agent = '';
+        try { lsStore().setItem(NAME_KEY, (res.user && res.user.name) || req.agent); } catch (e3) {}
+        $('pw').value = '';
+        $('offline').hidden = true;
+        $('login').hidden = true; $('portal').hidden = false; $('meta').hidden = false; $('tabs').hidden = false;
+        document.body.classList.add('signed-in');
+        buildTabs(); // admins get Lenders & Title; agents never do
+        render();
+        placeMeta();
+        if (mode === 'refresh') sessionNote('Updated.');
+      } else if (res && !res.locked && res.error && mode !== 'signin') {
+        // could not reach the server (or it failed): keep the saved sign-in. Signing out here would sign an
+        // installed app out every time it opens with no signal.
+        if (mode === 'refresh' && state.data) sessionNote(res.offline ? 'You’re offline. Your last update is still showing.' : 'Couldn’t refresh. Check your connection.');
+        else showOffline();
+      } else {
+        // refused: wrong password, locked, or a bad / expired / revoked pass ({ok:false, reason:'token'})
+        var tokenGone = !!(res && res.reason === 'token');
+        var msg = res && res.locked ? 'Too many tries. Wait 15 minutes or ask the office.'
           : res && res.error ? 'Could not load the portal: ' + res.error
-          : fromSaved ? '' : 'That name and password don’t match.');
-        if (!fromSaved) { $('pw').select(); }
-        return;
+          : mode === 'signin' && !tokenGone ? 'That name and password don’t match.' : 'Please sign in again.';
+        if (mode !== 'signin') endSession(msg); // forgets the saved pass / password, keeps the chosen name
+        else {
+          if (tokenGone) forgetSession();
+          state.auth = null; state.data = null;
+          showLogin(msg);
+          if (!tokenGone) $('pw').select();
+        }
       }
-      state.auth = { agent: auth.agent, password: auth.password }; state.data = res;
-      if (!isAdmin()) state.agent = '';
-      try { sessionStorage.setItem(KEY, JSON.stringify(state.auth)); } catch (e) {}
-      try { localStorage.setItem(NAME_KEY, auth.agent); } catch (e) {}
-      $('pw').value = '';
-      $('login').hidden = true; $('portal').hidden = false; $('meta').hidden = false; $('tabs').hidden = false;
-      document.body.classList.add('signed-in');
-      buildTabs(); // admins get Lenders & Title; agents never do
-      render();
+      if (after) after(res);
     });
+  }
+  /** A short message: the app shell's say() when it exists (spec 01), otherwise the header's status line + live region. */
+  function sessionNote(msg) {
+    if (typeof say === 'function') { say(msg); return; }
+    $('status-live').textContent = msg;
+    if (msg !== 'Updated.') $('asof').textContent = msg;
+  }
+  /** Could not reach the server while opening a saved sign-in: the saved pass is kept; Try Again opens it again. */
+  function showOffline() {
+    $('login').hidden = true; $('portal').hidden = true; $('meta').hidden = true; $('tabs').hidden = true; hideSkeleton();
+    document.body.classList.remove('signed-in'); setNav(false); closeAllSheets(); placeMeta();
+    $('offline').hidden = false;
+    hideSplash();
+    try { $('offlineRetry').focus(); } catch (e) {}
+  }
+  function retryBoot() {
+    $('offline').hidden = true;
+    if ($('who').disabled || !$('namefail').hidden) loadNames();
+    if (!restoreSession()) showLogin('');
+  }
+  /** Opens the saved sign-in, if any. Returns false when there is none. */
+  function restoreSession() {
+    var s = savedSession();
+    if (!s) return false;
+    sessKeep = !!(s.keep && s.auth.token);
+    $('login').hidden = true; // no sign-in form flashing while the saved sign-in opens (it comes back if that fails)
+    showSkeleton(state.tab); // the shape of the view on its way (under the splash in the installed app)
+    $('status-live').textContent = 'Loading your portal…';
+    load(s.auth, 'restore');
+    return true;
   }
 
   buildTabs();
@@ -2645,7 +4467,9 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
   $('loginForm').addEventListener('submit', function (e) {
     e.preventDefault();
     if (!$('who').value) { $('err').textContent = 'Choose your name.'; $('who').focus(); return; }
-    load({ agent: $('who').value, password: $('pw').value }, false);
+    var keep = $('keep').checked;
+    try { if (keep) lsStore().removeItem(KEEP_KEY); else lsStore().setItem(KEEP_KEY, '0'); } catch (e2) {} // the box remembers the choice on this device
+    load({ agent: $('who').value, password: $('pw').value, keep: keep }, 'signin');
   });
   $('who').addEventListener('change', function () { $('err').textContent = ''; });
   $('nameretry').addEventListener('click', loadNames);
@@ -2656,26 +4480,43 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
     this.setAttribute('aria-pressed', String(show));
     $('pw').focus();
   });
-  $('refresh').addEventListener('click', function () { setNav(false); if (state.auth) load(state.auth, true); });
+  $('refresh').addEventListener('click', function () { setNav(false); closeAllSheets(); refreshNow(); });
   // Lock, or the server refusing a signed-in tab: forget the session and go back to the sign-in screen (name stays chosen)
   function endSession(msg) {
-    try { sessionStorage.removeItem(KEY); } catch (e) {}
+    sessGen++; // answers still on their way for this session are dropped when they arrive
+    closeAllSheets(); hideToast();
+    $('refresh').textContent = 'Refresh'; $('refresh').removeAttribute('aria-busy'); $('go').textContent = 'Enter the Portal';
+    forgetSession(); // the pass (both storages) and the tab's password
     state = { data: null, tab: 'home', year: '2027', agent: '', auth: null, psub: '' };
+    animSeen = {}; animStop();
     onb.pending = 0; onb.status = ''; onb.err = ''; onb.form = null; onb.item = null; onb.confirmArchive = false;
     $('pw').value = ''; $('me').textContent = ''; $('mebadge').hidden = true; $('metitle').textContent = ''; $('metitle').hidden = true; $('pw').type = 'password'; $('pwshow').textContent = 'Show'; $('pwshow').setAttribute('aria-pressed', 'false'); $('view').textContent = '';
     buildTabs();
-    showLogin(msg || '');
+    showLogin(msg || ''); // also puts #meta back in the header
     if ($('namefail').hidden && $('who').options.length > 1) { $('go').disabled = false; } else loadNames();
   }
   $('lock').addEventListener('click', function () { endSession(''); });
-  window.addEventListener('resize', function () { if (state.data) { fitSegLabels($('view')); alignSrc($('view')); } });
+  $('offlineRetry').addEventListener('click', retryBoot);
+  // Lock in another tab that shares this kept sign-in signs this tab out too
+  window.addEventListener('storage', function (e) {
+    if (e.key === TOK_KEY && e.newValue === null && sessKeep && state.auth && state.auth.token) endSession('');
+  });
+  window.addEventListener('resize', function () {
+    // a width change (rotation, window resize) shows the other chart twin: put everything at its final state first
+    if (window.innerWidth !== animW) { animW = window.innerWidth; flushAnim(document); }
+    if (state.data) { fitSegLabels($('view')); alignSrc($('view')); }
+  });
+  window.addEventListener('beforeprint', function () { flushAnim(document); });
+  if (REDUCED_MQ) { var onRm = function () { if (reducedMotion()) flushAnim(document); }; if (REDUCED_MQ.addEventListener) REDUCED_MQ.addEventListener('change', onRm); else if (REDUCED_MQ.addListener) REDUCED_MQ.addListener(onRm); }
 
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (state.data) alignSrc($('view')); });
+  try { $('keep').checked = lsStore().getItem(KEEP_KEY) !== '0'; } catch (e) { $('keep').checked = true; }
+  shellInit(); // tab bar, sheets, install help, offline, keyboard (app shell)
+  ptrInit();
   loadNames();
-  var saved = null;
-  try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; } // an old plain-text value is ignored
-  if (saved && typeof saved === 'object' && saved.agent && saved.password) load({ agent: String(saved.agent), password: String(saved.password) }, true);
-  else { try { sessionStorage.removeItem(KEY); } catch (e) {} }
+  restoreSession(); // a kept pass, this tab's pass, or this tab's password; otherwise the sign-in screen stays
+  swInit();
+  setTimeout(hideSplash, 3000); // never more than 3 seconds of splash
 })();
 </script>
 </body>
