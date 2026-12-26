@@ -15,8 +15,8 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
-<meta name="pl-build" content="20261226-1347-1de199fe">
-<script>window.PL_BUILD="20261226-1347-1de199fe";</script>
+<meta name="pl-build" content="20261226-1750-6c12e75a">
+<script>window.PL_BUILD="20261226-1750-6c12e75a";</script>
 <meta name="robots" content="noindex, nofollow">
 <script>
 /* run mode, set on <html> before the first paint (app shell, spec 01):
@@ -648,6 +648,8 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
 .cm-avg b{display:block;font-size:18px;font-weight:900;line-height:1.25;margin-top:2px;font-variant-numeric:tabular-nums}
 /* admins' 8-tab bar stays on one line on small laptops / iPad landscape (900-1099px) */
 @media (min-width:900px) and (max-width:1099px){.tabs.many{margin-left:-8px}.tabs.many button{padding:15px 8px 16px;letter-spacing:.09em}.tabs.many button::after{left:8px;right:8px}}
+/* 8 sections since Preferred Lenders & Title (26 Dec 2026): from 900 to 999px the row stays on one line with a little less spacing */
+@media (min-width:900px) and (max-width:999px){.tabs.many button{padding:15px 6px 16px;letter-spacing:.05em;font-size:11px}.tabs.many button::after{left:6px;right:6px}}
 /* Home launcher: never one card alone on the last row (admins have 7 sections) */
 .launch button:last-child:nth-child(3n+1){grid-column:1 / -1}
 @media (max-width:1100px){.launch button:last-child:nth-child(3n+1){grid-column:auto}.launch button:last-child:nth-child(odd){grid-column:1 / -1}}
@@ -1125,6 +1127,51 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
 /* switching sections: a short rise (vertical only: a sideways slide would widen the page) */
 #view.view-in{animation:viewIn .18s ease-out}
 @keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* App Review demo login (Code.gs sends demo:true): a slim note above every section, an explanation in place of the deal
+   form, and an Agents Only note in place of private links. Quiet brand colours, nothing alarming. */
+.demobar{display:block;margin:0 0 var(--sp4);padding:7px 14px;border:1px solid #E6D6AE;border-radius:999px;background:var(--tint);color:var(--goldink);
+  font:700 11px/1.35 var(--label);letter-spacing:.14em;text-transform:uppercase;text-align:center}
+.demobar[hidden]{display:none}
+.demo-submit{align-items:flex-start}
+.demo-submit .txt .kick{display:block;font:700 11px/1.3 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--goldink);margin-bottom:4px}
+.demo-submit .txt span.body{margin-top:4px;color:var(--ink3);font-size:15px}
+.ao-t{margin:0;font-size:15px;color:var(--ink3)}
+/* Preferred Lenders & Title (section 'lenders', 26 Dec 2026): the Useful Links card, group head and link rows, a plain
+   disclaimer note at the top of each group, and 44px call / email buttons that show the number or address in full */
+.pf-view .pf-group + .pf-group{margin-top:var(--sp10)}
+.pf-view .pf-group > .subhead{margin:0 0 var(--sp3)}
+.pf-note{display:flex;align-items:flex-start;gap:12px;margin:0 0 var(--gap);padding:14px 16px;border:1px solid #E6D6AE;border-radius:var(--r);background:var(--tint)}
+.pf-note-i{display:inline-flex;color:var(--goldink);flex:none;margin-top:1px}
+.pf-note-i svg{width:20px;height:20px}
+.pf-note p{margin:0;font-size:15px;line-height:1.5;color:var(--ink3)}
+.pf-note b{display:block;color:var(--ink);font-size:15.5px;font-weight:700}
+.pf-note span{display:block;margin-top:2px}
+.pf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start}
+.pf-grid > .card{margin-bottom:0}
+.pf-card--wide{grid-column:1 / -1}
+.pf-card .ghead h4{font:600 var(--t-card)/1.25 var(--display);margin:0;flex:1}
+.pf-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0 10px}
+.pf-sub{font-size:14px;color:var(--ink2);margin-right:4px}
+.pf-tag{font:700 11px/1.2 var(--label);letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--cream);color:var(--goldink)}
+.pf-links li{border-top:1px solid var(--line)}
+.pf-card > .ghead + .pf-links li:first-child{border-top:0}
+.pf-office{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:12px 0;border-top:1px solid var(--line)}
+.pf-fax{font-size:14.5px;color:var(--ink2)}
+.pf-people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);column-gap:32px}
+.pf-card--wide .pf-people{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.pf-person{border-top:1px solid var(--line);padding:14px 0 4px}
+.pf-who b{display:block;font-size:16px;font-weight:700;line-height:1.3}
+.pf-who small{display:block;font-size:13.5px;color:var(--ink2);margin-top:2px}
+.pf-acts{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:10px}
+.pf-act{display:inline-flex;align-items:center;gap:10px;max-width:100%;min-height:44px;padding:8px 14px 8px 12px;border:1px solid var(--line2);border-radius:var(--r);background:#fff;color:var(--ink);text-decoration:none;font-size:15px;font-weight:700;line-height:1.3;transition:background .15s,border-color .15s}
+.pf-act:hover,.pf-act:focus-visible{background:var(--tint);border-color:var(--goldink);outline:none}
+.pf-act:focus-visible{box-shadow:inset 0 0 0 1px var(--goldink)}
+.pf-act-i{display:inline-flex;color:var(--goldink);flex:none}
+.pf-act-i svg{width:18px;height:18px}
+.pf-act-t{min-width:0;overflow-wrap:anywhere}
+@media (max-width:760px){.pf-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.pf-acts{align-items:stretch}.pf-note{padding:12px 14px}.pf-view .pf-group + .pf-group{margin-top:var(--sp8)}}
+@media print{.pf-act{border-color:#bbb}.pf-note{border-color:#bbb}}
 /* reduced motion: no animation anywhere, and no splash */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}html.pl-splash #splash{display:none!important}}
 </style>
@@ -1189,6 +1236,7 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
 </section>
 
 <main class="wrap" id="portal" hidden>
+  <div class="demobar" id="demobar" role="note" hidden>Demo Account · Sample Data Only</div>
   <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
   <div id="view" role="tabpanel"></div>
 </main>
@@ -1214,6 +1262,13 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
 <div class="sheet sheet--goal" id="goalsheet" role="dialog" aria-modal="true" aria-labelledby="goal-h" hidden>
   <div class="sheet-head"><h2 id="goal-h">My 2027 GCI Goal</h2><button class="sheet-x" type="button" data-close aria-label="Close"></button></div>
   <div class="sheet-body" id="goalbody"></div>
+</div>
+<div class="sheet" id="agentsonly" role="dialog" aria-modal="true" aria-labelledby="ao-h" hidden>
+  <div class="sheet-head"><h2 id="ao-h">Agents Only</h2><button class="sheet-x" type="button" data-close aria-label="Close"></button></div>
+  <div class="sheet-body">
+    <p class="ao-t">This link opens a private brokerage resource, so in the demo account it opens nothing. Signed-in agents go straight to it.</p>
+    <div class="goal-act"><button class="btn btn--gold" type="button" id="aoOk">Got It</button></div>
+  </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <div class="ptr" id="ptr" aria-hidden="true"><span class="ptr-ic"></span><span class="ptr-t">Pull to Refresh</span></div>
@@ -1279,6 +1334,9 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
     { id: 'home', label: 'Home', icon: 'home', blurb: 'Announcements and what is coming up.' },
     { id: 'production', label: 'Production', icon: 'chart', blurb: 'GCI, deals and volume by agent, month and lead source.' },
     // Lenders & Title is not a menu section: it is a sub-tab inside Production, built only for admin logins (state.psub)
+    // Preferred Lenders & Title (26 Dec 2026) is a different thing: the brokerage's recommended lenders and title company with their
+    // contacts, for every login. Its id is 'lenders' (the admin sub-tab is 'partners'); the view is viewPreferred(), data PREFERRED.
+    { id: 'lenders', label: 'Preferred Lenders & Title', icon: 'bank', blurb: 'Recommended lenders and title company, with direct contacts.' },
     { id: 'submit', label: 'Submit a Deal', icon: 'submit', blurb: 'The Transaction Submission Form. Log every deal once it is under contract.' },
     { id: 'links', label: 'Useful Links', icon: 'link', blurb: 'Office forms, MLS, mortgage tools and license logins.' },
     { id: 'onboarding', label: 'Onboarding', icon: 'list', blurb: 'Each new agent’s onboarding checklist, initialed as you go.' },
@@ -1327,7 +1385,10 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
     phone: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 18.5h3"/>',
     up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
     down: '<path d="M12 5v14M6 13l6 6 6-6"/>',
-    even: '<path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/>'
+    even: '<path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/>',
+    call: '<path d="M5.5 3.5h3l1.6 4.2-2.1 1.4a11.5 11.5 0 0 0 4.9 4.9l1.4-2.1 4.2 1.6v3a2 2 0 0 1-2.1 2A15.5 15.5 0 0 1 3.5 5.6a2 2 0 0 1 2-2.1z"/>',
+    mail: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.8 7 8.2 6 8.2-6"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6h.01"/>'
   };
   function svgMarkup(name) {
     return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[name] || ICONS.link) + '</svg>';
@@ -1376,9 +1437,24 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
     });
   }
   function safeLink(a, url) { // only https links ever become hrefs
-    if (/^https:\/\//i.test(url || '')) { a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return true; }
-    return false;
+    if (!/^https:\/\//i.test(url || '')) return false;
+    if (isDemo()) { agentsOnlyLink(a); return true; }
+    a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return true;
   }
+  // the demo login: the link stays visible but opens nothing, only the Agents Only note
+  function agentsOnlyLink(a) {
+    a.href = '#agents-only'; a.setAttribute('data-agents-only', '');
+    a.addEventListener('click', function (e) { e.preventDefault(); openAgentsOnly(a); });
+  }
+  /** A tel: or mailto: link (Preferred Lenders & Title). Same tab, like the onboarding mentor's Call / Email; the demo gets the Agents Only note. */
+  function contactLink(a, href) {
+    if (!/^(tel:\+?[\d,]+|mailto:[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+)$/.test(href || '')) return false;
+    if (isDemo()) { agentsOnlyLink(a); return true; }
+    a.href = href; return true;
+  }
+  /** The small line under a link: the site it opens, or "Agents Only" in the demo account. */
+  function linkHost(url) { return isDemo() ? 'Agents Only' : host(url); }
+  function openAgentsOnly(opener) { openFloat($('agentsonly'), opener); }
   // AP title case for headings and card titles that come from the content sheet. Only all-lowercase words change,
   // so names like eKEY, NJREC or ShowingTime are left exactly as typed.
   var AP_SMALL = /^(a|an|and|as|at|but|by|for|if|in|nor|of|on|or|per|so|the|to|via|vs|yet)$/;
@@ -1651,11 +1727,13 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
   }
   // Who is signed in. The server already cut the data down: an agent's answer holds only their own deals and 2026 row,
   // plus office totals (state.data.office). "All Production" logins (Jamie, Ryan) get every deal, as before.
-  function isAdmin() { return !!(state.data && state.data.user && state.data.user.admin); }
+  function isAdmin() { return !isDemo() && !!(state.data && state.data.user && state.data.user.admin); }
+  // the App Review demo login (Code.gs sends demo:true with made-up data only); the previous Code.gs never sends it
+  function isDemo() { return !!(state.data && state.data.demo === true); }
   // the sections this login may open: admin-only ones (Lenders & Title) are left out for agents everywhere
   function visibleSections() { var a = isAdmin(); return SECTIONS.filter(function (s) { return !s.admin || a; }); }
   function userName() { return (state.data && state.data.user && state.data.user.name) || ''; }
-  function firstName() { return userName().split(' ')[0]; }
+  function firstName() { return isDemo() ? '' : userName().split(' ')[0]; } // the demo: "Welcome to the Agent Portal"
   // Titles as shown on prolegacyrealty.com/about-us. Everyone not named here is a REALTOR®-Associate there.
   var AGENT_TITLES = {
     'jamie kline': 'Broker / Owner',
@@ -1664,6 +1742,7 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
   function agentTitle() {
     var n = userName().replace(/\s+/g, ' ').trim().toLowerCase();
     if (!n) return '';
+    if (isDemo()) return 'Sample Agent';
     return AGENT_TITLES.hasOwnProperty(n) ? AGENT_TITLES[n] : 'REALTOR\u00ae-Associate';
   }
   function office() { return (state.data && state.data.office) || { gci2027: 0, deals2027: 0, volume2026: 0, deals2026: 0 }; }
@@ -1726,7 +1805,7 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
     if (!safeLink(a, it.link)) return null;
     var t = el('span', 'lrow-t');
     t.appendChild(el('b', null, apTitle(it.title)));
-    var s = sub != null ? sub : host(it.link);
+    var s = sub != null ? sub : linkHost(it.link);
     if (s) t.appendChild(el('small', null, s));
     a.appendChild(t);
     a.appendChild(svgIcon('ext', 'go'));
@@ -2768,6 +2847,20 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
   function viewSubmit() {
     var v = el('div');
     v.appendChild(sechead('Submit a Deal', 'Log every deal on the Transaction Submission Form as soon as it is under contract. It feeds Production.'));
+    if (isDemo()) { // the demo login: no Google Form (Code.gs sends none), an explanation instead
+      var db = el('div', 'subbar demo-submit');
+      db.appendChild(svgIcon('submit', 'itile'));
+      var dt = el('div', 'txt');
+      dt.appendChild(el('span', 'kick', 'Demo Account'));
+      dt.appendChild(el('b', null, 'Transaction Submission Form'));
+      dt.appendChild(el('span', 'body', 'In the demo account deals are not submitted. Agents submit deals through the brokerage’s Transaction Submission Form.'));
+      db.appendChild(dt);
+      var dp = el('button', 'btn btn--line btn--lg', 'View My Production'); dp.type = 'button';
+      dp.addEventListener('click', function () { go('production'); });
+      db.appendChild(dp);
+      v.appendChild(db);
+      return v;
+    }
     var url = state.data.formUrl || '';
     var bar = el('div', 'subbar');
     bar.appendChild(svgIcon('submit', 'itile'));
@@ -2824,7 +2917,7 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
       if (it.details) box.appendChild(el('p', null, it.details));
       if (linked) {
         var f = el('div', 'rfoot');
-        f.appendChild(el('small', null, host(it.link)));
+        f.appendChild(el('small', null, linkHost(it.link)));
         var act = el('span', 'act'); act.appendChild(el('span', null, ic === 'play' ? 'Watch' : 'Open')); act.appendChild(svgIcon('ext'));
         f.appendChild(act);
         box.appendChild(f);
@@ -2832,6 +2925,138 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
       grid.appendChild(box);
     });
     v.appendChild(grid);
+    return v;
+  }
+
+  // ---------- Preferred Lenders & Title (menu section 'lenders', every login; owner request 26 Dec 2026) ----------
+  // The brokerage's recommended lenders and title company. Recommendations only: each group opens with its disclaimer.
+  // Owner edits are rare, so the list lives here (not on the content sheet). Phones are typed the way they show
+  // (one style: 609-922-2630); tel: links are built from the digits (+1 for 10 digits, ",608" dials an extension).
+  // Websites must be https. A contact may have no phone or no email: only what is given shows.
+  // This is NOT the admin "Lenders & Title" sub-tab inside Production (state.psub 'partners', partnerStats).
+  var PREFERRED = {
+    lenders: [
+      { name: 'Lower', sub: 'Lower Mortgage', tags: ['Movoto Partnership', 'Brokerage Partnership'], web: 'https://www.lower.com/',
+        contacts: [
+          { name: 'Chris Murray', phone: '609-922-2630', email: 'chrismurray@lower.com' },
+          { name: 'Adam Heiligman', phone: '856-495-3405', email: 'aheiligman@lower.com' },
+          { name: 'Devin Badey', phone: '856-397-9005' }] },
+      { name: 'NEXA Mortgage, LLC', tags: ['Brokerage Partnership'], web: 'https://nexamortgage.com/',
+        contacts: [{ name: 'Brian Haake', phone: '732-664-3964', email: 'bhaake@nexalending.com' }] },
+      { name: 'CrossCountry Mortgage, LLC', tags: ['Agent Partnership'], web: 'https://crosscountrymortgage.com/union-nj-3456/brian-homowitz/', webTitle: 'Brian Homowitz’s Profile',
+        contacts: [{ name: 'Brian Homowitz', email: 'Brian.Homowitz@ccm.com' }] }
+    ],
+    title: [
+      { name: 'Kelly Title Group, LLC', web: 'https://kellytitlegroup.com/', address: '228-B Maple Avenue, Red Bank, NJ 07701',
+        office: '732-498-0217', fax: '732-498-0218',
+        contacts: [
+          { name: 'Derek Kelly', role: 'Owner' },
+          { name: 'Maria Santos', role: 'Closing Paralegal (Closing Rep)', phone: '732-498-0217', ext: '608', email: 'msantos@kellytitlegroup.com' },
+          { name: 'Maggie Ripnick', role: 'Account Rep' }] }
+    ]
+  };
+  // the App Review demo login sees made-up companies only (555-01xx numbers, example.com), never the real ones
+  var PREFERRED_DEMO = {
+    lenders: [
+      { name: 'Sample Mortgage Co.', tags: ['Sample Partnership'], web: 'https://www.example.com/',
+        contacts: [{ name: 'Sample Loan Officer', phone: '555-0100', email: 'loans@example.com' }] }
+    ],
+    title: [
+      { name: 'Sample Title Co.', web: 'https://www.example.com/', address: '100 Sample Lane, Sample Town, NJ', office: '555-0110', fax: '555-0111',
+        contacts: [{ name: 'Sample Closing Rep', role: 'Closing Rep', phone: '555-0110', ext: '12', email: 'closings@example.com' }] }
+    ]
+  };
+  var PREF_NOTES = {
+    lenders: ['Clients have the right to use any lender they choose. These lenders are recommendations only.',
+      'Never require or pressure a client to use a particular lender.'],
+    title: ['Clients have the right to choose their own title company. This is a recommendation only.',
+      'Never require or pressure a client to use a particular title company.']
+  };
+  function telHref(phone, ext) {
+    var d = String(phone || '').replace(/\D/g, '');
+    if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1);
+    if (d.length !== 10 && d.length !== 7) return '';
+    return 'tel:' + (d.length === 10 ? '+1' : '') + d + (/^\d+$/.test(ext || '') ? ',' + ext : '');
+  }
+  function telText(phone, ext) { return phone + (ext ? ' ext. ' + ext : ''); }
+  // one 44px contact button: icon + the number or address in full (so it still reads on paper or in a screenshot)
+  function prefAct(iconName, text, href, label) {
+    var a = el('a', 'pf-act');
+    if (!contactLink(a, href)) return null;
+    a.appendChild(svgIcon(iconName, 'pf-act-i'));
+    a.appendChild(el('span', 'pf-act-t', text));
+    a.setAttribute('aria-label', label);
+    return a;
+  }
+  function prefNote(lines) {
+    var n = el('div', 'pf-note'); n.setAttribute('role', 'note');
+    n.appendChild(svgIcon('info', 'pf-note-i'));
+    var t = el('p');
+    t.appendChild(el('b', null, lines[0]));
+    if (lines[1]) t.appendChild(el('span', null, lines[1]));
+    n.appendChild(t);
+    return n;
+  }
+  function prefCompany(co, iconName, single) {
+    var c = el('section', 'card pf-card' + (single || co.contacts.length >= 3 ? ' pf-card--wide' : ''));
+    c.appendChild(groupHead(iconName, co.name, co.contacts.length > 1 ? plural(co.contacts.length, 'Contact') : '', 'h4'));
+    if (co.sub || (co.tags && co.tags.length)) {
+      var meta = el('div', 'pf-meta');
+      if (co.sub) meta.appendChild(el('span', 'pf-sub', co.sub));
+      (co.tags || []).forEach(function (tg) { meta.appendChild(el('span', 'pf-tag', tg)); });
+      c.appendChild(meta);
+    }
+    // company links: website (or profile) and the office address on Google Maps, as Useful Links rows
+    var rows = [];
+    if (co.web) rows.push(linkRow({ title: co.webTitle || 'Website', link: co.web }));
+    if (co.address) {
+      var m = linkRow({ title: co.address, link: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(co.address) }, isDemo() ? 'Agents Only' : 'Open in Google Maps');
+      if (m) rows.push(m);
+    }
+    rows = rows.filter(Boolean);
+    if (rows.length) {
+      var ul = el('ul', 'lrows pf-links');
+      rows.forEach(function (a) { var li = el('li'); li.appendChild(a); ul.appendChild(li); });
+      c.appendChild(ul);
+    }
+    if (co.office || co.fax) {
+      var off = el('div', 'pf-office');
+      if (co.office) { var oa = prefAct('call', 'Office ' + telText(co.office), telHref(co.office), 'Call ' + co.name + ', Office ' + co.office); if (oa) off.appendChild(oa); }
+      if (co.fax) off.appendChild(el('span', 'pf-fax', 'Fax ' + co.fax)); // shown, never a link
+      c.appendChild(off);
+    }
+    var list = el('ul', 'pf-people');
+    co.contacts.forEach(function (p) {
+      var li = el('li', 'pf-person');
+      var who = el('div', 'pf-who');
+      who.appendChild(el('b', null, p.name));
+      if (p.role) who.appendChild(el('small', null, p.role));
+      li.appendChild(who);
+      var acts = el('div', 'pf-acts');
+      if (p.phone) { var ta = prefAct('call', telText(p.phone, p.ext), telHref(p.phone, p.ext), 'Call ' + p.name + ', ' + telText(p.phone, p.ext)); if (ta) acts.appendChild(ta); }
+      if (p.email) { var ea = prefAct('mail', p.email, 'mailto:' + p.email, 'Email ' + p.name + ', ' + p.email); if (ea) acts.appendChild(ea); }
+      if (acts.childNodes.length) li.appendChild(acts);
+      list.appendChild(li);
+    });
+    c.appendChild(list);
+    return c;
+  }
+  function viewPreferred() {
+    var data = isDemo() ? PREFERRED_DEMO : PREFERRED;
+    var v = el('div', 'pf-view');
+    v.appendChild(sechead('Preferred Lenders & Title', 'Mortgage and title partners we recommend. Tap to call or email.'));
+    [['lenders', 'Preferred Lenders', 'bank'], ['title', 'Preferred Title Company', 'building']].forEach(function (g) {
+      var cos = data[g[0]] || [];
+      if (!cos.length) return;
+      var sec = el('section', 'pf-group'); sec.setAttribute('data-pgroup', g[0]);
+      var h = el('h3', 'subhead', g[1]); h.id = 'pg-' + g[0]; sec.setAttribute('aria-labelledby', h.id);
+      sec.appendChild(h);
+      sec.appendChild(prefNote(PREF_NOTES[g[0]]));
+      var grid = el('div', 'pf-grid');
+      cos.forEach(function (co) { grid.appendChild(prefCompany(co, g[2], cos.length === 1)); });
+      sec.appendChild(grid);
+      v.appendChild(sec);
+    });
     return v;
   }
 
@@ -2926,7 +3151,7 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
     b.appendChild(i); return b;
   }
   function statusEl() {
-    var s = el('span', 'onb-status' + (onb.status === 'error' ? ' bad' : ''), onb.status === 'saving' ? 'Saving…' : onb.status === 'saved' ? 'All changes saved' : onb.status === 'error' ? onb.err : '');
+    var s = el('span', 'onb-status' + (onb.status === 'error' ? ' bad' : ''), onb.status === 'saving' ? 'Saving…' : onb.status === 'saved' ? 'All changes saved' : onb.status === 'demo' ? 'Demo account: shown here only, not saved' : onb.status === 'error' ? onb.err : '');
     s.setAttribute('role', 'status'); s.setAttribute('aria-live', 'polite');
     return s;
   }
@@ -2954,6 +3179,7 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
     post(body, 'portalAction', done);
   }
   function onbSave(payload, apply, after) {
+    if (isDemo()) { onbDemoSave(payload, apply, after); return; }
     var before = JSON.stringify(onbList()), gen = sessGen;
     if (apply) apply();
     onb.pending++; onb.status = 'saving'; onb.err = '';
@@ -2974,6 +3200,24 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
       onbRender();
     });
   }
+  // The demo login: the change shows on this screen only and nothing is sent (Code.gs would save nothing anyway).
+  // Refresh brings the sample checklists back.
+  var onbDemoSeq = 0;
+  function onbDemoSave(payload, apply, after) {
+    if (apply) apply();
+    var res = { ok: true, demo: true };
+    if (payload.action === 'onbCreate') {
+      var at = new Date().toISOString();
+      res.id = 'demo-new-' + (++onbDemoSeq);
+      state.data.onboarding = onbList().concat([{ id: res.id, agent: String(payload.agent || '').slice(0, 80),
+        path: /^(transfer|new)$/.test(payload.path || '') ? payload.path : '', start: /^\d{4}-\d{2}-\d{2}$/.test(payload.start || '') ? payload.start : '',
+        mentor: String(payload.mentor || '').slice(0, 80), phone: String(payload.phone || '').slice(0, 30), email: String(payload.email || '').slice(0, 120),
+        created: at, updated: at, archived: false, items: {} }]);
+    }
+    onb.status = 'demo'; onb.err = '';
+    if (after) after(res);
+    onbRender();
+  }
   // The server refused this tab's sign-in ({ok:false} with no error, or locked): the password was reset or the login
   // turned off on the Logins sheet. Sign out at once instead of retrying the old password (each retry is a wrong try).
   // A network failure or a save error ("someone else is saving") carries an error message and keeps the session.
@@ -2983,7 +3227,7 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
     return true;
   }
   function onbPoll() {
-    if (state.tab !== 'onboarding' || !state.auth || onb.pending || document.hidden || $('portal').hidden || !onbTemplate()) return;
+    if (state.tab !== 'onboarding' || !state.auth || onb.pending || document.hidden || $('portal').hidden || !onbTemplate() || isDemo()) return;
     var gen = sessGen;
     callApi({ action: 'onbList' }, function (res) {
       if (gen !== sessGen || !state.data || signInGone(res)) return;
@@ -3330,7 +3574,9 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
   function reducedMotion() { return !!(REDUCED_MQ && REDUCED_MQ.matches); }
   function inAppsScript() { return !!(window.google && google.script); }
   var PRIMARY = ['home', 'production', 'submit', 'links']; // the bottom bar; every other section sits in More
-  var SHORT = { submit: 'Submit', links: 'Links' };      // phone labels (the full label from 600px)
+  // phone labels (the full label from 600px). Preferred Lenders & Title sits in More (the bar is full: 4 + More), so its short
+  // label is used only if it ever moves into PRIMARY.
+  var SHORT = { submit: 'Submit', links: 'Links', lenders: 'Preferred' };
   var deferredPrompt = null; // Chrome's install prompt, kept for the Install button (never shown inside the iframe)
 
   function scrollTopNow() {
@@ -4096,7 +4342,7 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
           replayRings();
           var nb = document.querySelector('#view [data-goal="' + scope + '"]');
           if (nb) { try { nb.focus({ preventScroll: true }); } catch (e) { nb.focus(); } }
-          sessionNote(val === null ? 'Goal Removed.' : 'Goal Saved.');
+          sessionNote(res.demo === true ? 'Demo account: shown here only, not saved.' : val === null ? 'Goal Removed.' : 'Goal Saved.');
         } else {
           err.textContent = res && res.error ? capFirst(res.error) : 'Not saved. The portal needs its latest update.';
           inp.focus();
@@ -4297,10 +4543,12 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
     document.querySelectorAll('#tabs button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)); });
     markTabbar();
     $('notice').hidden = true; // an inline message (Frame mode) lasts until the next redraw
+    $('demobar').hidden = !isDemo(); // "Demo Account · Sample Data Only" above every section of the demo login
     var t = state.tab;
     box.appendChild(
       t === 'production' ? viewProduction() :
       t === 'submit' ? viewSubmit() :
+      t === 'lenders' ? viewPreferred() :
       t === 'links' ? viewUseful() :
       t === 'onboarding' ? viewOnboarding() :
       t === 'training' ? viewLinks('training', 'Training', 'Videos and how-tos from the office.', 'Training will appear here soon.') :
@@ -4462,6 +4710,7 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto}
   $('navtoggle').addEventListener('click', function () { setNav(!$('top').classList.contains('navopen')); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('top').classList.contains('navopen')) { setNav(false); $('navtoggle').focus(); } });
   document.addEventListener('click', function (e) { if ($('top').classList.contains('navopen') && !$('top').contains(e.target)) setNav(false); });
+  $('aoOk').addEventListener('click', function () { closeSheet($('agentsonly')); }); // the demo's Agents Only note
   setInterval(onbPoll, 30000); // shows other people's checklist changes while the Onboarding tab is open
   document.addEventListener('visibilitychange', function () { if (!document.hidden) onbPoll(); });
   $('loginForm').addEventListener('submit', function (e) {
