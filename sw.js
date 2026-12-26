@@ -4,7 +4,7 @@
    - app.html / index.html: network first (a published update shows on the next open), the cached page when offline.
    - icons and manifest: cache first.  Google Fonts: cache first (files) / refreshed in the background (CSS).
    - Each build has its own cache (pl-portal-<build>); older ones are deleted when the new worker takes over. */
-var BUILD = '20261226-1800-cf83c0bc';
+var BUILD = '20261226-1811-4a266b2e';
 var SHELL = 'pl-portal-' + BUILD;
 var FONTS = 'pl-fonts-v1';
 var PRECACHE = ["app.html","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/apple-touch-icon.png","icons/favicon-32.png","icons/favicon-16.png"];
