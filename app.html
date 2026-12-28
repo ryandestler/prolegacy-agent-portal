@@ -15,8 +15,8 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
-<meta name="pl-build" content="20261228-1055-202e0b99">
-<script>window.PL_BUILD="20261228-1055-202e0b99";</script>
+<meta name="pl-build" content="20261228-1555-48b39de1">
+<script>window.PL_BUILD="20261228-1555-48b39de1";</script>
 <meta name="robots" content="noindex, nofollow">
 <script>
 /* run mode, set on <html> before the first paint (app shell, spec 01):
@@ -3335,11 +3335,14 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   function firstName() { return isDemo() ? '' : userName().split(' ')[0]; } // the demo: "Welcome to the Agent Portal"
   // Titles as shown on prolegacyrealty.com/about-us. Everyone not named here is a REALTOR®-Associate there.
   var AGENT_TITLES = {
-    'jamie kline': 'Broker / Owner',
+    'jamie martin kline': 'Broker / Owner',
     'ryan destler': 'Broker-Salesperson / Partner & Co-Founder'
   };
+  // Names as the portal shows them (Ryan, 28 Dec 2026): the 2026 Summary tab, the deal form and older entries have the shorter spelling.
+  var NEW_NAMES = { 'jamie kline': 'Jamie Martin Kline' };
+  function nameNow(s) { var k = typedText(s).toLowerCase(); return NEW_NAMES.hasOwnProperty(k) ? NEW_NAMES[k] : s; }
   function agentTitle() {
-    var n = userName().replace(/\s+/g, ' ').trim().toLowerCase();
+    var n = typedText(nameNow(userName())).toLowerCase();
     if (!n) return '';
     if (isDemo()) return 'Sample Agent';
     return AGENT_TITLES.hasOwnProperty(n) ? AGENT_TITLES[n] : 'REALTOR\u00ae-Associate';
@@ -4174,7 +4177,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     var g = el('div', 'dc-gci'); g.appendChild(el('span', 'dc-k', 'GCI')); g.appendChild(el('b', null, usd(it.gci || 0)));
     top.appendChild(a); top.appendChild(g); c.appendChild(top);
     var w = el('div', 'dc-when'); w.appendChild(svgIcon('calendar', 'dc-cal'));
-    w.appendChild(el('b', null, fmtDate(fellDay(it)) || 'No Date')); w.appendChild(el('span', 'dc-rel', fellBy(it) ? 'By ' + it.by : 'Removed'));
+    w.appendChild(el('b', null, fmtDate(fellDay(it)) || 'No Date')); w.appendChild(el('span', 'dc-rel', fellBy(it) ? 'By ' + nameNow(it.by) : 'Removed'));
     c.appendChild(w);
     var dl = el('dl', 'dc-kv');
     (all ? [['Agent', it.agent]] : []).concat([['Sale Price', usd(it.price || 0)]]).forEach(function (p) { var x = el('div'); x.appendChild(el('dt', null, p[0])); x.appendChild(el('dd', null, p[1] || 'Not Given')); dl.appendChild(x); });
@@ -4185,7 +4188,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   }
   function fellTable(list) {
     var all = isHr(), rows = list.map(function (it) {
-      var r = [{ main: fmtDate(fellDay(it)) || 'No Date', sub: fellBy(it) ? 'By ' + it.by : '' }, it.agent, { main: it.address || 'Address Not Given', sub: [it.town, it.side].filter(Boolean).join(' \u00b7 ') }, usd(it.price || 0), usd(it.gci || 0), '', ''];
+      var r = [{ main: fmtDate(fellDay(it)) || 'No Date', sub: fellBy(it) ? 'By ' + nameNow(it.by) : '' }, it.agent, { main: it.address || 'Address Not Given', sub: [it.town, it.side].filter(Boolean).join(' \u00b7 ') }, usd(it.price || 0), usd(it.gci || 0), '', ''];
       return all ? r : [r[0], r[2], r[3], r[4], ''];
     });
     var t = table(all ? ['Removed', 'Agent', 'Address', 'Sale Price', 'GCI', 'Reason', ''] : ['Removed', 'Address', 'Sale Price', 'GCI', 'Reason'], rows, all ? [3, 4] : [2, 3], null, { mode: 'wide', card: function (ri) { return fellCard(list[ri]); } });
@@ -4888,7 +4891,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     var s = state.data.summary2026;
     var v = el('div');
     if (!s || !s.agents.length) { var c0 = card('2026', null); c0.appendChild(el('p', 'empty', 'The 2026 Summary tab could not be read.')); v.appendChild(c0); return v; }
-    var agents = s.agents.slice().sort(function (a, b) { return b.volume - a.volume; });
+    var agents = s.agents.map(function (a) { return { agent: nameNow(a.agent), deals: a.deals, volume: a.volume, avg: a.avg }; }).sort(function (a, b) { return b.volume - a.volume; });
     var tot = s.total || agents.reduce(function (o, a) { o.deals += a.deals; o.volume += a.volume; return o; }, { deals: 0, volume: 0 });
     var k = el('div', 'kpis');
     k.appendChild(tile('2026 Sales Volume', usdShort(tot.volume), 'All agents, from the 2026 Summary tab', true));
@@ -5965,9 +5968,9 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     var t = el('div', 'hr-ftxt');
     var nm = el('b', 'hr-fname', d.name);
     t.appendChild(nm);
-    var meta = [tag || '', HR_TYPE_WORD[ext] || ext.toUpperCase(), hrSize(d.size), 'Uploaded ' + hrWhen(d.uploaded) + (d.by ? ' by ' + d.by : '')].filter(Boolean).join(' · ');
+    var meta = [tag || '', HR_TYPE_WORD[ext] || ext.toUpperCase(), hrSize(d.size), 'Uploaded ' + hrWhen(d.uploaded) + (d.by ? ' by ' + nameNow(d.by) : '')].filter(Boolean).join(' · ');
     t.appendChild(el('span', 'hr-fmeta', meta));
-    if (d.removed) t.appendChild(el('span', 'hr-fmeta hr-frem', 'Removed ' + hrWhen(d.removed) + (d.removedBy ? ' by ' + d.removedBy : '') + '. Kept in the agent’s Removed folder in Google Drive.'));
+    if (d.removed) t.appendChild(el('span', 'hr-fmeta hr-frem', 'Removed ' + hrWhen(d.removed) + (d.removedBy ? ' by ' + nameNow(d.removedBy) : '') + '. Kept in the agent’s Removed folder in Google Drive.'));
     li.appendChild(t);
     var acts = el('div', 'hr-facts');
     var busy = hr.busy === 'file:' + d.id;
@@ -6096,7 +6099,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     return hrAgents().filter(function (a) {
       if (hr.filter === 'active' && a.status !== 'Active') return false;
       if (hr.filter === 'terminated' && a.status !== 'Terminated') return false;
-      return !q || normText(a.name).indexOf(q) >= 0;
+      return !q || normText(a.name).indexOf(q) >= 0 || Object.keys(NEW_NAMES).some(function (k) { return NEW_NAMES[k] === a.name && k.indexOf(q) >= 0; });
     });
   }
   function normText(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim(); }
@@ -6238,7 +6241,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       d.appendChild(el('dt', null, x[0])); d.appendChild(v); l.appendChild(d);
     });
     s.appendChild(l);
-    if (hrWhen(a.updated)) s.appendChild(el('p', 'hr-by', 'Details last changed ' + hrWhen(a.updated) + (a.updatedBy ? ' by ' + a.updatedBy : '') + '.'));
+    if (hrWhen(a.updated)) s.appendChild(el('p', 'hr-by', 'Details last changed ' + hrWhen(a.updated) + (a.updatedBy ? ' by ' + nameNow(a.updatedBy) : '') + '.'));
     return s;
   }
 
@@ -7695,8 +7698,8 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   function photoWhere() {
     if (isDemo()) return 'It shows beside your name in the portal.';
     if (!myProfile()) return 'It shows beside your name in the portal. Only you see it.'; // the previous Code.gs sends no such emails
-    var me = personKey(userName());
-    return 'It shows beside your name in the portal, and in your birthday and work anniversary emails. ' + (me === 'ryandestler' ? 'Jamie gets' : me === 'jamiekline' ? 'Ryan gets' : 'Ryan and Jamie get') + ' a copy of the anniversary one.';
+    var me = personKey(nameNow(userName()));
+    return 'It shows beside your name in the portal, and in your birthday and work anniversary emails. ' + (me === 'ryandestler' ? 'Jamie gets' : me === 'jamiemartinkline' ? 'Ryan gets' : 'Ryan and Jamie get') + ' a copy of the anniversary one.';
   }
   /** Your Photo: what is there now, then the chosen file in a circle to move and zoom. Nothing leaves this device before Save Photo.
    *  from: 'more' or 'panel' when the button was pressed in the More sheet or the iframe's menu panel; those open again to show the new photo. */
@@ -7965,9 +7968,9 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     if (p) p.textContent = mePhoto() ? 'Change Photo' : 'Add Photo';
   }
   function pfForm() {
-    var f = el('form', 'pro-form'), grid = el('div', 'fields'), seen, me = userName().toLowerCase();
+    var f = el('form', 'pro-form'), grid = el('div', 'fields'), seen, me = nameNow(userName()).toLowerCase();
     f.id = 'proForm'; f.setAttribute('novalidate', ''); f.setAttribute('aria-label', 'Contact and Dates');
-    seen = 'Only you' + (me === 'ryan destler' ? ' and Jamie see this.' : me === 'jamie kline' ? ' and Ryan see this.' : ', Ryan and Jamie see this.');
+    seen = 'Only you' + (me === 'ryan destler' ? ' and Jamie see this.' : me === 'jamie martin kline' ? ' and Ryan see this.' : ', Ryan and Jamie see this.');
     function field(k, label, input, help) {
       var w = el('div', 'field pro-f'), l = el('label', null, label), h = el('span', 'hr-help', help), e = el('p', 'goal-err'), first = input.querySelector('select') || input;
       l.htmlFor = first.id || (first.id = 'pro-' + k); h.id = 'pro-' + k + '-help'; e.id = 'pro-' + k + '-err';
@@ -9662,7 +9665,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   function dsText(def, val) {
     var v = val && val.v;
     if (!v) return typedText(val && val.t);
-    return def.type === 'date' ? fmtDate(isoDay(v)) : def.type === 'money' ? '$' + dsComma(v) : def.type === 'rate' ? v + '%' : def.type === 'longtext' ? dsLines(v) : typedText(v);
+    return def.type === 'date' ? fmtDate(isoDay(v)) : def.type === 'money' ? '$' + dsComma(v) : def.type === 'rate' ? v + '%' : def.type === 'longtext' ? dsLines(v) : typedText(def.k === 'agent' ? nameNow(v) : v);
   }
   /** Draws the field into the page's list of fields. Answers { k, def, node, main(): what gets the focus, get(): the value to send, start: the
    *  value it opened with, err(text), help(text) }. A change is get() !== start, nothing else. */
@@ -9678,7 +9681,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     }
     if (type === 'choice' || type === 'rate' || type === 'percent') {
       inp = el('select');
-      var hit = dsHit(opts, val.v), opt = function (v, t) { var o = el('option', null, t); o.value = v; inp.appendChild(o); };
+      var hit = dsHit(opts, val.v) || (def.k === 'agent' ? dsHit(opts, nameNow(val.v)) : ''), opt = function (v, t) { var o = el('option', null, t); o.value = v; inp.appendChild(o); };
       if (!val.v || !def.req) opt('', def.first || 'Choose One');
       opts.forEach(function (o) { opt(o, type === 'choice' ? o : o + '%'); });
       if (val.v && !hit && !def.other) opt(val.v, type === 'percent' ? dsCutOf(val.v) + '% (From the Sheet)' : typedText(val.v) + (type === 'choice' ? '' : '%')); // not on the list (any more): it may stay
@@ -10924,7 +10927,8 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     buildTabs();
     showLogin(msg || ''); // also puts #meta back in the header
     window.scrollTo(0, 0); siteHead();
-    if ($('namefail').hidden && $('who').options.length > 1) { $('go').disabled = false; } else loadNames();
+    // refused by the server: the list of names is asked for again, somebody may stand there under a new name now
+    if (!refused && $('namefail').hidden && $('who').options.length > 1) { $('go').disabled = false; } else loadNames();
   }
   $('lock').addEventListener('click', function () { endSession(''); var h = $('login-h'); h.tabIndex = -1; focusNow(h); }); // the sign-in screen is read from its heading
   $('chpw').addEventListener('click', function () { var op = pwOpener(); setNav(false); openPw(op); if (!sheetOpen) focusNow(op); }); // no sheet (the last change is still being saved): back to the opener
