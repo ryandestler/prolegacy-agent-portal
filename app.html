@@ -15,8 +15,8 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
-<meta name="pl-build" content="20261227-2211-5b60b6ef">
-<script>window.PL_BUILD="20261227-2211-5b60b6ef";</script>
+<meta name="pl-build" content="20261228-0153-9f95e52b">
+<script>window.PL_BUILD="20261228-0153-9f95e52b";</script>
 <meta name="robots" content="noindex, nofollow">
 <script>
 /* run mode, set on <html> before the first paint (app shell, spec 01):
@@ -253,7 +253,7 @@ select:focus-visible,.field input:focus-visible{outline:2px solid var(--focus);o
 .kpis.seven .tile.hero .sub{margin-bottom:16px}
 .hero-split div{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .hero-split dt{font:700 11px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase;color:#cfc9bc}
-.hero-split dd{margin:0;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hero-split dd{flex:none;margin:0;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media (max-width:899px){.kpis.seven{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis.seven .tile.hero{grid-row:auto;grid-column:1 / -1}.kpis.seven .tile.hero .sub{margin-bottom:0}.hero-split{display:none}}
 /* an agent with no 2027 deals: My GCI and Office GCI 2027 (plus Closing in 30 Days if a deal closes outside 2027) */
 .kpis.few{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
@@ -376,6 +376,7 @@ tr.total td{font-weight:900;background:var(--tint)}
 @media (max-width:1199px){.rt--wide .tablewrap{display:none}.rt--wide .rt-cards{display:grid}}
 @media (max-width:699px){.rt--narrow .tablewrap{display:none}.rt--narrow .rt-cards{display:grid}}
 /* Average Commission by Agent: its six columns are wider than an upright iPad, so it gets the cards too; the average never stands alone in half a row */
+.rt--comm .tablewrap{max-height:none}
 @media (max-width:899px){.rt--comm .tablewrap{display:none}.rt--comm .rt-cards{display:grid}}
 @media (min-width:700px) and (max-width:899px){.rt--comm .is-total:nth-child(odd){grid-column:1 / -1}.rt--comm .is-total:nth-child(odd) dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .dcard{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:#fff}
@@ -698,7 +699,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
 /* four tiles in a row (900-1199px) or 2 x 2: labels take two lines so the numbers line up; Kelly stats likewise */
 @media (max-width:1199px){.kpis.four .tile .lab{min-height:2.6em}}
 .kstats > div{display:flex;flex-direction:column;justify-content:space-between}
-#tip{position:fixed;z-index:50;pointer-events:none;background:#101012;color:#fff;border:1px solid rgba(211,179,111,.45);border-radius:4px;padding:8px 10px;font-size:13px;line-height:1.35;max-width:260px}
+#tip{position:fixed;z-index:50;pointer-events:none;background:#101012;color:#fff;border:1px solid rgba(211,179,111,.45);border-radius:4px;padding:8px 10px;font-size:13px;line-height:1.35;max-width:260px;overflow-wrap:break-word}
 #tip b{display:block;font-size:15px}
 #tip span{color:#cfc9bc}
 [hidden]{display:none!important}
@@ -1658,7 +1659,7 @@ html.pl-site-in #loginapp{display:none} /* the strip above and the first section
 .st--contract{background:var(--cream);border-color:#eadfc6;color:var(--goldink)}
 .st--closed{background:var(--black);border-color:var(--black);color:#fff}
 .st--late{background:#FBEEDD;border-color:#EBCB9C;color:#8A4B12}
-@media print{.st{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.st,.segbar div,.brok-parts i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 /* Check These Deals: the address is a button with room for a finger, on the cards and in the table */
 .dcard h3 .cell-open{display:block;width:100%;margin:-12px 0;padding:12px 0;overflow-wrap:anywhere} td .cell-open--tap{min-height:44px;margin:-11px 0;padding:11px 0} td .cell-open--tap:focus-visible{outline-offset:-2px}
@@ -1892,7 +1893,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 .upc .u-addr,.upc .u-town{overflow-wrap:anywhere}
 /* on phones the arrow stands on the first line, so both pills keep their one line below it */
 @container upc (max-width:479px){
-  .upc .ua .upc-st > .upc-go{top:15px;margin-top:0}
+  .upc .ua .upc-st > .upc-go{top:auto;align-self:flex-start;margin-top:4px}
   .upc .is-late .ua .upc-st > .pills{margin-right:-24px}
 }
 /* and the side gives way there, so no line starts with a dot */
@@ -1938,6 +1939,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 }
 @media (max-width:479px){.gp{padding:14px 14px 15px}.gp .lab{padding-left:0;letter-spacing:.12em}.gp .lab::before{content:none}.gp .sub{font-size:13px}}
 @media (max-width:389px){.gp .lab span{display:block}} /* both names break the same way */
+.gp .val,.tile .val{-webkit-text-size-adjust:100%} /* larger text in the browser: these amounts are as big as their tiles allow already */
 
 /* Figure tiles: the amount always fits its tile (--fw from figFit). The black Total GCI tile ran over its edge at 1200 to 1300px with
    $648,556, and would have at every width from $1,000,000 on; the small ones on a narrow phone from $10,000,000 on. */
@@ -2097,6 +2099,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 /* one bar, and under it what each part is: the parts in a row, the closed GCI at the end as their sum; on phones and iPads one line each */
 .brok-went .segbar,.brok-from .segbar{height:34px;margin:0 0 20px}
 .brok-went .segbar div,.brok-from .segbar div{padding-left:0;min-width:3px;text-indent:8px}
+.segbar div span{text-indent:0} /* the one that measures the percent (fitSegLabels): the room at the left is counted there already */
 .brok-went .segbar .is-dark,.brok-from .segbar .is-dark{color:#fff}
 .brok-went .segbar .is-bare,.brok-parts i.is-bare{background:repeating-linear-gradient(135deg,#d5d1c8 0 4px,#f2efe8 4px 8px);color:var(--ink)}
 .brok-parts{display:flex;gap:0;margin:0}
@@ -2123,6 +2126,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 /* by lead source: as many parts as there are sources, up to five in a row; a source typed by hand can be a whole sentence */
 .brok-from dt{min-width:0}
 .brok-from dt span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+@media (max-width:1099px){.brok-from .brok-parts > div{flex-wrap:wrap;gap:4px 12px}.brok-from dt{flex:1 1 min-content}.brok-from dt span{overflow-wrap:break-word}.brok-from dd{margin-left:auto}} /* larger text: the amount goes under the name before a word is torn */
 @media (min-width:1100px){
   .brok-from .brok-parts{display:grid;grid-template-columns:repeat(var(--c,5),minmax(0,1fr));row-gap:20px}
   .brok-from .brok-parts > .is-first{padding-left:0;border-left:0}
@@ -2140,11 +2144,11 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 .brok-rt td:first-child{min-width:168px} /* names on one line; only a very long one breaks, before the table gets wider than its card */
 @media (min-width:1400px) and (max-width:1439px){.brok-rt th,.brok-rt td{padding-left:9px;padding-right:9px}} /* the bars have just moved beside it: every pixel counts */
 @media (min-width:1440px) and (max-width:1479px){.brok-rt th,.brok-rt td{padding-left:11px;padding-right:11px}}
-.brok-rt td:nth-child(6){font-weight:900}
+.brok-rt td:nth-child(n+3),.brok-pay td:nth-child(3){font-weight:900}
 .dcard.brok-card .dc-kv{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .brok-card dd{font-variant-numeric:tabular-nums}
 .brok-card dd .when{display:block;font-size:12.5px;color:var(--ink2)}
-.brok-card dd .when,.brok-rt .total .when{font-weight:400}
+.brok-card dd .when,.brok-rt .when{font-weight:400}
 .dcard.brok-card.is-total:hover{border-color:var(--line)}
 @media (min-width:700px){.brok-rt .rt-cards > .is-total{grid-column:1 / -1}.brok-rt .rt-cards > .is-total .dc-kv{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:760px){.brokgrid .hrow{grid-template-columns:minmax(0,1fr)}}
@@ -2362,7 +2366,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 /* on paper: when the figures were updated and whose page it is, at every width; no open menu, nothing to press */
 @media print{
   #asof{display:inline!important}
-  .ac-pop,#refresh,#lock,.ac-chev,.ac-btn::before{display:none!important} /* ::before is the highlight and focus ring of the name */
+  .ac-pop,#refresh,#lock,.ac-chev,.ac-btn::before,.tabbar{display:none!important} /* ::before is the highlight and focus ring of the name; the bar at the bottom would cover the last lines of every sheet */
 }
 /* PASS2-4 ACCOUNT AREA: end */
 
@@ -2439,7 +2443,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 .mg .gc-status{margin-top:6px;line-height:1.4}
 .mg .gc-status .gc-line:first-child{color:var(--ink);font-weight:700}
 .mg .gc-status.is-done .gc-line:first-child{color:var(--goldink)}
-.mg .gc-both .gc-line:first-child{color:inherit;font-weight:400}
+.mg .gc-both .gc-line:first-child,.mg .gc-status--none .gc-line:last-child{color:inherit;font-weight:400}
 .gc-both b{color:var(--ink);font-variant-numeric:tabular-nums}
 .mg-key{display:flex;gap:18px;margin:0;color:var(--ink2);font-size:13.5px;line-height:1.3}
 .mg-key span{display:inline-flex;align-items:center;gap:8px}
@@ -3058,6 +3062,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     tip.style.left = x + 'px'; tip.style.top = y + 'px';
   }
   function hideTip() { tip.hidden = true; tip.textContent = ''; }
+  document.addEventListener('touchmove', function () { var a = document.activeElement; if (tip.hidden) return; hideTip(); if (a && a !== document.body) a.blur(); }, { passive: true }); // a finger that scrolls takes it away; the next tap brings it back
   function hover(node, linesFn) {
     node.tabIndex = 0;
     node.addEventListener('pointermove', function (e) { showTip(node, linesFn(), e); });
@@ -4294,7 +4299,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     var parts = [[own ? 'Net Commission' : 'Net to Agents', a.net, 's1', 'on-light'], ['Brokerage Cut', a.cut, 's2', ''], ['Success Fees', a.fee, 'goldink', 'is-dark'], ['Referral Fees', a.ref, 's3', 'on-light is-cream']]
       .concat(a.none ? [['No Split Yet', a.bare, '', 'on-light is-bare']] : []);
     var c = card(own ? 'Where My Commission Went' : 'Where the Closed GCI Went', !own ? 'Every closed ' + DEAL_YEAR + ' deal, added up.' : a.n ? 'Your closed ' + DEAL_YEAR + ' deals, added up.'
-      : 'When you close out a sale, its success fee, referral fee and brokerage cut show up here.'), bar = el('div', 'segbar'), dl = el('dl', 'brok-parts');
+      : 'When you close out a ' + DEAL_YEAR + ' sale, its success fee, referral fee and brokerage cut show up here.'), bar = el('div', 'segbar'), dl = el('dl', 'brok-parts');
     c.className += ' brok-went'; if (own && !a.n) return c;
     inParts(bar, dl, parts, [own ? 'Total GCI Closed' : 'Closed GCI', a.gci]);
     c.appendChild(bar); c.appendChild(dl);
@@ -4304,21 +4309,21 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   function inParts(bar, dl, parts, sum, rest) {
     var sh = shares(parts.map(function (p) { return p[1]; })), more = ['Other Sources', 0, '', '', 0];
     var piece = function (p, share) {
-      if (!(p[1] > 0)) return;
+      if (!(p[1] > 0)) return; share = share || '<1';
       var b = el('div', p[3] || null); b.style.flex = String(p[1]); b.style.background = p[2] ? 'var(--' + p[2] + ')' : '';
       b.dataset.label = share + '%'; b.setAttribute('aria-label', p[0] + ': ' + usdCents(p[1]) + ' (' + share + '%)');
       hover(b, function () { return [usdCents(p[1]), p[0] + ' \u00b7 ' + share + '%']; });
       bar.appendChild(b);
     };
     parts.concat([[sum[0], sum[1], null, '']]).forEach(function (p, i) {
-      var end = p[2] === null, share = end ? 100 : sh[i];
+      var end = p[2] === null, share = end ? (sum[1] > 0 ? 100 : 0) : sh[i];
       if (!end && rest && i >= rest && parts.length > rest + 1) { more[1] += Math.max(p[1], 0); more[2] = p[2]; more[3] = p[3]; more[4] += share; } else if (!end) piece(p, share);
       var x = el('div', end ? 'is-sum' : null), dt = el('dt'), dd = el('dd'), sw;
       if (!end) { sw = el('i', p[3].replace(/on-light ?|is-dark/g, '') || null); sw.style.background = p[2] ? 'var(--' + p[2] + ')' : ''; dt.appendChild(sw); }
-      dt.appendChild(el('span', null, p[0])); dd.appendChild(el('b', null, usdCents(p[1]))); dd.appendChild(el('span', 'pc', share + '%'));
+      dt.appendChild(el('span', null, p[0])); dd.appendChild(el('b', null, usdCents(p[1]))); dd.appendChild(el('span', 'pc', (share || (p[1] > 0 ? '<1' : 0)) + '%'));
       x.appendChild(dt); x.appendChild(dd); dl.appendChild(x);
     });
-    piece(more, more[4]);
+    piece(more, more[4]); bar.hidden = !bar.firstChild;
   }
   /** Where My Commission Came From: the same closed deals and the same total by lead source, the biggest first (Ryan, 27 Dec 2026: "Make this for where of money from each lead source for the agent dashboard.").
    *  Five sources have a color of their own, the ones after them share the last. */
@@ -4384,7 +4389,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   function brokPayees(s) {
     var c = card('Success Fees Paid', 'Taken off the check before the brokerage cut.'); c.className += ' brok-pay';
     var sh = shares(s.payees.map(function (p) { return p.amt; })), n = 0;
-    var rows = s.payees.map(function (p, i) { n += p.n; return { cells: [p.name, String(p.n), usdCents(p.amt), sh[i] + '%'] }; });
+    var rows = s.payees.map(function (p, i) { n += p.n; return { cells: [p.name, String(p.n), usdCents(p.amt), (sh[i] || (p.amt > 0 ? '<1' : 0)) + '%'] }; });
     rows.push({ cls: 'total', cells: ['Total', String(n), usdCents(s.all.fee), s.all.fee ? '100%' : '0%'] });
     c.appendChild(miniTable([['Paid To', 'nm'], ['Deals', 'num'], ['Amount', 'num'], ['Share', 'num']], rows));
     return c;
@@ -4405,7 +4410,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   }
   /** Top 3 ZIP Codes (state.data.zips, counted by the server): the deals closing in 2027, open and closed, beside every deal on the deal form. */
   function brokZips() {
-    var z = state.data.zips, c = card('Top 3 ZIP Codes', 'Where agents are selling, by number of deals.'), box = el('div', 'zips');
+    var z = state.data.zips, c = card('Top 3 ZIP Codes', 'Where agents are selling, by number of deals, open and closed.'), box = el('div', 'zips');
     var ok = function (o) { return !!o && Array.isArray(o.list); };
     if (!z || !ok(z.year) || !ok(z.all)) { c.appendChild(emptyState('building', 'ZIP Codes Are Not Available', 'They could not be counted this time. Choose Refresh to try again.')); return c; }
     [[String(DEAL_YEAR), z.year], ['All Time', z.all]].forEach(function (o) {
@@ -4470,8 +4475,8 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     if (state.psub === 'brok' && canBrok()) { v.appendChild(viewBrok()); return v; } // PASS3-2
     if (state.psub === 'fell' && canFell()) { v.appendChild(viewFell()); return v; }
     v.appendChild(admin
-      ? sechead('Production', 'From the Transaction Submission Form. GCI is each agent’s check before splits, as entered on the form.')
-      : sechead('My Production', 'Your deals from the Transaction Submission Form. GCI is your check before splits, as entered on the form.'));
+      ? sechead('Production', state.year === '2026' ? 'All 2026 sales, from the 2026 Summary tab.' : 'From the Transaction Submission Form. GCI is each agent’s check before splits, as entered on the form.')
+      : sechead('My Production', state.year === '2026' ? 'Your 2026 sales, from the 2026 Summary tab.' : 'Your deals from the Transaction Submission Form. GCI is your check before splits, as entered on the form.'));
     var f = el('div', 'filters');
     var seg = el('div', 'seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Year');
     ['2027', '2026'].forEach(function (y) {
@@ -4664,7 +4669,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       var allBefore = other.every(function (d) { return d.closeDate.getFullYear() < 2027; });
       var allAfter = other.every(function (d) { return d.closeDate.getFullYear() > 2027; });
       var cO = card(allBefore ? 'Closing Before 2027' : allAfter ? 'Closing After 2027' : st ? 'Closing Outside 2027' : 'Other Upcoming Closings',
-        (!admin ? 'Your s' : state.agent ? state.agent + ', s' : 'S') + 'ubmitted deals with a ' + (st ? 'closing date' : 'projected close') + ' outside 2027. They ' + (st && !otherOpen.length ? 'are not in the 2027 totals.' : 'count in Closing in 30 Days, not in the 2027 totals.')
+        (!admin ? 'Your s' : state.agent ? state.agent + ', s' : 'S') + 'ubmitted deals with a ' + (st ? 'closing date' : 'projected close') + ' outside 2027. They ' + (st && !otherOpen.length ? 'are not in the 2027 totals.' : 'are not in the 2027 totals. Open ones that close within 30 days count in Closing in 30 Days.')
         + (st && isHr() && other.some(function (d) { return isClosedDeal(d) && d.closeDate.getFullYear() === 2026; }) ? ' Please add the sales that closed in 2026 to the 2026 Summary.' : ''));
       cO.className += ' card--deals';
       if (st) { cO.className += ' card--st'; cO.querySelector('h2').id = 'otherHead'; cO.querySelector('h2').tabIndex = -1; }
@@ -4873,7 +4878,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     })));
     g.appendChild(cD);
     v.appendChild(g);
-    var cT = card('2026 by Agent', null);
+    var cT = card('2026 by Agent', 'Highest sales volume first.');
     cT.appendChild(table(['Agent', 'Transactions', 'Sales Volume', 'Avg Sale Price', 'Share of Volume'],
       agents.map(function (a) { return [a.agent, String(a.deals), usd(a.volume), usd(a.avg), (tot.volume ? (a.volume / tot.volume * 100).toFixed(1) : '0') + '%']; })
         .concat([['Total', String(tot.deals), usd(tot.volume), tot.deals ? usd(tot.volume / tot.deals) : '', '100%']]),
@@ -5611,7 +5616,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   function hrErrText(res, what) {
     var fs = res && res.ok === false && !res.error && res.fields, k = fs && ['phone', 'ringcentral', 'birthday', 'start'].filter(function (x) { return fs[x]; })[0]; // PASS4-2
     if (k) return { phone: 'Phone Number', ringcentral: 'RingCentral Number', birthday: 'Birthday', start: 'Start Date' }[k] + ': ' + capFirst(fs[k]);
-    return (what || 'Not saved') + ': ' + (res && res.error ? res.error : res && res.ok ? 'the portal needs its latest update.' : 'please try again.');
+    return (what || 'Not saved') + ': ' + (res && (res.ok && !res.error || /unknown action|checklist was not found/i.test(res.error || '')) ? 'the portal needs its latest update.' : res && res.error ? res.error : 'please try again.');
   }
   function hrPill(status) { var p = el('span', 'pill hr-pill' + (status === 'Terminated' ? ' pill--past' : ''), status); return p; }
   /**
@@ -6510,7 +6515,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       if (me !== ica) return;
       me.loading = false; me.at = Date.now();
       if (res.ok && res.ica !== undefined) { me.data = res; me.err = ''; if (!res.ica) { me.msg = ''; me.ready = null; } }
-      else me.err = dealErr(res) || 'The portal needs its latest update.';
+      else me.err = !res.code && /unknown action|checklist was not found/i.test(res.error || '') ? 'The portal needs its latest update.' : dealErr(res) || 'The portal needs its latest update.';
       icaDraw();
     });
   }
@@ -8418,7 +8423,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   }
 
   // ---- messages: an inline notice in Frame mode, a toast elsewhere ----
-  var toastT = null;
+  var toastT = null, updAgain = null; // updAgain: shows "The portal was updated." again after a short message took its place, until it is dismissed
   function hideToast() { clearTimeout(toastT); var t = $('toast'); if (t) t.hidden = true; if (briefOn) briefOff(); }
   /** The last short note goes when a person moves on: another deal, another section, a change on its way. One with a Dismiss button stays until it is read. */
   function toastOff() { if (!$('toast').querySelector('.toast-x')) hideToast(); }
@@ -8434,11 +8439,11 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     }
     if (opts.sticky) {
       var x = el('button', 'toast-x'); x.type = 'button'; x.setAttribute('aria-label', 'Dismiss'); x.innerHTML = svgMarkup('x');
-      x.addEventListener('click', hideToast);
+      x.addEventListener('click', function () { if (opts.upd) updAgain = null; hideToast(); });
       t.appendChild(x);
     }
     t.classList.remove('toast-in'); void t.offsetWidth; t.classList.add('toast-in');
-    if (!opts.sticky) toastT = setTimeout(hideToast, 4500);
+    if (!opts.sticky) toastT = setTimeout(function () { hideToast(); if (updAgain) updAgain(); }, 4500);
     dsToast(); // above the buttons of an open deal sheet
   }
   /** In the iframe a message stands at the top of the page, and that can be far above what the person is looking at. An IntersectionObserver sees which part
@@ -8582,7 +8587,9 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       askBuild(function (b) {
         if (b && b === window.PL_BUILD) return; // this page already is the new version (it was opened after the publish)
         // never reload by itself: someone may be typing initials or a goal
-        toast('The portal was updated.', { action: 'Reload', sticky: true, onAction: function () { reloading = true; location.reload(); } });
+        var go = function () { reloading = true; location.reload(); };
+        updAgain = function () { toast('The portal was updated.', { action: 'Reload', sticky: true, upd: true, onAction: function () { if (dsDirty()) dsAsk(go); else go(); } }); }; // something typed in an open deal: ask first
+        updAgain();
       });
     });
   }
@@ -9078,7 +9085,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       var l = t.querySelector('.lab'), i = l ? ['', 'My Sales Volume', 'My Deals'].indexOf(l.textContent) : -1; if (i < 1) return;
       var c = goalPart(MY_GOALS[i], list), sub = t.querySelector('.sub'); if (!c.goal) return;
       if (!sub) { sub = el('div', 'sub'); t.appendChild(sub); }
-      var gl = el('span', 'sub-goal', c.pct + '% of My ' + (i === 1 ? usdShort(c.goal) : c.fmt(c.goal) + '-Deal') + '\u00a0Goal'); sub.appendChild(gl);
+      var gl = el('span', 'sub-goal', c.pct + '% of My '); gl.appendChild(el('span', null, (i === 1 ? usdShort(c.goal) : c.fmt(c.goal) + '-Deal') + '\u00a0Goal')); sub.appendChild(gl);
       if (c.pending > 0) { gl.appendChild(document.createTextNode(' ')); gl.appendChild(el('span', null, 'Incl. Pending')); } // My 2027 Goals on Home shows the closed part alone
     });
   }
