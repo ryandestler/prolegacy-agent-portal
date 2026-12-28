@@ -8,15 +8,15 @@
 <meta name="theme-color" content="#101012">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="ProLegacy">
 <meta name="application-name" content="ProLegacy">
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
-<meta name="pl-build" content="20261228-0345-82735f1b">
-<script>window.PL_BUILD="20261228-0345-82735f1b";</script>
+<meta name="pl-build" content="20261228-0602-e83d64f4">
+<script>window.PL_BUILD="20261228-0602-e83d64f4";</script>
 <meta name="robots" content="noindex, nofollow">
 <script>
 /* run mode, set on <html> before the first paint (app shell, spec 01):
@@ -52,7 +52,7 @@
    Design pass 24 Dec 2026 ("Refined"): same layout model, real type scale, wordmark header, phone menu, stronger Home,
    link tiles, deal cards below 1200px. No sideways scrolling on phone or iPad. */
 :root{
-  color-scheme:light;
+  color-scheme:light;color-scheme:only light; /* only: the dark modes that recolor pages by themselves (Safari's, Chrome's) leave this one alone */
   --page:#FBFAF7; --surface:#ffffff; --ink:#17161a; --ink2:#5A5750; --ink3:#3d3a35; --line:#ECE8DF; --line2:#E2DDD2; --grid:#e7e7e7; --base:#c2c2c2;
   --black:#101012; --black2:#18181b; --gold:#D3B36F; --gold2:#E2C88C; --goldink:#7E5C22; --tint:#FAF7F0; --cream:#F4EEE1;
   --s1:#D3B36F; --s2:#101012; --s3:#E9DFC8; --s5:#4F7480; --s6:#A39D92; --focus:#7E5C22;
@@ -791,8 +791,35 @@ html.pl-shell .tabbar,.sheet,.ptr{-webkit-tap-highlight-color:transparent}
   html.pl-shell body.signed-in .navpanel{display:none!important}
   html.pl-shell body.signed-in .wrap,html.pl-shell body.sess-pending .wrap{padding-bottom:calc(var(--tabbar-h) + var(--safe-b) + 28px)}
   html.pl-shell body.signed-in #view *{scroll-margin-top:calc(var(--safe-t) + 16px)}
-  /* status-bar backdrop once the header has scrolled away (the installed app draws under a see-through status bar) */
-  html.pl-shell body.signed-in::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--safe-t);background:var(--black);z-index:45}
+}
+/* TOP EDGE (28 Dec 2026, seen on an iPhone: a gray blur over the black header). The installed app draws under a see-through status bar. Since iOS 26 the system
+   lays a blur over that edge, tinted with the page's own color, which is the background-color of html and body (pictures and gradients don't count). It was our
+   cream over black, and that is gray. So in the app on an iPhone or iPad the page color is black and the cream is painted over it, and a black strip lies under
+   the clock in every state and at every width. (Not in a Safari tab: Safari paints the zones behind its own bars in the page color, the one at the bottom too.)
+   The strip is an element (a ::before is not seen by iOS), the topmost one, there from the first moment and never swapped (an iPad keeps its first answer until
+   the page is loaded again). Before iOS 27.3 the blur reached 35px below the status bar: the logo, and what is scrolled into view, stand under that.
+   --safe-t is the strip's height: the status bar where it lies over the page (icons added before 28 Dec 2026: black-translucent); 12px in an app whose page
+   begins below it (every icon since: iOS colors its bar like the strip and draws no blur); 0 in a Safari tab, where the header keeps its size. */
+.topcap{display:none}
+html.pl-shell .topcap{display:block;position:fixed;top:0;left:0;right:0;height:var(--safe-t);background:var(--black);z-index:2147483647;pointer-events:none}
+@media (min-width:900px){html.pl-shell .sheet--deal{max-height:min(1040px,calc(100vh - max(48px,2*var(--safe-t) + 16px)))}} /* an iPad on its side: a tall deal begins under the clock, not behind it */
+@supports (-webkit-touch-callout:none){ /* a property only iPhone and iPad know */
+  html.pl-standalone{--safe-t:max(12px,env(safe-area-inset-top,0px))}
+  html.pl-standalone body{background-color:var(--black);background-image:linear-gradient(var(--page),var(--page));display:flow-root} /* flow-root: the last margin counts too, so the cream goes on to the very end of the page */
+  html.pl-standalone .top{padding-top:max(16px,calc(var(--safe-t) + clamp(4px,(var(--safe-t) - 12px)*1000,32px)))} /* 32px more where the status bar lies over the page, else 4px */
+  @media (max-width:899px){html.pl-standalone .top{padding-top:calc(var(--safe-t) + clamp(4px,(var(--safe-t) - 12px)*1000,30px))}}
+  html.pl-standalone body.signed-in #view *{scroll-margin-top:calc(var(--safe-t) + clamp(16px,(var(--safe-t) - 12px)*1000,44px))}
+  @supports (height:100lvh){ /* iOS 15.4 and later */
+    html.pl-standalone body{min-height:min(100lvh,100dvh + env(safe-area-inset-top,0px))} /* an iPhone may start the app one status bar short, with a gap under the bottom bar: it grows if the page asks for the whole screen */
+    @media (min-width:900px){ /* dvh: where the page begins below the status bar, 100vh is still the whole screen */
+      html.pl-standalone .sheet{max-height:min(760px,calc(100dvh - max(64px,2*var(--safe-t) + 16px)))}
+      html.pl-standalone .sheet--deal{max-height:min(1040px,calc(100dvh - max(48px,2*var(--safe-t) + 16px)))}
+    }
+  }
+  html.pl-win{--safe-t:max(44px,env(safe-area-inset-top,0px))} /* the app in a window of its own on an iPad (winMark()): the three dots that close and size it lie over the upper left corner, on the black strip */
+  html.pl-win .top{padding-top:calc(var(--safe-t) + 4px)}
+  html.pl-win body.signed-in #view *{scroll-margin-top:calc(var(--safe-t) + 16px)}
+  @media print{html.pl-standalone,html.pl-standalone body{background:#fff}html.pl-shell .topcap{display:none}}
 }
 .tabbar button{flex:1 1 0;max-width:132px;min-height:var(--tabbar-h);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;background:transparent;color:#cbc4b5;font:700 11.5px/1.15 var(--font);cursor:pointer;position:relative;padding:6px 2px}
 .tabbar .ti{display:inline-flex}
@@ -2634,6 +2661,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 </style>
 </head>
 <body data-tab="home">
+<div class="topcap" aria-hidden="true"></div>
 <div id="splash" aria-hidden="true"><span class="splash-mark"></span></div>
 <header class="top" id="top">
   <div class="bar">
@@ -3831,7 +3859,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       t.appendChild(el('span', 'lb', s.id === 'production' && !admin ? 'Your GCI, deals, lead sources and self vs brokerage split.' : s.blurb));
       b.appendChild(t);
       b.appendChild(svgIcon('arrow', 'go'));
-      b.addEventListener('click', function () { go(s.id); });
+      b.addEventListener('click', function () { tapTo(s.id); });
       q.appendChild(b);
     });
     v.appendChild(q);
@@ -5290,12 +5318,13 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   var lst = null; // { box, bar, win, fr, say, t (late), p, s (shapes), from, loads, len, last, ring, went }
   function lstSrc() { var m = window.__MOCK__ || window.__MOCK___GAS; return m ? m.listings || 'about:blank' : LST_FRAME; } // a local preview never opens the site
   function lstLink(cls, text, url) { // public, so it opens for the demo login too (safeLink would turn it into Agents Only)
-    var a = el('a', cls, text); a.href = url || LST_URL; a.target = '_blank'; a.rel = 'noopener'; return a;
+    var a = el('a', cls, text); a.href = url || LST_URL; a.target = '_blank'; a.rel = 'noopener';
+    a.addEventListener('click', function (e) { if (lstJust()) e.preventDefault(); }); return a; // tapTo() has just opened them
   }
-  /** FIX-HOME: the homes can't be shown in here: an iPhone or iPad that opens the portal by itself (a page inside a page keeps no cookies there, so the check
-   *  never ends; inside the company page they are its own), or a browser that was seen to go in circles, in this visit or during the last week. */
+  /** FIX-HOME: the homes can't be shown in here: an iPhone or iPad (a page inside a page keeps no cookies there, so the check never ends), or a browser that
+   *  was seen to go in circles, in this visit or during the last week. */
   function lstNo() {
-    if (platform().os === 'ios' && !MODE.frame) return true;
+    if (platform().os === 'ios') return true;
     var t = 0; try { t = +lsStore().getItem(LST_KEY) || 0; } catch (e) {}
     return lstNone || Math.abs(new Date() - t) < LST_KEEP;
   }
@@ -5311,6 +5340,18 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     });
     t.appendChild(ul); c.appendChild(t); v.appendChild(c);
     return v;
+  }
+  /** A tap on a section. Owner, 28 Dec 2026: the listings tab didn't show the homes on a phone. Where they can't be shown in here, the tap on a phone
+   *  or tablet opens them at once, over the portal (the installed app has its own browser window with a Done button for that); lstPage() stands behind it when
+   *  that window is closed. It is a real link, clicked inside the tap, so no pop-up blocker is asked. A second tap right after it opens nothing more. */
+  var lstAt = 0;
+  function lstJust() { return Math.abs(new Date() - lstAt) < 1500; }
+  function tapTo(id) {
+    if (id === 'listings' && platform().os !== 'desktop' && lstNo() && !lstJust()) {
+      var a = lstLink('', ''); a.hidden = true; a.addEventListener('click', function (e) { e.stopPropagation(); });
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); lstAt = +new Date();
+    }
+    go(id);
   }
   function viewListings() {
     if (lstNo()) return lstPage();
@@ -7351,7 +7392,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       var b = el('button', 'moreitem'); b.type = 'button'; b.setAttribute('data-go', s.id);
       b.appendChild(svgIcon(s.icon, 'ti'));
       var t = el('span'); t.appendChild(el('b', null, s.label)); t.appendChild(el('small', null, s.blurb)); b.appendChild(t);
-      b.addEventListener('click', function () { go(s.id); }); // go() closes the sheet
+      b.addEventListener('click', function () { tapTo(s.id); }); // go() closes the sheet
       list.appendChild(b);
     });
     var util = $('moreutil'); util.textContent = '';
@@ -7361,7 +7402,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       u.appendChild(svgIcon('phone', 'ti'));
       var ut = el('span');
       ut.appendChild(el('b', null, MODE.standalone ? 'Install on Another Device' : 'Get the App'));
-      ut.appendChild(el('small', null, MODE.standalone ? 'Steps for another phone, tablet or computer.' : 'Put the portal on your home screen.'));
+      ut.appendChild(el('small', null, MODE.standalone ? 'Steps for another phone, tablet or computer.' : 'Put the portal on your Home Screen.'));
       u.appendChild(ut);
       u.addEventListener('click', function () { if (MODE.site) { $('getapp').click(); return; } openInstall(document.querySelector('#tabbar [data-nav="more"]') || u); });
       util.appendChild(u);
@@ -8297,8 +8338,8 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
         if (!c || c.outcome !== 'accepted') return;
         deferredPrompt = null;
         box.textContent = '';
-        box.appendChild(el('p', 'inst-done', 'Installed. Open ProLegacy from your home screen.'));
-        $('status-live').textContent = 'Installed. Open ProLegacy from your home screen.';
+        box.appendChild(el('p', 'inst-done', 'Installed. Open ProLegacy from your Home Screen.'));
+        $('status-live').textContent = 'Installed. Open ProLegacy from your Home Screen.';
         var card = document.querySelector('.instcard'); if (card) card.parentNode.removeChild(card);
       }, function () {});
     });
@@ -8309,11 +8350,11 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     var s2 = document.createDocumentFragment();
     s2.appendChild(document.createTextNode('Tap the Share button '));
     var ic = el('span', 'inst-share'); ic.innerHTML = SHARE_SVG; s2.appendChild(ic);
-    s2.appendChild(document.createTextNode(' at the bottom of the screen (top right on iPad).'));
+    s2.appendChild(document.createTextNode('. On an iPad it is at the top right. Don’t see it on your iPhone? Tap the Menu button at the left end of the address bar first.'));
     var s2w = el('span'); s2w.appendChild(s2);
     d.appendChild(steps([
       p.iosOther ? 'Open this page in Safari. You are in another browser: copy the link below, open Safari and paste it.' : 'Open this page in Safari.',
-      s2w, 'Scroll down and tap Add to Home Screen.', 'Tap Add. The ProLegacy icon appears on your home screen.']));
+      s2w, 'Tap Add to Home Screen. Don’t see it? Tap View More first, or Edit Actions at the bottom of the list.', 'Tap Add. If you see Open as Web App, leave it turned on. The ProLegacy icon appears on your Home Screen.']));
     d.appendChild(el('p', 'inst-note', 'Sign in once inside the app. It keeps its own sign-in, separate from Safari.'));
     return d;
   }
@@ -8332,7 +8373,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   function buildInstall() {
     var body = $('installbody'); body.textContent = '';
     $('install-h').textContent = MODE.standalone ? 'Install on Another Device' : 'Get the App';
-    body.appendChild(el('p', 'inst-intro', 'Put the portal on your home screen. It opens full screen, like any other app.'));
+    body.appendChild(el('p', 'inst-intro', 'Put the portal on your Home Screen. It opens full screen, like any other app.'));
     var p = platform();
     var parts = [
       { os: 'ios', title: 'On an iPhone or iPad', make: function () { return installIos(p); } },
@@ -8383,7 +8424,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     if (off) return null;
     var c = el('section', 'card instcard'); c.setAttribute('aria-labelledby', 'instcard-h');
     var t = el('div', 'txt'); var h = el('h2', null, 'Get the App on Your Phone'); h.id = 'instcard-h'; t.appendChild(h);
-    t.appendChild(el('p', null, 'Open the portal from your home screen in one tap.'));
+    t.appendChild(el('p', null, 'Open the portal from your Home Screen in one tap.'));
     c.appendChild(t);
     var a = el('div', 'actions');
     var go1 = el('button', 'btn btn--gold', deferredPrompt ? 'Install' : 'See How'); go1.type = 'button';
@@ -8587,7 +8628,15 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     });
   }
 
+  /** html.pl-win: the app stands in a window of its own on an iPad (it is smaller than the screen). The three dots that close and size the window lie over the
+   *  page's upper left corner and the page isn't told: the strip is a black bar for them there (TOP EDGE). */
+  function winMark() {
+    var d = document.documentElement, w = d.clientWidth, h = d.clientHeight, a = window.screen.width, b = window.screen.height, ua = navigator.userAgent || '';
+    var on = MODE.standalone && platform().os === 'ios' && !/iPhone|iPod/.test(ua) && (Math.max(w, h) < Math.max(a, b) - 60 || Math.min(w, h) < Math.min(a, b) - 60);
+    if (on !== d.classList.contains('pl-win')) d.classList.toggle('pl-win');
+  }
   function shellInit() {
+    winMark(); window.addEventListener('resize', winMark);
     // sheets: close button, scrim, Esc, Tab kept inside, Android back
     document.querySelectorAll('.sheet [data-close]').forEach(function (b) {
       b.innerHTML = svgMarkup('x');
@@ -10309,14 +10358,14 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   // ---- the phone keyboard ----
   /** It covers the bottom of a fixed sheet. While it is open the deal sheet stands on top of it, so the field being typed in and the buttons both show. */
   function dsKeyboard(e) {
-    var vv = window.visualViewport, s = $('dealsheet'), b = $('dealbody'), up = 0, a = document.activeElement;
+    var vv = window.visualViewport, s = $('dealsheet'), b = $('dealbody'), up = 0, a = document.activeElement, cap = document.querySelector('.topcap'), sb = cap ? cap.offsetHeight : 0; // sb: the status bar over the installed app, else 0
     if (!vv || MODE.frame) return;
     s.style.bottom = s.style.top = s.style.maxHeight = ''; s.classList.remove('is-typing'); dsRun();
     if (!ds || s.hidden || !document.body.classList.contains('kb-open') || Math.abs(vv.scale - 1) > 0.05) return;
     up = Math.round(document.documentElement.clientHeight - vv.offsetTop - vv.height);
     if (up < 100) return; // no keyboard, only the browser's own bars
-    if (TABBAR_MQ && !TABBAR_MQ.matches) s.style.top = Math.round(vv.offsetTop + vv.height / 2) + 'px'; else s.style.bottom = up + 'px';
-    s.style.maxHeight = Math.round(vv.height - 16) + 'px'; s.classList.add('is-typing'); dsRun();
+    if (TABBAR_MQ && !TABBAR_MQ.matches) s.style.top = Math.round(vv.offsetTop + (vv.height + sb) / 2) + 'px'; else s.style.bottom = up + 'px';
+    s.style.maxHeight = Math.round(vv.height - sb - 16) + 'px'; s.classList.add('is-typing'); dsRun();
     if (e && e.type === 'resize' && b.contains(a) && a !== b) { // the field stays in view in the smaller sheet
       var r = (a.closest('.ds-f') || a).getBoundingClientRect(), v = b.getBoundingClientRect();
       if (r.bottom > v.bottom) b.scrollTop += Math.min(r.bottom - v.bottom + 8, r.top - v.top - 8); else if (r.top < v.top) b.scrollTop -= v.top - r.top + 8;
@@ -10367,7 +10416,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     visibleSections().forEach(function (s) {
       var b = el('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.tab = s.id;
       b.appendChild(svgIcon(s.icon, 'ti')); b.appendChild(tabLabel(s.label));
-      b.addEventListener('click', function () { go(s.id); });
+      b.addEventListener('click', function () { tapTo(s.id); });
       nav.appendChild(b);
     });
     buildTabbar(); // the app's bottom bar and the More sheet list follow the same sections
@@ -10587,7 +10636,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   function siteHost(id, part) {
     var h = el('div'), r; h.id = id; r = h.attachShadow({ mode: 'open' });
     r.appendChild(document.importNode(siteParts.css, true)); r.appendChild(document.importNode(part, true));
-    r.addEventListener('click', function (e) { // Sign In to the Portal: up to the card, the cursor in it
+    r.addEventListener('click', function (e) { // Open, on the card of the app: up to the sign-in card, the cursor in it
       if (!e.target.closest || !e.target.closest('a[href="#pl-signin"]')) return;
       e.preventDefault();
       var who = $('who'), y = $('login').getBoundingClientRect().top + (window.pageYOffset || 0) - 16;
@@ -10821,6 +10870,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     $('pw').value = ''; $('pw').type = 'password'; $('pwshow').textContent = 'Show'; $('pwshow').setAttribute('aria-pressed', 'false'); $('view').textContent = '';
     buildTabs();
     showLogin(msg || ''); // also puts #meta back in the header
+    window.scrollTo(0, 0);
     if ($('namefail').hidden && $('who').options.length > 1) { $('go').disabled = false; } else loadNames();
   }
   $('lock').addEventListener('click', function () { endSession(''); var h = $('login-h'); h.tabIndex = -1; focusNow(h); }); // the sign-in screen is read from its heading
