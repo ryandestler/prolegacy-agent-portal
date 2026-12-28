@@ -15,8 +15,8 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
-<meta name="pl-build" content="20261228-1555-48b39de1">
-<script>window.PL_BUILD="20261228-1555-48b39de1";</script>
+<meta name="pl-build" content="20261228-2320-b065931d">
+<script>window.PL_BUILD="20261228-2320-b065931d";</script>
 <meta name="robots" content="noindex, nofollow">
 <script>
 /* run mode, set on <html> before the first paint (app shell, spec 01):
@@ -1331,6 +1331,53 @@ html.pl-site .login-main .nb{white-space:nowrap}
 @media (min-width:761px) and (max-height:760px){html.pl-site-out #login{margin-top:20px}html.pl-site-out .login-main,html.pl-site-out .login-aside{padding-top:42px}}
 @media (max-width:760px){html.pl-site-out #login{margin-top:12px;margin-bottom:40px}html.pl-site-out .login-main{padding-top:22px}html.pl-site-out .login-main h2 + p{margin-bottom:18px}}
 @media (max-width:760px) and (max-height:640px){html.pl-site-out #login{margin-top:10px}html.pl-site-out .login-main{padding-top:18px}html.pl-site-out .login-main h2 + p{margin-bottom:12px}html.pl-site-out .login-go{margin-top:10px}}
+/* computers, from 1200px (28 Dec 2026, owner: too much empty space around the card, and one phone in a wide black band): one panel from side margin to side margin. The form, Inside the Portal
+   and, as its third part, the app on a phone: that is the first section of intro.html, it takes the second column of this grid (mk-intro.js, the same media query); its ground is body::after, so it
+   is there from the first moment. The panel fills the frame's window. --plc: how much it grows with the window, in both directions; --plt: the space above and under it; --plm: the side margin of
+   the site's header. .pl-site-bare: no intro.html, the card alone in the middle as on a tablet. Signed in, nothing of this is left (.pl-site-out goes). */
+@media (min-width:1200px){
+  html.pl-site-out{--plc:1;--plt:28px;--plm:clamp(20px,2.2vw,36px);overflow-y:scroll} /* the scroll bar from the start: the panel does not move when the sections come */
+  html.pl-site-out #login{zoom:var(--plc)}
+  html.pl-site-out:not(.pl-site-bare) body{display:grid;grid-template-columns:minmax(0,2.62fr) minmax(0,1fr);align-content:start;background:#F7F3EB}
+  html.pl-site-out:not(.pl-site-bare) body > *{grid-column:1/-1;min-width:0}
+  html.pl-site-out:not(.pl-site-bare) #login{grid-column:1;grid-row:1;box-sizing:border-box;width:auto;min-height:min(calc((100vh - 2*var(--plt))/var(--plc)),820px);margin:calc(var(--plt)/var(--plc)) 0 calc(var(--plt)/var(--plc)) calc(var(--plm)/var(--plc));border-right:0;border-radius:18px 0 0 18px;box-shadow:none}
+  html.pl-site-out:not(.pl-site-bare) body::after{content:'';grid-column:2;grid-row:1;zoom:var(--plc);box-sizing:border-box;margin:calc(var(--plt)/var(--plc)) calc(var(--plm)/var(--plc)) calc(var(--plt)/var(--plc)) 0;border:1px solid rgba(18,18,20,.08);border-left:0;border-radius:0 18px 18px 0;background:#EEE7DA}
+  html.pl-site-out:not(.pl-site-bare) body::before{content:'';grid-column:1/-1;grid-row:1;zoom:var(--plc);box-sizing:border-box;margin:calc(var(--plt)/var(--plc)) calc(var(--plm)/var(--plc));border-radius:18px;box-shadow:0 1px 2px rgba(18,18,20,.05),0 24px 60px -32px rgba(18,18,20,.35)} /* one shadow for the whole panel */
+  html.pl-site-out:not(.pl-site-bare) .login-main{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,3vw,60px)}
+  html.pl-site-out:not(.pl-site-bare) .login-main .kicker{align-self:flex-start}
+  html.pl-site-out:not(.pl-site-bare) .login-aside{padding:clamp(28px,3vw,56px)}
+  html.pl-site-out:not(.pl-site-bare) .login-aside ul{flex:1 0 auto;align-content:space-between} /* the five points take the height, no black hole under them */
+  html.pl-site-out:not(.pl-site-bare) .aside-dev{padding-top:32px}
+  html.pl-site-out:not(.pl-site-bare) .login-aside li b{font-weight:700}
+  html.pl-site-out:not(.pl-site-bare) :is(.login-main > p,.login-main .help-pw,.login-aside li span){text-wrap:balance}
+  html.pl-site-out:not(.pl-site-bare) .namerow select{-webkit-appearance:none;appearance:none;padding-right:46px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121214' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px 18px}
+}
+/* a low window: closer together, so that "Forgot your password?" is still in sight */
+@media (min-width:1200px) and (max-height:700px){
+  html.pl-site-out{--plt:18px}
+  html.pl-site-out:not(.pl-site-bare) :is(.login-main,.login-aside){padding-top:34px;padding-bottom:34px}
+  html.pl-site-out:not(.pl-site-bare) .login-main{justify-content:flex-start}
+}
+/* a window that leaves room: the list in the black part takes it, larger and further apart, instead of an empty half under it */
+@media (min-width:1280px) and (min-height:760px){
+  html.pl-site-out:not(.pl-site-bare) .login-aside h3{font-size:21px;margin-bottom:22px}
+  html.pl-site-out:not(.pl-site-bare) .login-aside ul{gap:clamp(18px,2.7vh,26px)}
+  html.pl-site-out:not(.pl-site-bare) .login-aside li{grid-template-columns:26px minmax(0,1fr);gap:16px;font-size:15.5px}
+  html.pl-site-out:not(.pl-site-bare) .login-aside li svg{width:26px;height:26px}
+  html.pl-site-out:not(.pl-site-bare) .login-aside li b{font-size:16.5px;margin-bottom:3px}
+}
+@media (min-width:1700px) and (min-height:810px) and (max-height:849px){
+  html.pl-site-out{--plc:1.08;--plt:28px}
+  html.pl-site-out:not(.pl-site-bare) :is(.login-main,.login-aside){padding-top:42px;padding-bottom:42px}
+}
+@media (min-width:1700px) and (min-height:850px){html.pl-site-out{--plc:1.08;--plt:30px}}
+@media (min-width:1850px) and (min-height:900px){html.pl-site-out{--plc:1.14;--plt:32px}}
+@media (min-width:2000px) and (min-height:945px){html.pl-site-out{--plc:1.2;--plt:34px}}
+@media (min-width:2200px) and (min-height:1000px){html.pl-site-out{--plc:1.27;--plt:36px}}
+@media (min-width:2400px) and (min-height:1070px){html.pl-site-out{--plc:1.36;--plt:36px}}
+@media (min-width:2900px) and (min-height:1220px){html.pl-site-out{--plc:1.55;--plt:40px}}
+@media (min-width:3400px) and (min-height:1420px){html.pl-site-out{--plc:1.8;--plt:44px}}
+@media (min-width:3800px) and (min-height:1570px){html.pl-site-out{--plc:2;--plt:48px}}
 /* phones: the frame is as tall as the window, so its lower edge is the lower edge of the screen and the app's bottom bar takes the place of the
    section bar at the top (.pl-sitebar, see siteBarFits()); the rules are those of html.pl-shell above */
 @media (max-width:899px){
@@ -10651,7 +10698,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   /** The sign-in card shows and nobody is signed in. */
   function siteShow() {
     if (!MODE.site) return;
-    if (!siteOn) { siteOn = true; siteFail = false; siteCls('pl-site-out', true); window.scrollTo(0, 0); }
+    if (!siteOn) { siteOn = true; siteFail = false; siteCls('pl-site-bare', false); siteCls('pl-site-out', true); window.scrollTo(0, 0); }
     if (siteIn || siteFail) return;
     if (siteParts) sitePut(); else siteLoad();
   }
@@ -10669,12 +10716,13 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       if (done) return;
       done = true; siteBusy = false; siteParts = siteRead(html);
       if (!siteOn) return;
+      siteCls('pl-site-bare', !siteParts || !siteParts.more.querySelector('.apx-duo')); // the card alone, in the middle: no sections, or an older intro.html without the phone for the panel
       if (!siteParts) siteFail = true;
       else if (!state.loading) sitePut(); // (while someone is just signing in it would only flash up; a refused sign-in asks again)
     };
     setTimeout(function () { end(''); }, SITE_WAIT);
-    try { // no-cache: the browser asks whether there is a newer one, every time (GitHub Pages says "reuse for 10 minutes")
-      fetch('intro.html', { cache: 'no-cache', credentials: 'omit' }).then(function (r) { return r.ok ? r.text() : ''; }).then(end, function () { end(''); });
+    try { // no-cache: the browser asks whether there is a newer one, every time (GitHub Pages says "reuse for 10 minutes"); ?v=: right after a publish its servers don't hand out the last one
+      fetch('intro.html?v=' + encodeURIComponent(window.PL_BUILD || ''), { cache: 'no-cache', credentials: 'omit' }).then(function (r) { return r.ok ? r.text() : ''; }).then(end, function () { end(''); });
     } catch (e) { end(''); }
   }
   /** intro.html as its parts, or null: whole (both marks), ours, and no script of any kind in it. */
@@ -10695,6 +10743,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       if (!e.target.closest || !e.target.closest('a[href="#pl-signin"]')) return;
       e.preventDefault();
       var who = $('who'), y = $('login').getBoundingClientRect().top + (window.pageYOffset || 0) - 16;
+      if (y < 40) y = 0; // computers: the phone stands beside the card, there is nothing to scroll
       focusNow(who.disabled ? $('login-h') : who.value ? $('pw') : who);
       try { window.scrollTo({ top: y, behavior: reducedMotion() ? 'auto' : 'smooth' }); } catch (x) { window.scrollTo(0, y); }
     });
