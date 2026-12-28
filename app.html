@@ -15,8 +15,8 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
-<meta name="pl-build" content="20261228-0602-e83d64f4">
-<script>window.PL_BUILD="20261228-0602-e83d64f4";</script>
+<meta name="pl-build" content="20261228-1055-202e0b99">
+<script>window.PL_BUILD="20261228-1055-202e0b99";</script>
 <meta name="robots" content="noindex, nofollow">
 <script>
 /* run mode, set on <html> before the first paint (app shell, spec 01):
@@ -243,6 +243,7 @@ select:focus-visible,.field input:focus-visible{outline:2px solid var(--focus);o
 /* six tiles (with Lead to Close): hero + 5 on wide screens; hero spans 3 of 4 on small desktops; Lead to Close spans the row on phone/iPad */
 .kpis.six{grid-template-columns:minmax(0,1.3fr) repeat(5,minmax(0,1fr))}
 @media (min-width:900px) and (max-width:1199px){.kpis.six{grid-template-columns:repeat(4,minmax(0,1fr))}.kpis.six .tile.hero{grid-column:1 / span 3}}
+@media (min-width:1200px) and (max-width:1409px){.kpis.six .tile:not(.hero) .lab{min-height:2.6em}}
 @media (max-width:899px){.kpis.six{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis.six .tile.hero,.kpis.six .tile.lead{grid-column:1 / -1}.kpis.six .tile.lead .lab{min-height:0}}
 /* seven tiles (an agent's own view): hero spans two rows on the left, the other six sit in a 3 x 2 block; below 900px the
    hero spans the row and the six pair up, so no width leaves a tile on its own */
@@ -376,7 +377,7 @@ tr.total td{font-weight:900;background:var(--tint)}
 @media (max-width:1199px){.rt--wide .tablewrap{display:none}.rt--wide .rt-cards{display:grid}}
 @media (max-width:699px){.rt--narrow .tablewrap{display:none}.rt--narrow .rt-cards{display:grid}}
 /* Average Commission by Agent: its six columns are wider than an upright iPad, so it gets the cards too; the average never stands alone in half a row */
-.rt--comm .tablewrap{max-height:none}
+.rt--comm .tablewrap,.rt--narrow .tablewrap{max-height:none}
 @media (max-width:899px){.rt--comm .tablewrap{display:none}.rt--comm .rt-cards{display:grid}}
 @media (min-width:700px) and (max-width:899px){.rt--comm .is-total:nth-child(odd){grid-column:1 / -1}.rt--comm .is-total:nth-child(odd) dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .dcard{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:#fff}
@@ -553,6 +554,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
 .onb-row:hover,.onb-row:focus-visible{border-color:var(--gold);box-shadow:inset 3px 0 0 var(--gold);outline:none}
 .onb-row b{display:block;font:600 18px/1.25 var(--display)}
 .onb-row span{display:block;font-size:13px;color:var(--ink2)}
+.onb-row span span{display:inline}
 .onb-row .onb-next span:last-child{color:var(--ink);font-weight:700}
 .onb-k{font:700 11px/1.3 var(--label)!important;letter-spacing:.14em;text-transform:uppercase;color:var(--goldink)!important;margin-bottom:3px}
 .prog{height:8px;background:#efebe2;border-radius:4px;overflow:hidden}
@@ -577,6 +579,7 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
 .onb-printrow > div span{font-size:13px;color:#6b665d}
 .onb-printrow .btn{min-height:44px}
 @media (max-width:560px){.onb-printrow .btn{flex:1 1 100%;justify-content:center}}
+@media (max-width:899px){.onb-printrow > div{flex:1 1 100%}}
 .onb-hero__prog{grid-column:1 / -1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;border-top:1px solid rgba(211,179,111,.25);padding-top:18px}
 .onb-pct{font:900 clamp(34px,3.6vw,46px)/1 var(--font);color:var(--gold);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .onb-hero .prog-l{color:#cfc9bc}
@@ -776,7 +779,7 @@ html.pl-standalone body{min-height:100vh;min-height:100dvh}
 html.pl-standalone,html.pl-native{overscroll-behavior-y:none}
 html.pl-shell .tabbar,.sheet,.ptr{-webkit-tap-highlight-color:transparent}
 /* phones: 16px text in fields so iOS never zooms in on focus */
-@media (pointer:coarse){.field input,.onb-li input,select,textarea,input[type=text],input[type=number]{font-size:16px}}
+@media (pointer:coarse){.field input,.field input[type=text],.onb-li input,select,textarea,input[type=text],input[type=number]{font-size:16px}}
 
 /* bottom tab bar: phones and iPad portrait, the page on its own (never inside the Lofty iframe) */
 .tabbar{display:none;user-select:none;-webkit-user-select:none}
@@ -1315,10 +1318,15 @@ html.pl-site-out .top{display:none}
 @media (max-width:420px){html.pl-site:not(.pl-site-out) .brand-sub{font-size:21px}}
 @media (max-width:374px){html.pl-site:not(.pl-site-out) .brand-sub{font-size:19.5px}}
 html.pl-site-kept #login{display:none} /* only until the script at the end of the page has started: see the head script */
+html.pl-site-kept #skel{display:block!important}
+html.pl-site-kept #skel::before{content:'Loading…';display:block;padding:48px 0;text-align:center;font-weight:700;color:var(--ink2);visibility:hidden;animation:plwait 0s .8s forwards}
+@keyframes plwait{to{visibility:visible}}
 html.pl-site-out #login{margin-top:clamp(20px,4vh,40px)}
 html.pl-site .login-main .nb{white-space:nowrap}
 /* Windows: the company page has its own scroll bar right beside this one, so this one steps back */
 @media (pointer:fine){html.pl-site{scrollbar-width:thin;scrollbar-color:#948c79 transparent}}
+/* signed in on a computer: at the end of a section the wheel stops here. It ran on into the site's page, and then this page's menu stood under the site's header. Not in a window too low for the frame: its end is reached that way. Not at the top either: there the wheel brings the site's page back (siteInit) */
+@media (pointer:fine) and (min-width:900px) and (min-height:641px){html.pl-site:not(.pl-site-out):not(.pl-site-top){overscroll-behavior-y:contain}}
 /* phones and low windows (an iPad on its side): the form stands in the window down to its button */
 @media (min-width:761px) and (max-height:760px){html.pl-site-out #login{margin-top:20px}html.pl-site-out .login-main,html.pl-site-out .login-aside{padding-top:42px}}
 @media (max-width:760px){html.pl-site-out #login{margin-top:12px;margin-bottom:40px}html.pl-site-out .login-main{padding-top:22px}html.pl-site-out .login-main h2 + p{margin-bottom:18px}}
@@ -1808,7 +1816,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 /* the success fee when it is filled in from the office's list: a figure, not a box to type in. Its button stands under the line that says where it comes from */
 .ds-f.is-auto .ds-in{background:transparent;border-color:#eadfc6}
 .ds-f.is-auto .ds-in input[type]{font-weight:700;cursor:default;caret-color:transparent}
-.ds-own{margin:-4px 0 -6px;text-align:left}
+.ds-own{margin:0 0 -6px;text-align:left}
 .ds-own.is-off{visibility:hidden}
 /* the line above the buttons while the phone's keyboard is open: the sum as it stands (dsRun) */
 .ds-tip.is-net{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -2968,8 +2976,8 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   // ---------- formatting ----------
   function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
   function usdShort(n) {
-    var a = Math.abs(n);
-    if (a >= 1e6) return '$' + (n / 1e6).toFixed(a >= 1e7 ? 1 : 2).replace(/\.?0+$/, '') + 'M';
+    var a = Math.abs(n), k = a >= 1e7 ? 1e5 : 1e4;
+    if (a >= 999500) return '$' + (Math.round(n / k) * k / 1e6).toFixed(a >= 1e7 ? 1 : 2).replace(/\.?0+$/, '') + 'M'; // whole steps first: 1.095 is a hair less in here and came out as 1.09
     if (a >= 1e4) return '$' + Math.round(n / 1e3) + 'K';
     return usd(n);
   }
@@ -3170,7 +3178,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       li.appendChild(el('span', 'mk', MONTHS[i]));
       var tr = el('div', 'mtrack');
       if (v > 0) { var b = el('div', 'mbar'); b.style.width = 'calc((100% - 64px) * ' + (v / max) + ')'; tr.appendChild(b); }
-      tr.appendChild(el('span', 'mval' + (v > 0 ? '' : ' zero'), v > 0 ? usdShort(v) : '—'));
+      tr.appendChild(el('span', 'mval' + (v > 0 ? '' : ' zero'), v > 0 ? usdShort(v) : '–'));
       li.appendChild(tr);
       rows.appendChild(li);
     });
@@ -3286,7 +3294,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       for (var i = 1; i < r.length; i++) {
         var d = el('div');
         d.appendChild(el('dt', null, headers[i]));
-        d.appendChild(el('dd', numericCols.indexOf(i) >= 0 ? 'num' : null, cellText(r[i]) || '—'));
+        d.appendChild(el('dd', numericCols.indexOf(i) >= 0 ? 'num' : null, cellText(r[i]) || '–'));
         dl.appendChild(d);
       }
       dc.appendChild(dl);
@@ -3653,8 +3661,9 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   function dealBtn(id) { return id ? [].slice.call($('view').querySelectorAll('[data-deal]')).filter(function (n) { return n.getAttribute('data-deal') === String(id) && n.offsetParent !== null; })[0] || null : null; }
   /** Draws the view again under an open sheet: the page stays where it was and the sheet gets its new opener (data-deal) for focus. */
   function redrawKeep(id) {
-    var y = window.pageYOffset || document.documentElement.scrollTop || 0, on = document.activeElement, was = on && $('view').contains(on) ? dealBtn(on.getAttribute('data-deal')) && on.getAttribute('data-deal') : '';
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0, on = document.activeElement, was = on && $('view').contains(on) ? dealBtn(on.getAttribute('data-deal')) && on.getAttribute('data-deal') : '', at = [].map.call($('view').querySelectorAll('.tablewrap'), function (w) { return w.scrollTop; });
     render();
+    [].forEach.call($('view').querySelectorAll('.tablewrap'), function (w, i) { if (at[i]) w.scrollTop = at[i]; }); // a long list keeps its place inside its own box, too
     if (Math.abs((window.pageYOffset || document.documentElement.scrollTop || 0) - y) > 1) window.scrollTo(0, y);
     if (!sheetOpen && was && dealBtn(was)) { try { dealBtn(was).focus({ preventScroll: true }); } catch (e) {} } // the deal that had the focus keeps it
     if (!sheetOpen || (sheetOpener && document.body.contains(sheetOpener))) return;
@@ -3743,7 +3752,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       var bs = canBrok() ? brokStats(yr) : null, bc = bs && bs.all; // PASS3-2: Jamie and Ryan see the brokerage cut, an "All Production" login what it always saw
       if (bc) stat('Brokerage Cut ' + DEAL_YEAR, usdWhole(bc.cut), bc.n ? 'From ' + ofClosed(bc) : 'No Closed Deals Yet', goBrok, (bc.n ? 'From ' + ofClosed(bc).toLowerCase() : 'No closed deals yet') + '. Open Brokerage in Production');
       else stat('2027 Office GCI', usd(gci), plural(yr.length, 'deal') + ' closing in 2027', goDeals, 'Open Production');
-      stat('Closing in 30 Days', String(soon.length), soon.length ? usdShort(soonGci) + ' GCI' : 'Nothing closing this month', goDeals, 'Open Production');
+      stat('Closing in 30 Days', String(soon.length), soon.length ? usdShort(soonGci) + ' GCI' : 'Nothing in the next 30 days', goDeals, 'Open Production');
       stat('2027 Sales Volume', usdShort(vol), yr.length ? 'Avg price ' + usdShort(vol / yr.length) : 'No deals yet', goDeals, 'Open Production');
     } else { // an agent: their own figures (the server sent only their deals) and the office total
       var mn = st ? netSum(yr) : null; // PASS3-2
@@ -3926,7 +3935,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     if (admin && d.agent) ob.appendChild(el('span', 'u-who', d.agent));
     ob.appendChild(dealPills(d));
     if (d.side) ob.appendChild(el('span', 'u-side', d.side));
-    if (!admin && d.gci) ob.appendChild(el('span', 'u-gci', usdShort(d.gci) + ' GCI'));
+    if (!admin && d.gci) ob.appendChild(el('span', 'u-gci', usd(d.gci) + ' GCI'));
     ob.appendChild(svgIcon('chev', 'upc-go'));
     ob.addEventListener('click', function () { openDeal(d, ob); });
     b.appendChild(ob); li.appendChild(b);
@@ -4002,6 +4011,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     var h = $('dealsHead') || $('otherHead'); if (!h) return;
     h.scrollIntoView();
     try { h.focus({ preventScroll: !MODE.frame }); } catch (e) {} // inside the Lofty page the focus may move the outer page as well
+    siteHead(); // there the heading stood under the site's header
   }
   // state.dstat: '' (All) or one of these; 'pending' (from Home's Total GCI Pending) is the same as 'contract'
   var DEAL_PICKS = [['', 'All'], ['contract', 'Under Contract'], ['closed', 'Closed'], ['past', 'Past Closing Date']];
@@ -4558,7 +4568,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     }).filter(function (n) { return n !== null; }).sort(function (x, y) { return x - y; });
     var mid = spans.length ? (spans.length % 2 ? spans[(spans.length - 1) / 2] : Math.round((spans[spans.length / 2 - 1] + spans[spans.length / 2]) / 2)) : 0;
     var avgDays = spans.length ? Math.round(spans.reduce(function (s2, n) { return s2 + n; }, 0) / spans.length) : 0;
-    var lt = tile('Avg Lead to Close', spans.length ? plural(avgDays, 'day') : '—',
+    var lt = tile('Avg Lead to Close', spans.length ? plural(avgDays, 'day') : '–',
       spans.length ? 'Median ' + mid + ' · ' + plural(spans.length, 'deal') : 'No lead dates yet');
     lt.className += ' lead';
     lt.title = 'From the date the lead was received to the projected closing date. Only deals with a lead date on the form count.';
@@ -4582,7 +4592,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       pn.appendChild(markCount(el('div', 'svb-gci', usd(g))));
       pn.appendChild(el('div', 'svb-share', gci ? gsh[pi] + '% of GCI' : 'No GCI yet'));
       var dl = el('dl');
-      [['Deals', String(p.list.length)], ['Volume', usdShort(vol)], ['Avg GCI per Deal', p.list.length ? usdShort(g / p.list.length) : '—']].forEach(function (kv) {
+      [['Deals', String(p.list.length)], ['Volume', usdShort(vol)], ['Avg GCI per Deal', p.list.length ? usdShort(g / p.list.length) : '$0']].forEach(function (kv) {
         var x = el('div'); x.appendChild(el('dt', null, kv[0])); x.appendChild(el('dd', null, kv[1])); dl.appendChild(x);
       });
       pn.appendChild(dl);
@@ -4608,7 +4618,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       tr.appendChild(el('td', null, r.name));
       tr.appendChild(el('td', 'num', String(r.deals)));
       tr.appendChild(el('td', 'num', usd(r.gci)));
-      tr.appendChild(el('td', 'num', total ? (r.total ? '100%' : r.share + '%') : '—'));
+      tr.appendChild(el('td', 'num', total ? (r.total ? '100%' : r.share + '%') : '–'));
       tb.appendChild(tr);
     });
     t.appendChild(tb); w.appendChild(t);
@@ -4861,7 +4871,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     var k = el('div', 'kpis');
     k.appendChild(tile('My 2026 Sales Volume', usdShort(me ? me.volume : 0), me ? 'From the 2026 Summary tab' : 'No 2026 row for you on the summary', true));
     k.appendChild(tile('My Transactions', String(me ? me.deals : 0), '2026'));
-    k.appendChild(tile('My Avg Sale Price', me && me.deals ? usdShort(me.avg || me.volume / me.deals) : '—', '2026'));
+    k.appendChild(tile('My Avg Sale Price', me && me.deals ? usdShort(me.avg || me.volume / me.deals) : '–', '2026'));
     var t1 = tile('Office 2026 Volume', usdShort(tot.volume), 'All agents · you: ' + pct(me ? me.volume : 0, tot.volume) + '%'); t1.className += ' office'; k.appendChild(t1);
     var t2 = tile('Office Transactions', String(tot.deals), 'All agents · you: ' + pct(me ? me.deals : 0, tot.deals) + '%'); t2.className += ' office'; k.appendChild(t2);
     v.appendChild(k);
@@ -4918,8 +4928,8 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   // average every agent sees.
   var RATE_MAX = 10;
   function rateOk(r) { return typeof r === 'number' && isFinite(r) && r > 0 && r <= RATE_MAX; }
-  function pct2(n) { return n === null || n === undefined ? '—' : round2(n).toFixed(2) + '%'; }
-  function rateRange(lo, hi) { return lo === null ? '—' : lo === hi ? pct2(lo) : pct2(lo) + '–' + pct2(hi); }
+  function pct2(n) { return n === null || n === undefined ? '–' : round2(n).toFixed(2) + '%'; }
+  function rateRange(lo, hi) { return lo === null ? '–' : lo === hi ? pct2(lo) : pct2(lo) + '–' + pct2(hi); }
   function notAveraged(flat, missing, wrong) {
     var p = [];
     if (flat) p.push('+' + flat + ' Flat-Fee Deal' + (flat === 1 ? '' : 's'));
@@ -5095,7 +5105,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 
     // tiles
     var k = el('div', 'kpis four');
-    k.appendChild(tile('Loan Volume', usdShort(s.loanVol), scope + '. Loan Amount only.', true));
+    k.appendChild(tile('Loan Volume', usdShort(s.loanVol), scope.replace('so far', 'So Far') + '. Loan Amount only.', true));
     k.appendChild(tile('Financed Deals', String(s.financed), s.noLoan + ' cash or no loan'));
     var kt = tile('Kelly Title Group', plural(s.kelly.deals, 'deal'), usdShort(s.kelly.sale) + ' sale volume · ' + s.kelly.share + '% of deals');
     sepTwo(kt.querySelector('.sub')); k.appendChild(kt);
@@ -5232,7 +5242,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
         c.appendChild(el('div', 'pa-sub', r[0]));
         var dl = el('dl');
         [['Projected Close', r[2]], ['What’s Missing', r[3]]].forEach(function (p) {
-          var x = el('div', p[0] === 'What’s Missing' ? 'wide' : null); x.appendChild(el('dt', null, p[0])); x.appendChild(el('dd', null, p[1] || '—')); dl.appendChild(x);
+          var x = el('div', p[0] === 'What’s Missing' ? 'wide' : null); x.appendChild(el('dt', null, p[0])); x.appendChild(el('dd', null, p[1] || '–')); dl.appendChild(x);
         });
         c.appendChild(dl);
         return c;
@@ -6110,7 +6120,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     var body = el('tbody');
     var cards = el('div', 'rt-cards hr-cards');
     list.forEach(function (a) {
-      var open = function () { hr.open = a.name; hrForm(null); hr.confirm = null; hr.msg = null; hr.year = 'all'; hr.upCat = ''; hrRevoke(); hrFocusLater('#view .onb-hero h2'); render(); window.scrollTo(0, 0); };
+      var open = function () { hr.open = a.name; hrForm(null); hr.confirm = null; hr.msg = null; hr.year = 'all'; hr.upCat = ''; hrRevoke(); hrFocusLater('#view .onb-hero h2'); render(); window.scrollTo(0, 0); siteHead(); };
       var tr = el('tr', 'hr-row' + (a.status === 'Terminated' ? ' past' : ''));
       var td1 = el('td'), who = el('div', 'hr-who'), nb = el('button', 'hr-name', a.name); nb.type = 'button'; nb.addEventListener('click', open); who.appendChild(nb);
       who.appendChild(hrPill(a.status)); td1.appendChild(who);
@@ -6211,7 +6221,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       hrSave(ask, key, function (res) {
         pfFromHr(nm); // PASS4-2
         hrForm(null);
-        if (!a && res.agent) { hr.open = res.agent; hr.year = 'all'; hrDone('edit', res.agent + ' added.', '#view .onb-hero h2'); window.scrollTo(0, 0); }
+        if (!a && res.agent) { hr.open = res.agent; hr.year = 'all'; hrDone('edit', res.agent + ' added.', '#view .onb-hero h2'); window.scrollTo(0, 0); siteHead(); }
         else hrDone(key, 'Details saved.', '#hrEditBtn');
       }, function (res) { return a ? hrFailAt('.hr-form [type=submit]')(res) : hrFailAt('#hrAddName')(res).replace(/^#hr(?!Add)/, '#hrAdd'); });
     });
@@ -6237,7 +6247,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     var v = el('div', 'hr-view hr-agent');
     var bar = el('div', 'onb-bar');
     var back = el('button', 'onb-textbtn', '← Back to All Agents'); back.type = 'button';
-    back.addEventListener('click', function () { hr.open = null; hrForm(null); hr.confirm = null; hr.msg = null; hr.upCat = ''; hrRevoke(); hrFocusLater('#hrSearch'); render(); window.scrollTo(0, 0); });
+    back.addEventListener('click', function () { hr.open = null; hrForm(null); hr.confirm = null; hr.msg = null; hr.upCat = ''; hrRevoke(); hrFocusLater('#hrSearch'); render(); window.scrollTo(0, 0); siteHead(); });
     bar.appendChild(back);
     v.appendChild(bar);
     hrOldNote(v);
@@ -6692,7 +6702,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   function dayText(c) {
     var d = isoDay(c.start); if (!d) return '';
     var n = daysFromToday(d);
-    return n > 0 ? 'In ' + plural(n, 'day') : 'Day ' + (1 - n);
+    return n > 0 ? 'In ' + plural(n, 'Day') : 'Day ' + (1 - n);
   }
   function startText(c) { return (c.start > todayIso() ? 'Starts ' : 'Started ') + fmtDate(isoDay(c.start)); }
   function whenText(iso) {
@@ -6701,7 +6711,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     return fmtDate(d) + ', ' + ((h + 11) % 12 + 1) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? ' AM' : ' PM');
   }
   function shortDay(iso) { var d = new Date(iso); return isNaN(d) ? '' : MONTHS[d.getMonth()] + ' ' + d.getDate(); }
-  function pathText(p) { return p === 'transfer' ? 'Transferring agent' : p === 'new' ? 'Newly licensed agent' : ''; }
+  function pathText(p) { return p === 'transfer' ? 'Transferring Agent' : p === 'new' ? 'Newly Licensed Agent' : ''; }
   function progressBar(pct, cls) {
     var b = el('div', 'prog' + (cls ? ' ' + cls : '')); b.setAttribute('role', 'progressbar');
     b.setAttribute('aria-valuemin', '0'); b.setAttribute('aria-valuemax', '100'); b.setAttribute('aria-valuenow', String(pct));
@@ -7037,7 +7047,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
           var b = el('button', 'onb-row'); b.type = 'button';
           var who = el('div');
           who.appendChild(el('b', null, x.agent));
-          who.appendChild(el('span', null, [pathText(x.path), x.start ? startText(x) : '', dayText(x)].filter(Boolean).join(' · ') || 'No start date yet'));
+          who.appendChild(el('span', 'sub', [pathText(x.path), x.start ? startText(x) : '', dayText(x)].filter(Boolean).join(' · ') || 'No start date yet'));
           b.appendChild(who);
           var men = el('div');
           men.appendChild(el('span', 'onb-k', 'Mentor'));
@@ -7045,13 +7055,13 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
           b.appendChild(men);
           var pr = el('div');
           pr.appendChild(progressBar(k.pct));
-          pr.appendChild(el('span', 'prog-l', k.done + ' of ' + k.total + ' · ' + k.pct + '%'));
+          pr.appendChild(el('span', 'prog-l sub', k.done + ' of ' + k.total + ' · ' + k.pct + '%'));
           b.appendChild(pr);
           var nx = el('div', 'onb-next');
           nx.appendChild(el('span', 'onb-k', k.next ? 'Next Up' : 'Status'));
           nx.appendChild(el('span', null, k.next ? onbLabel(k.next) : 'Complete'));
           b.appendChild(nx);
-          b.addEventListener('click', function () { onb.open = x.id; onb.item = null; onb.form = null; onb.confirmArchive = false; render(); window.scrollTo(0, 0); });
+          b.addEventListener('click', function () { onb.open = x.id; onb.item = null; onb.form = null; onb.confirmArchive = false; render(); window.scrollTo(0, 0); siteHead(); });
           list.appendChild(b);
         });
         c.appendChild(list);
@@ -7126,7 +7136,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
           function () { for (var k in p) c[k] = p[k]; });
       } else {
         onbSave({ action: 'onbCreate', once: onceFor(JSON.stringify(p)), agent: p.agent, path: p.path, start: p.start, mentor: p.mentor, phone: p.phone, email: p.email }, null,
-          function (res) { if (res.id) { onb.open = res.id; window.scrollTo(0, 0); } });
+          function (res) { if (res.id) { onb.open = res.id; window.scrollTo(0, 0); siteHead(); } });
       }
     });
     return f;
@@ -7138,7 +7148,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     var k = onbCount(c);
     var bar = el('div', 'onb-bar');
     var back = el('button', 'onb-textbtn', '← All checklists'); back.type = 'button';
-    back.addEventListener('click', function () { onb.open = null; onb.item = null; onb.form = null; onb.confirmArchive = false; render(); window.scrollTo(0, 0); });
+    back.addEventListener('click', function () { onb.open = null; onb.item = null; onb.form = null; onb.confirmArchive = false; render(); window.scrollTo(0, 0); siteHead(); });
     bar.appendChild(back); bar.appendChild(statusEl());
     v.appendChild(bar);
 
@@ -7357,6 +7367,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   var deferredPrompt = null; // Chrome's install prompt, kept for the Install button (never shown inside the iframe)
 
   function scrollTopNow() {
+    siteHead();
     try { window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
   }
   function buildTabbar() {
@@ -7527,7 +7538,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       if (myProfile()) $('myprof').click(); else if ($('meini').contains(e.target) && !$('chphoto').hidden) $('chphoto').click();
     });
     $('myprof').addEventListener('click', function () { var op = pwOpener(); go('profile'); focusNow(op); }); // the menu, More or the panel is closed by then: its opener takes the focus
-    $('topface').addEventListener('click', function () { if (state.tab === 'profile') window.scrollTo(0, 0); else go('profile'); }); // FIX-HOME
+    $('topface').addEventListener('click', function () { if (state.tab === 'profile') { window.scrollTo(0, 0); siteHead(); } else go('profile'); }); // FIX-HOME
     var box = $('acct'), btn = $('acctbtn'), menu = $('acctmenu');
     btn.addEventListener('click', function () { acctMenu(!acctOpen, true); }); // Enter and Space come as this click
     btn.addEventListener('keydown', function (e) {
@@ -8259,7 +8270,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { if (state.data && state.tab === 'home' && !sheetOpen) homeFit(); });
 
   // ---- sheets (More, Get the App; the deal sheet reuses openSheet / closeSheet) ----
-  var sheetOpen = null, sheetOpener = null;
+  var sheetOpen = null, sheetOpener = null, sheetY = 0; // where the page stood when the sheet opened
   var SHEET_INERT = ['top', 'login', 'offline', 'portal', 'tabbar'];
   function focusables(root) {
     return [].slice.call(root.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])'))
@@ -8279,6 +8290,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     if (sheetOpen === node) return;
     if (swap) closeSheet(sheetOpen, true, true); // one sheet at a time; the history entry is reused below
     hideTip(); setNav(false);
+    if (!swap) sheetY = window.pageYOffset || 0;
     sheetOpen = node; sheetOpener = opener || document.activeElement;
     $('scrim').hidden = false; node.hidden = false;
     // a sheet always opens at its top (the deal sheet is reused: the last deal's scroll position must not carry over)
@@ -8291,6 +8303,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     if (!inAppsScript()) { // a history entry, so the phone's back button closes the sheet
       try { if (swap && history.state && history.state.plSheet) history.replaceState({ plSheet: node.id }, ''); else history.pushState({ plSheet: node.id }, ''); } catch (e2) {}
     }
+    siteHead();
   }
   function closeSheet(node, fromPop, noFocus) {
     if (!node || node.hidden) return;
@@ -8303,11 +8316,19 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       document.documentElement.classList.remove('sheet-open');
       setInert(false);
     }
-    var op = sheetOpener;
+    var op = sheetOpener, back = (MODE.site || !MODE.frame) && sheetOpen === node, stay = function () { if (back && Math.abs((window.pageYOffset || 0) - sheetY) > 1) window.scrollTo(0, sheetY); };
     sheetOpen = null; sheetOpener = null;
+    if (MODE.site) { siteHead(); stay(); } // the company page: at its top again (a sheet read to its end had taken it along to the footer), then the place in the list, then the focus; only in a low window that may still move the page, just so far that the row is in sight
     if (op && op.hasAttribute && op.hasAttribute('aria-expanded')) op.setAttribute('aria-expanded', 'false');
     if (!fromPop) { try { if (history.state && history.state.plSheet === node.id) history.go(history.state.plSpare ? -2 : -1); } catch (e) {} }
-    if (!noFocus && op && op.focus && document.body.contains(op) && op.offsetParent !== null) { try { op.focus(); } catch (e1) {} }
+    if (!noFocus && op && op.focus && document.body.contains(op) && op.offsetParent !== null) { if (MODE.site) { dsFocus(op, !siteLow()); rowShow(op); } else { try { op.focus(); } catch (e1) {} } }
+    if (!MODE.site) stay(); // on the page by itself the place in the list is kept, whatever has the focus now and wherever a keyboard moved the page to
+  }
+  /** A long list scrolls in its own box: the row comes into sight there, under the line with the column names. Nothing outside the box moves. */
+  function rowShow(n) {
+    var w = n.closest && n.closest('.tablewrap'); if (!w) return;
+    var r = n.getBoundingClientRect(), b = w.getBoundingClientRect(), h = w.querySelector('thead'), t = b.top + (h ? h.offsetHeight : 0);
+    if (r.top < t) w.scrollTop -= Math.ceil(t - r.top) + 8; else if (r.bottom > b.bottom) w.scrollTop += Math.ceil(r.bottom - b.bottom) + 8;
   }
   function closeAllSheets() { if (sheetOpen) closeSheet(sheetOpen, false, true); }
   /** Every way a person closes a sheet comes through here: the X, the dark area, Esc and the phone's back button (fromPop). The deal sheet asks first
@@ -8853,7 +8874,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     }
     w.appendChild(svg);
     var mid = el('div', 'gr-c'); mid.setAttribute('aria-hidden', 'true');
-    mid.appendChild(c.goal ? markCount(el('b', null, c.closedPct + '%')) : el('b', null, '—'));
+    mid.appendChild(c.goal ? markCount(el('b', null, c.closedPct + '%')) : el('b', null, '–'));
     mid.appendChild(el('span', null, c.goal ? 'Closed' : 'No Goal'));
     w.appendChild(mid);
     return w;
@@ -9299,6 +9320,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       ok.setAttribute('aria-describedby', 'pwDoneT pwDoneP'); // read out with the button focus moves to
       ok.addEventListener('click', function () { closeSheet($('pwsheet')); });
       a.appendChild(ok); d.appendChild(a); body.appendChild(d);
+      if (MODE.frame) { try { sheet.scrollIntoView({ block: 'nearest' }); } catch (e) {} siteHead(); }
       focusOn(ok);
     }
     f.addEventListener('submit', function (e) {
@@ -9428,8 +9450,9 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   function dsShow(n) {
     if ($('dealsheet').hidden) return;
     $('dealbody').scrollTop = 0; floatFit($('dealsheet'));
+    if (MODE.frame) { try { $('dealsheet').scrollIntoView({ block: siteLow() ? 'start' : 'nearest' }); } catch (e) {} siteHead(); }
     if (n) dsFocus($('deal-h')); // in the iframe: the top of the sheet first, then what is asked for
-    dsFocus(n || $('deal-h'));
+    dsFocus(n || $('deal-h'), n && ds.view === 'details' && MODE.site); // back from Edit or Delete on the company page: the deal from its top, as it opened; the button that has the focus is far below
   }
   /** [label, value, show it when blank too, small line, class] -> a definition list. */
   function dsRows(list, cls) {
@@ -9692,7 +9715,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       [inp, txt].forEach(function (i) { if (i) { if (t && i === e.main()) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); } });
     };
     w.appendChild(lab); w.appendChild(c); w.appendChild(foot);
-    ['input', 'change'].forEach(function (ev) { w.addEventListener(ev, function () { if (e.on) { e.on(); floatFit($('dealsheet')); } e.err(''); if (ds.msg) dsMsg(''); dsArm(); }); });
+    ['input', 'change'].forEach(function (ev) { w.addEventListener(ev, function () { if (e.on) { e.on(); floatFit($('dealsheet')); } e.err(''); if (ds && ds.msg) dsMsg(''); dsArm(); }); });
     if (e.on) e.on();
     e.start = e.get(); ds.eds.push(e);
     return e;
@@ -10235,7 +10258,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       var z = res.deal || res.saved, cd = z ? parseDate(z.closedOn || z.close) : isoDay(on), y = cd ? cd.getFullYear() : 0, how = (res.deal ? 'choose Edit Transaction' : 'ask the office') + '. ';
       return (!res.already ? dsMail(res) : (res.same ? 'It went through the first time. ' : tried && !res.other ? 'An earlier try went through. Anything you changed after it was not saved; to add it, ' + how
         : (res.own === false ? 'Someone else closed out this sale, so what you entered here was not saved. ' : 'This sale is closed out. ') + 'Check its figures; to change something, ' + how) + dsMailed(res)) + // the short one: closed by the same person elsewhere, or the browser sent it twice by itself
-        (y && y < DEAL_YEAR && !res.demo ? ' It closed in ' + y + ', so ' + (isHr() ? 'please add it' : 'the office adds it') + ' to the ' + y + ' Summary.' : '');
+        (y && y < DEAL_YEAR ? ' It closed in ' + y + ', so ' + (res.demo ? 'it leaves the ' + DEAL_YEAR + ' list.' : (isHr() ? 'please add it' : 'the office adds it') + ' to the ' + y + ' Summary.') : '');
     }
   }
   function dsMail(res) {
@@ -10318,7 +10341,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     dsTwiceOff(); // one question at a time
     if (!q) {
       q = ds.asking = { back: document.activeElement, box: el('div', 'ds-ask') };
-      var t = el('p', null, 'Leave without saving?'); t.id = 'ds-ask-t';
+      var t = el('p', null, 'Leave Without Saving?'); t.id = 'ds-ask-t';
       q.box.setAttribute('role', 'group'); q.box.setAttribute('aria-labelledby', t.id);
       q.stay = dsBtn('btn btn--gold', 'Keep Editing', function () {
         q.box.parentNode.removeChild(q.box); bar.classList.remove('is-asking'); ds.asking = null; floatFit($('dealsheet')); dsArm();
@@ -10382,12 +10405,41 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     if (!frame) return;
     var y = window.pageYOffset || document.documentElement.scrollTop || 0;
     var r = opener && opener.getBoundingClientRect ? opener.getBoundingClientRect() : { top: 80 };
-    if (opener && opener.closest && opener.closest('#tabbar')) r = { top: 40 }; // PASS4-3: More at the bottom of the site's frame: the sheet stands at the top of what is in view
+    if (siteLow() || (opener && opener.closest && opener.closest('#tabbar'))) r = { top: 40 }; // PASS4-3: More at the bottom of the site's frame: the sheet stands at the top of what is in view
     node.setAttribute('data-at', Math.round(r.top + y - 24));
     floatFit(node);
     try { node.scrollIntoView({ block: 'nearest' }); } catch (e) {}
     if (node.contains(document.activeElement)) dsFocus(document.activeElement); // a sheet taller than the screen: its heading wins
+    siteHead();
   }
+  /** Inside prolegacyrealty.com: the site's header lies over the top of its window (112px, 80px on phones), and a frame can't see that. Once somebody had gone on to the site's
+   *  footer, a new section, More or a sheet stood with its heading and its X under that header. So the site's page is asked back to its top, where this frame starts right below
+   *  the header: a dot at the top of this frame wants to stand at the lower end of the window. On a phone or iPad a fixed dot does nothing, so this page goes to its own top for
+   *  that moment and back again before anything is drawn. */
+  function siteDesk() { return MODE.site && !(TABBAR_MQ && TABBAR_MQ.matches) && !(COARSE_MQ && COARSE_MQ.matches); }
+  function siteLow() { return siteDesk() && window.innerHeight <= 640; } // the site gives the frame at least 640px: its lower end is outside such a window
+  function siteHead(glide) {
+    if (!MODE.site) return;
+    var y = window.pageYOffset || 0, i = el('i'), desk = siteDesk();
+    i.style.cssText = 'left:0;top:0;width:1px;height:1px;visibility:hidden;pointer-events:none;position:' + (desk ? 'fixed' : 'absolute');
+    document.body.appendChild(i);
+    try {
+      if (!desk && y > 0) window.scrollTo(0, 0);
+      i.scrollIntoView({ block: 'end', behavior: glide && !(REDUCED_MQ && REDUCED_MQ.matches) ? 'smooth' : 'instant' });
+    } catch (e) {}
+    document.body.removeChild(i);
+    if (Math.abs((window.pageYOffset || 0) - y) > 1) window.scrollTo(0, y);
+  }
+  /** Computers: the site's page can stand scrolled (at the end of a section in a low window, after a reload, after a turn of the wheel over its header). On the way up it glides back
+   *  first: its footer stood in the window, and its header over this page, up to the very top. */
+  (function () {
+    var last = 0, sum = 0;
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || !(e.deltaY < 0) || Math.abs(e.deltaX) > -e.deltaY) { last = sum = 0; return; }
+      var now = Date.now(), was = now - last < 250 ? sum : 0; last = now; sum = was + (e.deltaMode ? 100 : -e.deltaY);
+      if (was < 24 && sum >= 24 && siteDesk() && !(sheetOpen && siteLow()) && !hasCls('pl-site-out')) siteHead(true); // 24px: fingers on a touchpad roll back by a hair
+    }, { passive: true });
+  })();
   /** Where a floating sheet stands on the page, and how far down the dark area behind it goes. Worked out again when its content changes height
    *  (on a normal page only a note above the deal sheet's buttons depends on that). */
   function floatFit(node) {
@@ -10435,7 +10487,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     dealsReset(); if (stat) state.dstat = stat; // the deals list opens on All, or on the status asked for
     if (id === 'agentfiles') { hr.open = null; hr.form = null; hr.confirm = null; hr.upCat = ''; hr.msg = null; hrRevoke(); } // the list of agents
     closeAllSheets(); toastOff();
-    state.tab = id; state.anim = true; hideTip(); setNav(false); render(); window.scrollTo(0, 0);
+    state.tab = id; state.anim = true; hideTip(); setNav(false); render(); window.scrollTo(0, 0); siteHead();
     askAgain(from === 'submit' && id !== 'submit' ? 'sent' : ''); // a deal may have been sent; or a midnight passed in another section
     if (id === 'home' && pf.old && !state.loading) refreshNow(); // PASS4-2: an owner changed somebody's dates in Agent Files
   }
@@ -10569,12 +10621,12 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     post({ action: 'names' }, 'getPortal', function (res) {
       sel.textContent = '';
       if (!state.loading) hideSplash(); // no saved sign-in on its way: the sign-in screen is ready
-      if (!res || !res.ok || !res.names) { // no typed-name fallback: show a retry instead
+      if (!res || !res.ok || !res.names || !res.names.length) { // no typed-name fallback: show a retry instead
         $('namerow').hidden = true; $('namefail').hidden = false; $('go').disabled = true;
         if (res && res.offline && navigator.onLine === false && !state.data && !state.loading) showOffline(); // no connection at all
         return;
       }
-      var o0 = el('option', null, res.names.length ? 'Choose your name' : 'No sign-ins are set up yet'); o0.value = ''; sel.appendChild(o0);
+      var o0 = el('option', null, res.names.length ? 'Choose Your Name' : 'No sign-ins are set up yet'); o0.value = ''; sel.appendChild(o0);
       res.names.forEach(function (n) { var op = el('option', null, n); op.value = n; sel.appendChild(op); });
       var last = ''; try { last = localStorage.getItem(NAME_KEY) || ''; } catch (e) {}
       sel.value = res.names.indexOf(last) >= 0 ? last : '';
@@ -10660,8 +10712,9 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   }
   function siteBarSet() { siteBar = siteBarFits(); siteCls('pl-sitebar', siteBar); }
   function siteInit() {
+    if (MODE.site || !MODE.frame) { try { history.scrollRestoration = 'manual'; } catch (e) {} } // a reload starts at the top. By itself, too: closing More goes a step back in the history, and the browser put the new section where the old one was scrolled to
     if (!MODE.site) return;
-    try { history.scrollRestoration = 'manual'; } catch (e) {} // a reload starts at the top
+    var atTop = function () { siteCls('pl-site-top', (window.pageYOffset || 0) <= 0); }; atTop(); window.addEventListener('scroll', atTop, { passive: true }); // see overscroll-behavior
     // once the start is through, the card is shown and hidden as everywhere. A timer, so that it also happens when something in the start goes wrong: never an empty page
     setTimeout(function () { siteCls('pl-site-kept', false); }, 0);
     // a phone is turned: the bars change their places and nothing else. No redraw: it would empty a half filled form and load the deal form again
@@ -10761,7 +10814,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
         else if (midForm() || (quiet === 'self' && askHeld())) acctFill(); // a form is open: the new data shows with the next redraw
         else { if (state.tab === 'agentfiles') hrFocusSame(); redrawKeep(ds && ds.id); dsFresh(); }
         placeMeta(); if (hold) hold();
-        if (MODE.site && mode !== 'refresh') window.scrollTo(0, 0);
+        if (mode === 'signin' || (MODE.site && mode !== 'refresh')) { window.scrollTo(0, 0); siteHead(); }
         if (res.dealsUnread && !quiet) say(hasStatus() ? 'The deals couldn’t be refreshed, so your last figures are still showing. Try again in a minute.' : 'The status of each deal couldn’t load. Choose Refresh in a minute to see what is pending and what is closed.', { sticky: true });
         else if (mode === 'refresh' && !quiet) sessionNote('Updated.');
       } else if (res && !res.locked && res.error && mode !== 'signin') {
@@ -10870,7 +10923,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     $('pw').value = ''; $('pw').type = 'password'; $('pwshow').textContent = 'Show'; $('pwshow').setAttribute('aria-pressed', 'false'); $('view').textContent = '';
     buildTabs();
     showLogin(msg || ''); // also puts #meta back in the header
-    window.scrollTo(0, 0);
+    window.scrollTo(0, 0); siteHead();
     if ($('namefail').hidden && $('who').options.length > 1) { $('go').disabled = false; } else loadNames();
   }
   $('lock').addEventListener('click', function () { endSession(''); var h = $('login-h'); h.tabIndex = -1; focusNow(h); }); // the sign-in screen is read from its heading
