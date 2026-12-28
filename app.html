@@ -15,8 +15,8 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
-<meta name="pl-build" content="20261228-0153-9f95e52b">
-<script>window.PL_BUILD="20261228-0153-9f95e52b";</script>
+<meta name="pl-build" content="20261228-0345-82735f1b">
+<script>window.PL_BUILD="20261228-0345-82735f1b";</script>
 <meta name="robots" content="noindex, nofollow">
 <script>
 /* run mode, set on <html> before the first paint (app shell, spec 01):
@@ -151,7 +151,7 @@ body.signed-in .top{padding-bottom:0}
 @media (min-width:600px) and (max-width:899px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:420px){.top{--bar:50px}.brand{gap:11px}.brand-sep{height:24px}.brand-sub{font-size:11px;letter-spacing:.16em}}
 @media (max-width:374px){.top{--bar:47px}.brand{gap:9px}.brand-sub{letter-spacing:.12em}}
-@media (max-width:299px){html:not(.pl-site) .brand-sep,html:not(.pl-site) .brand-sub,html.pl-site-out .brand-sep,html.pl-site-out .brand-sub{display:none}} /* the page zoomed on a phone: the logo alone */
+@media (max-width:299px){html:not(.pl-site) .brand-sep,html:not(.pl-site) .brand-sub{display:none}} /* the page zoomed on a phone: the logo alone */
 @media (forced-colors:active){.brand-name,.aside-word{forced-color-adjust:none;background:#101012}}
 /* FIX-HOME phones and iPads upright: the person's own picture at the right end of the brand line opens My Profile (below 360px there is no room for it) */
 .topface{display:none}
@@ -417,6 +417,7 @@ tr.total td{font-weight:900;background:var(--tint)}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .glance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-left:1px solid var(--line)}
 .glance > .gcell{background:var(--tint);padding:clamp(18px,2vw,28px) clamp(16px,2vw,28px);display:flex;flex-direction:column;justify-content:center;border:0;border-radius:0;text-align:left;color:inherit;cursor:pointer;min-height:44px;transition:background .15s}
+.glance > .gcell:last-child{grid-column:1 / -1} /* two in a row and an odd number of them: the last one is as wide as both */
 .glance > .gcell:hover{background:var(--cream)}
 .glance > .gcell:focus-visible{outline:2px solid var(--goldink);outline-offset:-2px;background:var(--cream)}
 .glance .grow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
@@ -709,7 +710,8 @@ a.rcard:hover .act svg{transform:translate(1px,-1px)}
 @media (max-width:640px){.tile{padding:16px 14px}.tile .lab{letter-spacing:.12em}}
 @media (max-width:1099px){.grid2{grid-template-columns:1fr}}
 @media (max-width:899px){.home-row{grid-template-columns:1fr}}
-@media (max-width:899px){.welcome{grid-template-columns:1fr}.glance{grid-template-columns:repeat(4,minmax(0,1fr));border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:899px){.welcome{grid-template-columns:1fr}.glance{grid-template-columns:repeat(3,minmax(0,1fr));border-left:0;border-top:1px solid var(--line)}}
+@media (min-width:641px) and (max-width:899px){.glance > .gcell:last-child{grid-column:auto}}
 /* ---------- Home flow pass (26 Dec 2026): one balanced page at every width ---------- */
 /* welcome band: on wide screens the four tiles take more of the band, so the greeting does not leave a wide gap */
 @media (min-width:1360px){.welcome{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
@@ -1274,18 +1276,9 @@ html.pl-frame #scrim.is-abs{position:absolute;bottom:auto;transition-property:no
   .aside-word{width:200px}
 }
 /* PASS4-3 SITE PAGE (prolegacyrealty.com/agent-portal, ?site=1 inside its frame): start */
-/* .pl-site-out: nobody is signed in. The black bar takes the height of the dark strip of intro.html and keeps quiet, so the strip can take its place
-   without moving the card; its name shows only when intro.html is slow. .pl-site-in: the strip is there. No intro.html: neither, all as before. */
-html.pl-site{--sitehead:174px}
-@media (max-width:899px),(max-height:760px){html.pl-site{--sitehead:150px}}
-@media (max-width:699px){html.pl-site{--sitehead:145px}}
-@media (max-width:699px) and (max-height:640px){html.pl-site{--sitehead:137px}}
-@media (max-width:340px){html.pl-site{--sitehead:149px}}
-@media (max-width:340px) and (max-height:640px){html.pl-site{--sitehead:141px}}
-html.pl-site-out .top{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"brand";align-content:center;min-height:var(--sitehead);padding-top:0;padding-bottom:0}
-html.pl-site-out .top .bar{animation:siteBrand .3s ease-out 1.4s both}
-@keyframes siteBrand{from{opacity:0}to{opacity:1}}
-html.pl-site-in .top{display:none}
+/* .pl-site-out: nobody is signed in. The sign-in card is the first thing under the site's own header (owner, 27 Dec 2026: "we dont need this top section"):
+   no dark strip any more, and no black bar, which would say the company name a second time. */
+html.pl-site-out .top{display:none}
 /* phones: the site's own header stands right above and says the company name. Here the bar says Agent Portal, in the letters of the name, and has the person's picture at its end */
 @media (max-width:599px){
   html.pl-site:not(.pl-site-out) .top{--bar:48px}
@@ -1295,15 +1288,11 @@ html.pl-site-in .top{display:none}
 @media (max-width:420px){html.pl-site:not(.pl-site-out) .brand-sub{font-size:21px}}
 @media (max-width:374px){html.pl-site:not(.pl-site-out) .brand-sub{font-size:19.5px}}
 html.pl-site-kept #login{display:none} /* only until the script at the end of the page has started: see the head script */
-#sitehead{display:none}
-html.pl-site-in #sitehead{display:block}
 html.pl-site-out #login{margin-top:clamp(20px,4vh,40px)}
 html.pl-site .login-main .nb{white-space:nowrap}
-html.pl-site-in #loginapp{display:none} /* the strip above and the first section below have the same button */
 /* Windows: the company page has its own scroll bar right beside this one, so this one steps back */
 @media (pointer:fine){html.pl-site{scrollbar-width:thin;scrollbar-color:#948c79 transparent}}
-/* phones and low windows (an iPad on its side): the form stands in the window down to its button. The pill "Agents & Staff Only" says what the strip says, so it goes there */
-@media (max-width:760px),(max-height:760px){html.pl-site-out .login-main .kicker{display:none}html.pl-site-out .login-main h2{margin-top:0}}
+/* phones and low windows (an iPad on its side): the form stands in the window down to its button */
 @media (min-width:761px) and (max-height:760px){html.pl-site-out #login{margin-top:20px}html.pl-site-out .login-main,html.pl-site-out .login-aside{padding-top:42px}}
 @media (max-width:760px){html.pl-site-out #login{margin-top:12px;margin-bottom:40px}html.pl-site-out .login-main{padding-top:22px}html.pl-site-out .login-main h2 + p{margin-bottom:18px}}
 @media (max-width:760px) and (max-height:640px){html.pl-site-out #login{margin-top:10px}html.pl-site-out .login-main{padding-top:18px}html.pl-site-out .login-main h2 + p{margin-bottom:12px}html.pl-site-out .login-go{margin-top:10px}}
@@ -1839,29 +1828,35 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 .pills .st{font:700 12px/1.2 var(--font);letter-spacing:.005em;text-transform:none;padding:3px 8px}
 .past .pills .st--closed{background:#EFEDE8;border-color:#E2DDD2;color:var(--ink2)}
 
-/* ---- Home: six figures, Total GCI Pending and Total GCI Closed first ----
-   3 x 2 beside the welcome text from 1200px and under it at 600-899px; 2 x 3 beside it at 900-1199px and under it on phones.
-   All six share one size worked out from the longest one (--fw = its width in em, set by figFit), so "$12,345,678" never runs into
-   its arrow. Label, figure and small line sit on shared lines; the two outer rows of each cell take up any spare height. */
-.welcome--six .welcome-main{display:flex;flex-direction:column;justify-content:center}
-.welcome--six .welcome-main > p{text-wrap:pretty}
-.glance--six > .gcell{padding:clamp(16px,1.7vw,26px) clamp(14px,1.8vw,28px)}
-.glance--six .val{font-size:clamp(20px,2.3vw,32px)}
-.glance--six .sub{text-wrap:balance}
+/* ---- Home: five figures, Total GCI Pending and Total GCI Closed first ----
+   Beside the welcome text from 1200px and under it at 600-899px: those two in the first row, the other three in the second. Beside it at 900-1199px and
+   under it on phones: two in a row, the last one as wide as both. All five share one size, worked out from the longest one (--fw = its width in em, set by
+   figFit) and the narrowest cell (--cell), so "$12,345,678" never runs into its arrow. Label, figure and small line sit on shared lines; the two outer rows
+   of each cell take up any spare height. */
+.welcome--five .welcome-main{display:flex;flex-direction:column;justify-content:center}
+.welcome--five .welcome-main > p{text-wrap:pretty}
+.glance--five{--gx:clamp(14px,1.8vw,28px);--cell:50cqw}
+.glance--five > .gcell{padding:clamp(16px,1.7vw,26px) var(--gx)}
+.glance--five .val{font-size:clamp(20px,2.3vw,32px)}
+.glance--five .sub{text-wrap:balance}
 @supports (width:1cqw){
-  .glance--six .grow{container-type:inline-size}
-  .glance--six .val{font-size:min(clamp(24px,2.3vw,32px),calc((100cqw - 26px) / var(--fw,4.3)))}
+  .glance--five{container-type:inline-size}
+  .glance--five .val{font-size:min(clamp(24px,2.3vw,32px),calc((var(--cell) - 2 * var(--gx) - 27px) / var(--fw,4.3)))}
 }
 @supports (grid-template-rows:subgrid){
-  .glance--six{grid-auto-rows:minmax(clamp(16px,1.7vw,26px),1fr) auto auto auto minmax(clamp(16px,1.7vw,26px),1fr)}
-  .glance--six > .gcell{display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);grid-row:span 5;row-gap:0;align-content:stretch;justify-content:stretch;padding-top:0;padding-bottom:0}
-  .glance--six > .gcell > :nth-child(1){grid-row:2;align-self:start}
-  .glance--six > .gcell > :nth-child(2){grid-row:3;align-self:end}
-  .glance--six > .gcell > :nth-child(3){grid-row:4;align-self:start}
+  .glance--five{grid-auto-rows:minmax(clamp(16px,1.7vw,26px),1fr) auto auto auto minmax(clamp(16px,1.7vw,26px),1fr)}
+  .glance--five > .gcell{display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);grid-row:span 5;row-gap:0;align-content:stretch;justify-content:stretch;padding-top:0;padding-bottom:0}
+  .glance--five > .gcell > :nth-child(1){grid-row:2;align-self:start}
+  .glance--five > .gcell > :nth-child(2){grid-row:3;align-self:end}
+  .glance--five > .gcell > :nth-child(3){grid-row:4;align-self:start}
 }
-@media (min-width:1200px){.welcome--six{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.glance--six{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:600px) and (max-width:899px){.glance--six{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:599px){.glance--six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1200px){.welcome--five{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}}
+@media (min-width:1200px),(min-width:600px) and (max-width:899px){
+  .glance--five{--cell:33.333cqw;grid-template-columns:repeat(6,minmax(0,1fr))}
+  .glance--five > .gcell,.glance--five > .gcell:last-child{grid-column:span 2}
+  .glance--five > .gcell:nth-child(-n+2){grid-column:span 3}
+}
+@media (max-width:599px){.glance--five{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---- Home: (My) Next Closings with the status ----
    First line the place, second line the status and the small details. The card itself decides (container query): on a narrow one
@@ -3675,14 +3670,13 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     var upcoming = deals.filter(isUpcoming).sort(function (a, b) { return a.closeDate - b.closeDate; });
     var soon = upcoming.filter(isSoon);
     var soonGci = soon.reduce(function (s, d) { return s + d.gci; }, 0);
-    var onbActive = onbList().filter(function (c) { return !c.archived; }).length;
     var now = new Date();
     var admin = isAdmin(), off = office();
     var ic = installCard(); if (ic) v.appendChild(ic); // phones in a browser tab: Get the App
 
     // welcome band + at-a-glance numbers (all from data already loaded)
     var st = hasStatus(); // the updated Code.gs: six figures and the status of each deal; else Home as it was
-    var w = el('section', 'welcome' + (st ? ' welcome--six' : ''));
+    var w = el('section', 'welcome' + (st ? ' welcome--five' : ''));
     var wm = el('div', 'welcome-main');
     wm.appendChild(el('div', 'eyebrow', DAYS[now.getDay()] + ', ' + MONTHS_FULL[now.getMonth()] + ' ' + now.getDate()));
     var wh = el('h2', null, firstName() ? 'Welcome, ' + firstName() : 'Welcome to the Agent Portal');
@@ -3702,7 +3696,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     act.appendChild(b1); act.appendChild(b2);
     wm.appendChild(act);
     w.appendChild(wm);
-    var gl = el('div', 'glance' + (st ? ' glance--six' : '')); gl.setAttribute('aria-label', 'At a glance');
+    var gl = el('div', 'glance' + (st ? ' glance--five' : '')); gl.setAttribute('aria-label', 'At a glance');
     // each figure opens the section behind it
     function stat(label, value, sub, onClick, aria) {
       var d = el('button', 'gcell'); d.type = 'button'; d.setAttribute('aria-label', label + ': ' + value + '. ' + aria);
@@ -3730,7 +3724,6 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       stat('My Closings in 30 Days', String(soon.length), soon.length ? usdShort(soonGci) + ' GCI' : 'Nothing in the next 30 days', goDeals, 'Open My Production');
       stat('Office GCI 2027', usd(off.gci2027 || 0), 'All agents · you: ' + pct(gci, off.gci2027) + '%', goDeals, 'Open My Production');
     }
-    stat('Onboarding', String(onbActive), onbActive ? (onbActive === 1 ? 'Active checklist' : 'Active checklists') : 'No active checklists', function () { go('onboarding'); }, 'Open the onboarding checklists');
     if (st) figFit(gl, [].map.call(gl.querySelectorAll('.val'), function (n) { return n.textContent; }));
     w.appendChild(gl);
     v.appendChild(w);
@@ -5460,7 +5453,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   // This is NOT the admin "Lenders & Title" sub-tab inside Production (state.psub 'partners', partnerStats).
   var PREFERRED = {
     lenders: [
-      { name: 'Lower', sub: 'Lower Mortgage', tags: ['Movoto Partnership', 'Brokerage Partnership'], web: 'https://www.lower.com/',
+      { name: 'Lower Mortgage', tags: ['Movoto Partnership', 'Brokerage Partnership'], web: 'https://www.lower.com/',
         contacts: [
           { name: 'Chris Murray', phone: '609-922-2630', email: 'chrismurray@lower.com' },
           { name: 'Adam Heiligman', phone: '856-495-3405', email: 'aheiligman@lower.com' },
@@ -7896,7 +7889,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       agentTitle().split(' / ').forEach(function (p, i) { if (i) f.appendChild(document.createTextNode(' / ')); f.appendChild(el('span', null, p)); });
       id.appendChild(f);
     }
-    if (pfSaved('email')) id.appendChild(el('p', null, pfSaved('email')));
+    ['phone', 'email'].forEach(function (k) { if (pfSaved(k)) id.appendChild(el('p', null, pfSaved(k))); });
     top.appendChild(id);
     if (photoCan()) { f = dsBtn('btn pro-act1', 'Add Photo', function () { openPhoto($('proPhoto'), ''); }); f.id = 'proPhoto'; f.setAttribute('aria-haspopup', 'dialog'); top.appendChild(f); }
     box.appendChild(top);
@@ -7938,7 +7931,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     }
     field('phone', 'Phone Number', phone('phone', 'tel'), seen);
     field('ringcentral', 'RingCentral Number', phone('ringcentral', 'work tel'), seen + ' For an extension, add #104.');
-    field('birthday', 'Birthday', bdayPick('pro-b', pfNow('birthday'), function (v) { pfType('birthday', v); }), 'Month and day only. The team sees it coming up on Home, and you get a birthday email.');
+    field('birthday', 'Birthday', bdayPick('pro-b', pfNow('birthday'), function (v) { pfType('birthday', v); }), 'Month and day only.');
     var d = hrInput('date', pfNow('start')); d.min = '1950-01-01'; d.max = isoPlus(90); d.setAttribute('autocomplete', 'off');
     // half a date reads as none: it is not kept as "take my start date out", pfSave asks for the rest of it
     d.addEventListener('input', function () { if (d.validity && d.validity.badInput) { delete pf.d.start; delete pf.bad.start; pf.note = ''; pfPaint(); } else pfType('start', d.value); });
@@ -10433,9 +10426,9 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       var w = el('div', 'welcome'), wm = el('div', 'welcome-main');
       wm.appendChild(skLine('sk-l w40')); wm.appendChild(skLine('sk-h w70')); wm.appendChild(skLine('sk-l w55'));
       var a = el('div', 'actions'); a.appendChild(skLine('sk-b')); a.appendChild(skLine('sk-b')); wm.appendChild(a);
-      w.appendChild(wm); w.className += ' welcome--six';
-      var gl = el('div', 'glance glance--six');
-      for (var i = 0; i < 6; i++) { var g = el('div', 'gcell'); g.appendChild(skLine('sk-l w45')); g.appendChild(skLine('sk-n w60')); g.appendChild(skLine('sk-l w50')); gl.appendChild(g); }
+      w.appendChild(wm); w.className += ' welcome--five';
+      var gl = el('div', 'glance glance--five');
+      for (var i = 0; i < 5; i++) { var g = el('div', 'gcell'); g.appendChild(skLine('sk-l w45')); g.appendChild(skLine('sk-n w60')); g.appendChild(skLine('sk-l w50')); gl.appendChild(g); }
       w.appendChild(gl); v.appendChild(w);
       var r = el('div', 'home-row'); r.appendChild(skCard(6)); r.appendChild(skCard(6)); v.appendChild(r);
     } else if (tab === 'production') {
@@ -10544,10 +10537,10 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   $('asidelogo').src = $('logo').src; // the logo stands in this file once
   /* PASS4-3 SITE PAGE: script */
   // prolegacyrealty.com/agent-portal shows the portal in a frame as tall as the window, with ?site=1 (Website/dashboard/build-paste.js). That page can't
-  // know when somebody signs in, so what it says to visitors stands in here, around the sign-in card: the dark strip above it and five sections below
-  // it, from intro.html beside this page (made by mk-intro.js). Owner, 27 Dec 2026: "All of this and going down doesnt need to be on the portal after
+  // know when somebody signs in, so what it says to visitors stands in here, under the sign-in card: five sections
+  // from intro.html beside this page (made by mk-intro.js). Owner, 27 Dec 2026: "All of this and going down doesnt need to be on the portal after
   // logging in." So it is in the page only while the sign-in card is: signing in, or a kept sign-in being checked, takes it out again.
-  // No intro.html, or a damaged one: the portal's own black bar and the card, as everywhere else.
+  // No intro.html, or a damaged one: the card alone.
   var SITE_WAIT = 12000; // ms: an intro.html that comes later than that is not used
   var siteOn = false, siteBusy = false, siteFail = false, siteParts = null, siteIn = null; // siteIn: what stands in the page now; siteFail: it didn't come, asked for again after the next sign-in only
   function siteCls(c, on) { var l = document.documentElement.classList; if (on) l.add(c); else l.remove(c); }
@@ -10561,7 +10554,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   /** Someone is signed in, a kept sign-in is being checked, or there is no connection. */
   function siteHide() {
     if (!MODE.site) return;
-    siteOn = false; siteCls('pl-site-out', false); siteCls('pl-site-in', false);
+    siteOn = false; siteCls('pl-site-out', false);
     if (siteIn) siteIn.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
     siteIn = null;
   }
@@ -10572,7 +10565,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       if (done) return;
       done = true; siteBusy = false; siteParts = siteRead(html);
       if (!siteOn) return;
-      if (!siteParts) { siteFail = true; siteCls('pl-site-out', false); } // as before
+      if (!siteParts) siteFail = true;
       else if (!state.loading) sitePut(); // (while someone is just signing in it would only flash up; a refused sign-in asks again)
     };
     setTimeout(function () { end(''); }, SITE_WAIT);
@@ -10585,12 +10578,12 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     if (typeof html !== 'string' || html.length > 300000 || html.indexOf('<!-- PL-INTRO:START -->') < 0 || html.indexOf('<!-- PL-INTRO:END -->') < 0 ||
       /<script|<iframe|<object|<embed|javascript:|\son[a-z]+\s*=/i.test(html) || !document.documentElement.attachShadow) return null;
     try {
-      var d = new DOMParser().parseFromString(html, 'text/html'), p = { css: d.querySelector('style'), head: d.getElementById('pl-head'), more: d.getElementById('pl-more') };
+      var d = new DOMParser().parseFromString(html, 'text/html'), p = { css: d.querySelector('style'), more: d.getElementById('pl-more') };
       var f = d.querySelector('link[rel="stylesheet"]'); p.font = f && /^https:\/\/fonts\.googleapis\.com\//.test(f.getAttribute('href') || '') ? f.getAttribute('href') : '';
-      return p.css && p.head && p.more ? p : null;
+      return p.css && p.more ? p : null;
     } catch (e) { return null; }
   }
-  /** Each part in a shadow root of its own: its styles can't touch the portal, and the portal's can't touch it. */
+  /** The sections in a shadow root: their styles can't touch the portal, and the portal's can't touch them. */
   function siteHost(id, part) {
     var h = el('div'), r; h.id = id; r = h.attachShadow({ mode: 'open' });
     r.appendChild(document.importNode(siteParts.css, true)); r.appendChild(document.importNode(part, true));
@@ -10604,16 +10597,10 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     return h;
   }
   function sitePut() {
-    var login = $('login'), head = siteHost('sitehead', siteParts.head), more = siteHost('sitemore', siteParts.more), f = null, shown = false, mine;
-    login.parentNode.insertBefore(head, login); login.parentNode.insertBefore(more, login.nextSibling);
-    mine = siteIn = [head, more];
-    var show = function () { if (!shown && siteIn === mine) siteCls('pl-site-in', true); shown = true; };
-    if (!siteParts.font) { show(); return; }
-    // the strip shows once its typeface is there (0.8 seconds at most), so its words don't change their shape in front of you
-    f = document.createElement('link'); f.rel = 'stylesheet'; f.href = siteParts.font; mine.push(f);
-    f.onload = function () { try { Promise.all(['500 40px "Playfair Display"', '700 12px Montserrat'].map(function (x) { return document.fonts.load(x); })).then(show, show); } catch (e) { show(); } };
-    f.onerror = show; setTimeout(show, 800);
-    document.head.appendChild(f);
+    var login = $('login'), more = siteHost('sitemore', siteParts.more), f;
+    login.parentNode.insertBefore(more, login.nextSibling); siteIn = [more];
+    if (!siteParts.font) return;
+    f = document.createElement('link'); f.rel = 'stylesheet'; f.href = siteParts.font; siteIn.push(f); document.head.appendChild(f);
   }
   // Phones: the frame's lower edge is the lower edge of the screen, so the app's bottom bar takes the place of the section bar at the top. Not in a frame
   // that is wider than high, nor where the window is too short for it (the site gives the frame at least 560px, then the edge lies below the screen).
@@ -10720,7 +10707,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
         }
         if (quiet === 'self') hold = focusKeep();
         buildTabs(); // admins get Lenders & Title; agents never do
-        siteHide(); // PASS4-3: the strip and the sections of the site's page go at once
+        siteHide(); // PASS4-3: the sections of the site's page go at once
         if (mode !== 'refresh') render();
         else if (midForm() || (quiet === 'self' && askHeld())) acctFill(); // a form is open: the new data shows with the next redraw
         else { if (state.tab === 'agentfiles') hrFocusSame(); redrawKeep(ds && ds.id); dsFresh(); }
