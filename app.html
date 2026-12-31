@@ -15,8 +15,8 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
-<meta name="pl-build" content="20261231-1659-8dc75d38">
-<script>window.PL_BUILD="20261231-1659-8dc75d38";</script>
+<meta name="pl-build" content="20261231-2242-33f7ec73">
+<script>window.PL_BUILD="20261231-2242-33f7ec73";</script>
 <meta name="robots" content="noindex, nofollow">
 <script>
 /* run mode, set on <html> before the first paint (app shell, spec 01):
@@ -1852,7 +1852,8 @@ html.pl-frame .sheet--deal{scroll-margin-top:70px}
 .ds-yc-say{margin:6px 0 0;font-size:14px;line-height:1.4;color:var(--ink2);text-align:right}
 .ds-yc-say:empty{display:none}
 .ds-yc-say.is-bad{color:#a12b1f;font-weight:700}
-/* the check is lower than sale price x commission rate: what the whole check comes to, right under it, in Close Out and in Edit. Calm: it may be right */
+/* the check still equals the whole commission (sale price x commission rate) while a success or referral fee applies: the fees were not taken off it yet. Right under it, in Close Out and in Edit,
+   with "Use $X" (the check after the fees, never more than what is in the box). Calm: it may be right */
 .ds-full{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 14px;padding:12px 14px;background:#fff;border:1px solid #eadfc6;border-radius:4px}
 .ds-full p{flex:1 1 250px;margin:0;font-size:14px;line-height:1.45;color:var(--ink3);text-wrap:pretty}
 .ds-full .btn{flex:none;min-height:44px;white-space:nowrap}
@@ -2174,7 +2175,8 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 .brok-bares{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .brok-one{flex-wrap:wrap;gap:1px 8px;max-width:100%;padding:8px 14px;line-height:1.3;text-align:left;white-space:normal}
 .brok-one > span{min-width:0;overflow-wrap:anywhere}
-/* one bar, and under it what each part is: the parts in a row, the closed GCI at the end as their sum; on phones and iPads one line each */
+/* one bar, and under it what each part is: the parts in a row, their sum at the end (Where ... Went: the Total Check, the checks with their success and referral fees, and under it the GCI after
+   those fees on a line of its own; Where My Commission Came From: Total GCI Closed); on phones and iPads one line each */
 .brok-went .segbar,.brok-from .segbar{height:34px;margin:0 0 20px}
 .brok-went .segbar div,.brok-from .segbar div{padding-left:0;min-width:3px;text-indent:8px}
 .segbar div span{text-indent:0} /* the one that measures the percent (fitSegLabels): the room at the left is counted there already */
@@ -2191,6 +2193,10 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 .brok-parts dd b{display:block;font-size:clamp(17px,1.45vw,21px);font-weight:900;line-height:1.25;white-space:nowrap}
 .brok-parts dd span.pc{display:block;margin-top:2px;font-size:13px;color:var(--ink2)}
 .brok-parts .is-sum dt{color:var(--ink)}
+/* Total GCI Closed (After Fees): the parts without the success and referral fees, on a line of its own under the sum */
+.brok-parts.brok-gci{margin-top:18px}
+.brok-gci dt{color:var(--ink)}
+@media (max-width:1099px){.brok-parts.brok-gci{margin-top:0}}
 @media (max-width:1099px){
   .brok-parts{display:block}
   .brok-parts > div,.brok-parts > div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-left:0;border-top:1px solid var(--line)}
@@ -3724,9 +3730,10 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   }
 
   /* PASS3-2 NUMBERS: script */
-  // Owner, 26 Dec 2026: every agent sees what they net for the year. Check - Success Fee - Referral Fee - Brokerage Cut = Net to Agent is worked
-  // out by the server: a closed deal brings net and money { feeTo, fee, referral, pct, cut, net } to its own agent, and to Jamie and Ryan.
-  // The page only adds up, in whole cents.
+  // Owner, 26 Dec 2026: every agent sees what they net for the year. Owner, 31 Dec 2026: the check (column U, d.gci) is already AFTER the success fee and the
+  // referral fee, which go to third parties, so it is the GCI; Check - Brokerage Cut = Net to Agent is worked out by the server, and the fees never come off
+  // the check again. A closed deal brings net and money { feeTo, fee, referral, pct, cut, net, total } to its own agent, and to Jamie and Ryan: cut + net = the
+  // check, total = the check + the fees (Total Check, shown only); the fees are there for the Brokerage page. The page only adds up, in whole cents.
   function cents(n) { return Math.round((+n || 0) * 100); }
   /** Cents as whole dollars: "$9,099". */
   function usdWhole(c) { var n = Math.round(c / 100); return (n < 0 ? '-' : '') + usd(Math.abs(n)); }
@@ -3815,7 +3822,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     if (st) figFit(gl, [].map.call(gl.querySelectorAll('.val'), function (n) { return n.textContent; }));
     w.appendChild(gl);
     v.appendChild(w);
-    if (mn && !yr.some(function (d) { return isClosedDeal(d) && d.money === undefined; })) v.appendChild(brokWent(brokStats(yr).all, true)); // an agent: from Total GCI Closed to Net Commission
+    if (mn && !yr.some(function (d) { return isClosedDeal(d) && d.money === undefined; })) v.appendChild(brokWent(brokStats(yr).all, true)); // an agent: the checks before the success and referral fees, down to Net Commission; Total GCI Closed (after the fees) under it
     if (mn && mn.n) v.appendChild(srcWent(yr)); // and the lead sources that brought it
     var gs = goalStrip(goalCtx(admin ? 'office' : 'me', deals)); // 2027 GCI goal (hidden until Code.gs sends goals)
     var og = admin ? null : officeGoal(); // PASS3-3: an agent's three goals have the row to themselves, the office goal stands beside My Avg Commission
@@ -4311,14 +4318,15 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   /* PASS3-2 NUMBERS: Brokerage */
   // ---------- Brokerage (Production sub-tab, Access "Admin" only: Jamie and Ryan) ----------
   // Owner, 26 Dec 2026: what each agent brings to the brokerage, what was paid to Zillow Preferred and Movoto, and the Top 3 ZIP codes where
-  // agents are selling homes. Worked out here from deals[].money and zips; only those two logins get zips, and money of everybody's deals. Whole cents: the
-  // parts always add up to the closed GCI.
+  // agents are selling homes. Worked out here from deals[].money and zips; only those two logins get zips, and money of everybody's deals. Whole cents.
+  // Owner, 31 Dec 2026: the GCI (column U) is each check AFTER the success and referral fees, which were paid to third parties before it. So brokerage
+  // cut + net to agent + no split yet = the closed GCI, and the GCI + the fees = the checks before the fees (Total Check). The fees are never taken off the GCI.
   var NO_FEE = 'No Success Fee', PAYEES = ['Zillow Preferred', 'Movoto'];
   function canBrok() { return isHr() && hasStatus(); }
   function goBrok() { go('production', 'brok'); }
   /**
    * The closed deals of a list, added up: { all, agents, payees, bare }. all and each agent = { name, n: closed deals, gci, fee, ref, cut, net,
-   * none: how many have no split yet, bare: their GCI }, so fee + ref + cut + net + bare = gci. agents: highest brokerage cut first.
+   * none: how many have no split yet, bare: their GCI }, so cut + net + bare = gci, and fee + ref were paid before it (gci + fee + ref = Total Check). agents: highest brokerage cut first.
    * payees = { name, n, amt }: Zillow Preferred and Movoto always and first, then the others by amount. bare = the deals without a split.
    */
   function brokStats(list) {
@@ -4375,16 +4383,22 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     t.appendChild(box); s.appendChild(t);
     return s;
   }
-  /** Where the Closed GCI Went: one bar in parts, each part under it with its amount and share, and the closed GCI as their sum. own: on Home, an agent's own closed deals (Ryan, 27 Dec 2026: "They should also
-   *  see a breakdown of where there commission went. Brokerage, Sucess fee, referal fees."). */
+  /** Where the Closed GCI Went: one bar in parts, each part under it with its amount and share, and their sum: the checks before the success and referral fees (Total Check, as on the receipt of Close
+   *  Out). Under it, on a line of its own, Total GCI Closed (After Fees) = brokerage cut + net + no split yet: the fees were paid to third parties before the check (owner, 31 Dec 2026), so they stay in
+   *  the breakdown but are no part of the GCI. own: on Home, an agent's own closed deals (Ryan, 27 Dec 2026: "They should also see a breakdown of where there commission went. Brokerage, Sucess fee,
+   *  referal fees."). */
   function brokWent(a, own) {
     var parts = [[own ? 'Net Commission' : 'Net to Agents', a.net, 's1', 'on-light'], ['Brokerage Cut', a.cut, 's2', ''], ['Success Fees', a.fee, 'goldink', 'is-dark'], ['Referral Fees', a.ref, 's3', 'on-light is-cream']]
       .concat(a.none ? [['No Split Yet', a.bare, '', 'on-light is-bare']] : []);
-    var c = card(own ? 'Where My Commission Went' : 'Where the Closed GCI Went', !own ? 'Every closed ' + DEAL_YEAR + ' deal, added up.' : a.n ? 'Your closed ' + DEAL_YEAR + ' deals, added up.'
-      : 'When you close out a ' + DEAL_YEAR + ' sale, its success fee, referral fee and brokerage cut show up here.'), bar = el('div', 'segbar'), dl = el('dl', 'brok-parts');
+    var c = card(own ? 'Where My Commission Went' : 'Where the Closed GCI Went', !own ? 'Every closed ' + DEAL_YEAR + ' deal, added up. Success and referral fees are paid before the agent’s check, so they are not part of GCI.'
+      : a.n ? 'Your closed ' + DEAL_YEAR + ' deals, added up. Success and referral fees are paid before your check, so they are not part of your GCI.'
+      : 'When you close out a ' + DEAL_YEAR + ' sale, its success fee, referral fee and brokerage cut show up here.'), bar = el('div', 'segbar'), dl = el('dl', 'brok-parts'), gl = el('dl', 'brok-parts brok-gci');
     c.className += ' brok-went'; if (own && !a.n) return c;
-    inParts(bar, dl, parts, [own ? 'Total GCI Closed' : 'Closed GCI', a.gci]);
-    c.appendChild(bar); c.appendChild(dl);
+    inParts(bar, dl, parts, ['Total Check', a.gci + a.fee + a.ref]);
+    var sh = shares(parts.map(function (p) { return p[1]; })), gs = sh[0] + sh[1] + (a.none ? sh[4] : 0), x = el('div', 'is-gci'), dt = el('dt'), dd = el('dd'); // its share: the same parts of the bar
+    dt.appendChild(el('span', null, 'Total GCI Closed (After Fees)')); dd.appendChild(el('b', null, usdCents(a.gci))); dd.appendChild(el('span', 'pc', (gs || (a.gci > 0 ? '<1' : 0)) + '%'));
+    x.appendChild(dt); x.appendChild(dd); gl.appendChild(x);
+    c.appendChild(bar); c.appendChild(dl); c.appendChild(gl);
     return c;
   }
   /** A bar in parts, and under it every part with its amount and share, then their sum. A part = [name, cents, color, class of its piece of the bar]. rest: from this part on they are one piece of the bar. */
@@ -4412,7 +4426,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   function srcWent(list) {
     var rows = groupSource(list.filter(isClosedDeal).map(function (d) { return Object.assign({}, d, { gci: cents(d.gci) }); })), n = rows.length + 1;
     var look = [['s1', 'on-light'], ['s2', ''], ['goldink', 'is-dark'], ['s3', 'on-light is-cream'], ['s5', ''], ['s6', 'on-light']];
-    var c = card('Where My Commission Came From', 'Your closed ' + DEAL_YEAR + ' deals by lead source, before fees and the brokerage cut.'), bar = el('div', 'segbar'), dl = el('dl', 'brok-parts');
+    var c = card('Where My Commission Came From', 'Your closed ' + DEAL_YEAR + ' deals by lead source: your checks after success and referral fees, before the brokerage cut.'), bar = el('div', 'segbar'), dl = el('dl', 'brok-parts');
     inParts(bar, dl, rows.map(function (r, i) { var k = look[Math.min(i, 5)]; return [r.name, r.gci, k[0], k[1]]; }), ['Total GCI Closed', rows.reduce(function (s, r) { return s + r.gci; }, 0)], 5);
     var cols = n <= 5 ? n : n === 6 ? 3 : n <= 8 ? 4 : 5; dl.style.setProperty('--c', String(cols));
     [].forEach.call(dl.children, function (x, i) { if (i % cols === 0) x.classList.add('is-first'); });
@@ -4435,17 +4449,19 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     c.appendChild(dl);
     return c;
   }
-  /** Contribution by Agent: bars by brokerage cut, and beside them (below them on smaller screens) every figure that makes up the closed GCI. */
+  /** Contribution by Agent: bars by brokerage cut, and beside them (below them on smaller screens) each agent's figures: Closed GCI (the checks after the success and referral fees) = Brokerage Cut + Net
+   *  to Agent (+ No Split Yet); the success and referral fees were paid to third parties before those checks, so they are beside the GCI, not part of it. */
   function brokAgents(s) {
-    var c = card('Contribution by Agent', 'Highest brokerage cut first. Choose an agent to see their closed deals.'), g = el('div', 'srcgrid brokgrid');
+    var c = card('Contribution by Agent', 'Highest brokerage cut first. Closed GCI is after the success and referral fees: brokerage cut + net to agent. Choose an agent to see their closed deals.'), g = el('div', 'srcgrid brokgrid');
     var list = s.agents.concat([s.all]), last = list.length - 1, cutShare = shares(s.agents.map(function (r) { return r.cut; }));
     g.appendChild(hbars(s.agents.map(function (r, i) {
       return { name: r.name, value: Math.max(r.cut, 0), label: usdWhole(r.cut), tip: [usdCents(r.cut), r.name, cutShare[i] + '% of the brokerage cut', plural(r.n, 'closed deal') + ' \u00b7 ' + usdCents(r.gci) + ' GCI'] };
     })));
     var rows = list.map(function (r, i) {
-      return [i === last ? 'Total' : r.name, String(r.n), r.none ? { main: usdCents(r.gci), sub: usdCents(r.bare) + ' No Split Yet' } : usdCents(r.gci), usdCents(r.fee), usdCents(r.ref), usdCents(r.cut), usdCents(r.net)];
+      return [i === last ? 'Total' : r.name, String(r.n), usdCents(r.fee), usdCents(r.ref), r.none ? { main: usdCents(r.gci), sub: usdCents(r.bare) + ' No Split Yet' } : usdCents(r.gci), usdCents(r.cut), usdCents(r.net)];
     });
-    var t = table(['Agent', 'Closed Deals', 'Closed GCI', 'Success Fees', 'Referral Fees', 'Brokerage Cut', 'Net to Agent'], rows, [1, 2, 3, 4, 5, 6],
+    // the fees first: they were paid before the checks; then Closed GCI = Brokerage Cut + Net to Agent (+ No Split Yet), read from left to right (owner, 31 Dec 2026)
+    var t = table(['Agent', 'Closed Deals', 'Success Fees', 'Referral Fees', 'Closed GCI', 'Brokerage Cut', 'Net to Agent'], rows, [1, 2, 3, 4, 5, 6],
       function (i) { return i === last ? 'total' : null; }, { mode: 'wide', card: function (i) { return brokCard(list[i], i === last); } });
     t.className += ' brok-rt'; t.querySelector('table').className = 'mtable';
     [].forEach.call(t.querySelectorAll('tbody tr'), function (tr, i) {
@@ -4469,7 +4485,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     return c;
   }
   function brokPayees(s) {
-    var c = card('Success Fees Paid', 'Taken off the check before the brokerage cut.'); c.className += ' brok-pay';
+    var c = card('Success Fees Paid', 'Paid before the check: not part of GCI.'); c.className += ' brok-pay';
     var sh = shares(s.payees.map(function (p) { return p.amt; })), n = 0;
     var rows = s.payees.map(function (p, i) { n += p.n; return { cells: [p.name, String(p.n), usdCents(p.amt), (sh[i] || (p.amt > 0 ? '<1' : 0)) + '%'] }; });
     rows.push({ cls: 'total', cells: ['Total', String(n), usdCents(s.all.fee), s.all.fee ? '100%' : '0%'] });
@@ -4557,8 +4573,8 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     if (state.psub === 'brok' && canBrok()) { v.appendChild(viewBrok()); return v; } // PASS3-2
     if (state.psub === 'fell' && canFell()) { v.appendChild(viewFell()); return v; }
     v.appendChild(admin
-      ? sechead('Production', state.year === '2026' ? 'All 2026 sales, from the 2026 Summary tab.' : 'From the Transaction Submission Form. GCI is each agent’s check before splits, as entered on the form.')
-      : sechead('My Production', state.year === '2026' ? 'Your 2026 sales, from the 2026 Summary tab.' : 'Your deals from the Transaction Submission Form. GCI is your check before splits, as entered on the form.'));
+      ? sechead('Production', state.year === '2026' ? 'All 2026 sales, from the 2026 Summary tab.' : 'From the Transaction Submission Form. GCI is each agent’s check after success and referral fees, before the brokerage split, as entered on the form.')
+      : sechead('My Production', state.year === '2026' ? 'Your 2026 sales, from the 2026 Summary tab.' : 'Your deals from the Transaction Submission Form. GCI is your check after success and referral fees, before the brokerage split, as entered on the form.'));
     var f = el('div', 'filters');
     var seg = el('div', 'seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Year');
     ['2027', '2026'].forEach(function (y) {
@@ -6423,7 +6439,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   function hrYearsCard(a) {
     var fromDeals = hrAgents().some(function (x) { return (x.years || []).some(function (y) { return y.brokerageSource !== undefined; }); }); // the server works both amounts out: told by anybody's year, this agent may have none yet
     var c = card('Commission History', fromDeals
-      ? 'Gross Commission Total comes from the agent’s submitted deals, from 2027 on only the closed ones. Gross Commission to Brokerage and Commission After Splits come from the splits of those closed deals; for earlier years an admin enters them. An entered amount always wins.'
+      ? 'Gross Commission Total comes from the agent’s submitted deals (their checks after any success or referral fee), from 2027 on only the closed ones. Gross Commission to Brokerage and Commission After Splits come from the splits of those closed deals; for earlier years an admin enters them. An entered amount always wins.'
       : 'Gross Commission Total comes from the agent’s submitted deals (from 2027 on, only the closed ones) unless an amount is entered for that year. Gross Commission to Brokerage and Commission After Splits depend on the agent’s ICA, so an admin enters them.');
     c.id = 'hrYearsCard';
     var years = a.years || [];
@@ -6490,9 +6506,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
         if (!tags.length) return typedCell(y[k]);
         var w = el('div', 'hr-gross'); w.appendChild(typedCell(y[k]));
         tags.forEach(function (t) { w.appendChild(el('span', 'hr-tag' + t[0], t[1])); });
-        // what is missing between the three amounts of a year from closed deals: success and referral fees
-        var fee = k === 'afterSplits' && src === 'deals' && y.grossSource === 'deals' && y.brokerageSource === 'deals' && !y.dealsNoSplit && !y.dealsNoAmount ? Math.round((y.gross - y.brokerage - y.afterSplits) * 100) / 100 : 0;
-        if (fee > 0) w.appendChild(el('span', 'hr-sub hr-pend', 'After ' + usd(fee) + ' in Fees'));
+        // no "After $X in Fees" any more (owner, 31 Dec 2026): the checks are after the success and referral fees, so for a year from closed deals Gross to Brokerage + After Splits = Gross Total
         return w;
       };
       var editBtn = function () { var e = hrBtn('btn--line', 'Edit', function () { hrForm('year:' + y.year); hr.msg = null; hr.confirm = null; hrFocusLater('#hrYGross'); render(); }); e.setAttribute('aria-label', 'Edit ' + y.year); e.setAttribute('data-year', String(y.year)); if (hr.busy) e.disabled = true; return e; };
@@ -9491,7 +9505,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     var head = $('dealhead'), bar = $('dealbar'), h = el('h2', null, title);
     head.textContent = ''; $('dealbody').textContent = ''; bar.textContent = ''; bar.className = 'ds-bar'; bar.hidden = true;
     ds.view = view; ds.turn++; ds.eds = []; ds.groups = []; ds.check = null; ds.asking = null; ds.lost = false;
-    ds.tip = null; ds.again = null; ds.sure = ''; // see dsRun and dsTwice
+    ds.tip = null; ds.again = null; ds.sure = ''; // see dsRun and dsFullAsk
     $('dealsheet').classList.toggle('is-wide', view === 'edit' || view === 'close');
     if (line) head.appendChild(line);
     h.id = 'deal-h'; h.tabIndex = -1; h.setAttribute('data-focus', ''); head.appendChild(h);
@@ -9562,7 +9576,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     if (!fig.firstChild) {
       fig.appendChild(el('span', 'lab', 'GCI'));
       fig.appendChild(el('b', null, usd(d.gci || 0)));
-      fig.appendChild(el('small', null, admin ? 'The agent’s check before splits, as entered on the form.' : 'Your check before splits, as entered on the form.'));
+      fig.appendChild(el('small', null, admin ? 'The agent’s check after success and referral fees, before the brokerage split, as entered on the form.' : 'Your check after success and referral fees, before the brokerage split, as entered on the form.'));
     }
     body.appendChild(fig);
     var ct = parseDate(d.contract), ld = parseDate(d.leadDate);
@@ -9958,46 +9972,50 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   }
 
   /* PASS3-1 CLOSE OUT: start */
-  // ---- Your Check: the full commission check, what comes off it, and Net to Agent. In Close Out, and first in Edit of a closed sale ----
+  // ---- Your Check: the check after the success and referral fees (the GCI, column U), the fees that went to third parties before it, the brokerage cut and Net to Agent. In Close Out, and first in
+  // Edit of a closed sale. Owner, 31 Dec 2026: the check on the deal form is already AFTER the fees, so they are only recorded here and never come off it again, and the portal never puts an amount
+  // before the fees into the check. Total Check = the check + the fees, shown only. ----
   var DS_NOFEE = 'No Success Fee', DS_FEELEADS = ['Zillow Preferred', 'Movoto']; // these leads cost a success fee
-  var DS_TWICE = 'It looks like the fee was taken off twice.';
+  var DS_FULL = 'The check still includes the fees.'; // it still equals the whole commission while fees were entered: see dsSame
+  var DS_UPDATING = 'The portal is being updated. Reload it in a minute.'; // dealGet answered with a split form of the old model (no after: true), see dsEdit and dsCloseOut
   function dsCents(n) { return Math.round(n * 100); }
-  /** The math of Code.gs dealNet_, in whole cents: the brokerage takes its percent of what is left after the fees. */
+  /** The math of Code.gs dealNet_, the same expression, in whole cents: the check is already after the fees, so the brokerage takes its percent (in hundredths of a percent) of the check itself, and
+   *  cut + net = the check. left: the check (After Fees). total: the check + the success fee + the referral fee (Total Check), for display only; null while a fee is not known. */
   function dsNet(check, fee, referral, pct) {
-    var left = dsCents(check) - dsCents(fee) - dsCents(referral), cut = Math.round(Math.max(left, 0) * pct / 100 + 1e-7);
-    return { left: left / 100, cut: cut / 100, net: (left - cut) / 100 };
+    var u = dsCents(check), cut = Math.round(Math.max(u, 0) * Math.round(pct * 100) / 10000);
+    return { total: fee === null || referral === null ? null : (u + dsCents(fee) + dsCents(referral)) / 100, left: u / 100, cut: cut / 100, net: (u - cut) / 100 };
   }
-  /** What a payee takes from the check by the office's list (Code.gs DEAL_FEES, it comes with the deal), for this side, sale price and check: { pct, fee: in cents, where: for which price }.
-   *  pct and fee are null while the side (then side: true) or a sale price to look it up with is missing, fee also without a check. { hand: true }: the list is not for this side (both: dual agency). null:
-   *  nothing on it for this payee. */
-  function dsFeeBy(list, to, side, price, check) {
-    var t = (list || []).filter(function (x) { return x.to === to; })[0], i = t ? t.steps.length - 1 : 0, up;
+  /** The success fee by the office's list (Code.gs DEAL_FEES, it comes with the deal), for this side, sale price, check and referral fee: { pct, fee: in cents, where: for which price }. pct is what the payee
+   *  takes of the WHOLE commission, and the check is what is left after that fee and the referral fee, so the fee is worked back from them (dsFeeOf, the rule of Code.gs dealFeeBy_). pct and fee are null
+   *  while the side (then side: true) or a sale price to look it up with is missing, fee also without a check or a referral fee that can be read. { hand: true }: the list is not for this side (both:
+   *  dual agency). null: nothing on it for this payee (an entry with a step of 100% or more counts as none, as in Code.gs dealFees_). */
+  function dsFeeBy(list, to, side, price, check, referral) {
+    var t = (list || []).filter(function (x) { return x.to === to && x.steps.every(function (st) { return Math.round(st[1] * 100) < 10000; }); })[0], i = t ? t.steps.length - 1 : 0, up;
     if (!t) return null;
     if (side && t.sides.indexOf(side) < 0) return { hand: true, both: side === 'Dual Agency' };
     if (!side || (i && !(price > 0))) return { pct: null, fee: null, side: !side };
     while (i && price < t.steps[i][0]) i--;
     up = t.steps[i + 1];
-    return { pct: t.steps[i][1], fee: check === null ? null : dsPart(dsCents(check), t.steps[i][1]),
+    return { pct: t.steps[i][1], fee: check === null || referral === null ? null : dsFeeOf(dsCents(check), dsCents(referral || 0), t.steps[i][1]),
       where: t.steps.length < 2 ? 'at every sale price' : 'for a sale price of $' + dsComma(t.steps[i][0]) + (up ? ' to $' + dsComma(up[0] - 1) : ' and above') };
   }
-  function dsPart(cents, pct) { return Math.round(cents * Math.round(pct * 100) / 10000); } // as Code.gs dealFeeBy_ rounds
-  /** What is missing from the full check as a percent of it, when it is one a success fee takes: any percent on the office's list, whatever price and payee it is for there, because the wrong one may
-   *  have been taken off. 0: something else. whole, off (what is missing): in cents. */
-  function dsGone(list, whole, off) {
-    var hit = 0; (list || []).forEach(function (x) { x.steps.forEach(function (st) { if (Math.abs(dsPart(whole, st[1]) - off) <= 100) hit = st[1]; }); });
-    return hit;
-  }
+  /** The fee in cents of a payee that takes pct of the whole commission, from the check (u) and the referral fee (r) that are left of it, in cents: (u + r) x S / (10000 - S), S = pct in hundredths of a
+   *  percent. The same expression as Code.gs dealFeeBy_. null at 100% or more. */
+  function dsFeeOf(u, r, pct) { var s = Math.round(pct * 100); return s < 10000 ? Math.round((u + r) * s / (10000 - s)) : null; }
+  /** pct of an amount in cents: the fee as a percent of the WHOLE commission (see dsSame), rounded as Code.gs rounds it. */
+  function dsPart(cents, pct) { return Math.round(cents * Math.round(pct * 100) / 10000); }
   function dsUsd(n) { return (n < 0 ? '−$' : '$') + dsComma(Math.abs(n).toFixed(2)); } // always with cents
-  /** The sum like a receipt. s = { check, to, fee, referral, left, pct, cut, net }: null = not known yet, shown as a dash; a fee of 0 has no line. */
+  /** The sum like a receipt. s = { check: the check after the fees, total: it + the fees, to, fee, referral, pct, cut, net, gci: say which line is the GCI }: null = not known yet, shown as a dash; a fee
+   *  of 0 has no line. With fees: Total Check, the fees, After Fees (the check), the cut, Net to Agent; without: the check is Total Check. */
   function dsReceipt(s) {
-    var dl = el('dl', 'ds-sum');
+    var dl = el('dl', 'ds-sum'), fees = s.fee !== 0 || s.referral !== 0, gci = s.gci ? ' (GCI)' : '';
     function row(label, n, off, cls) {
-      var x = el('div', cls); x.appendChild(el('dt', null, label)); x.appendChild(el('dd', null, n === null ? '–' : dsUsd(off ? -n : n))); dl.appendChild(x);
+      var x = el('div', cls); x.appendChild(el('dt', null, label)); x.appendChild(el('dd', null, n === null || n === undefined ? '–' : dsUsd(off ? -n : n))); dl.appendChild(x);
     }
-    row(s.name || 'Total Check', s.check);
+    row('Total Check' + (fees ? '' : gci), fees ? s.total : s.check);
     if (s.fee !== 0) row('Success Fee' + (s.to ? ' (' + s.to + ')' : ''), s.fee, true);
     if (s.referral !== 0) row('Referral Fee', s.referral, true);
-    if (s.fee || s.referral) row('After Fees', s.left);
+    if (fees) row('After Fees' + gci, s.check);
     row('Brokerage Cut' + (s.pct === null ? '' : ' (' + s.pct + '%)'), s.cut, true);
     row('Net to Agent', s.net, false, 'is-net');
     return dl;
@@ -10007,45 +10025,88 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     var m = /^(\d{1,3}(?:\.\d{1,2})?|0?\.\d{1,4})\s*(%?)$/.exec(typedText(s)), n = m ? Number(m[1]) : NaN, part = n > 0 && n < 1;
     return !(n <= 100) || (part && m[2]) ? null : part ? Math.round(n * 10000) / 100 : n;
   }
-  /** What the whole check comes to: sale price x commission rate, plus the flat fee, as the fields stand now (V: what dealGet sent, for the ones that aren't on screen).
-   *  { n: in cents, rate, flat: is there one }, null while one of the three can't be read. */
+  /** The whole commission: sale price x commission rate, plus the Flat Fee + Admin Fee, as the fields stand now (V: what dealGet sent, for the ones that aren't on screen).
+   *  { n: in cents, r: price x rate alone in cents, rate, flat: is there one }, null while one of the three can't be read. */
   function dsWhole(V) {
     function at(k) { var e = dsEd(k), v = V[k] || {}, s = e ? e.get() : v.v || ''; return s || (!v.v && typedText(v.t) && (!e || s === e.start) ? '?' : ''); } // '?': the sheet has something there that is no amount
-    var price = dsPlain(at('price')), rate = /^(\d{1,2}(?:\.\d{1,4})?|\.\d{1,4})\s*%?$/.exec(at('rate')), flat = at('flatFee') ? dsPlain(at('flatFee')) : '0';
-    return price === null || !rate || flat === null ? null : { n: Math.round(dsCents(price) * Math.round(rate[1] * 10000) / 1e6) + dsCents(flat), rate: Number(rate[1]) > 0, flat: Number(flat) > 0 };
+    var fl = at('flatFee'), price = dsPlain(at('price')), rate = /^(\d{1,2}(?:\.\d{1,4})?|\.\d{1,4})\s*%?$/.exec(at('rate')), r;
+    var flat = fl === '?' ? (/\d/.test(String((V.flatFee || {}).t || '')) ? null : '0') : fl ? dsPlain(fl) : '0'; // as Code.gs dealWhole_ reads the cell: text without a digit ("N/A", "-") is no flat fee, text with digits that is no amount ("$500 + $250") can't be read
+    if (price === null || !rate || flat === null) return null;
+    r = Math.round(dsCents(price) * Math.round(rate[1] * 10000) / 1e6);
+    return { n: r + dsCents(flat), r: r, rate: Number(rate[1]) > 0, flat: Number(flat) > 0 };
   }
-  function dsLow(w, check) { return !!w && check !== null && w.n - dsCents(check) >= 100; } // $1 or more below it
-  /** That amount right under the check (e: its field) when the check is lower: the old form asked agents to take the success fee off themselves, Close Out takes it off here. It never
-   *  blocks: a check can be lower for other reasons. While somebody types it waits for a pause, so it doesn't come and go with every digit. */
-  function dsFullNote(e, V) {
-    var me = ds, i = e.main(), box = el('div', 'ds-full'), p = el('p'), b = dsBtn('btn btn--line', '', use), timer = 0, w = null, D = i.getAttribute('aria-describedby');
+  /** The fees were not taken off the check yet (owner, 31 Dec 2026, the same rule as Code.gs): the check is less than $1 away from the whole commission W1 = price x rate + flat fee, or, with a flat
+   *  fee beside a rate (an admin fee on top), from W2 = price x rate alone; W1 first. Only means something while a success or referral fee was entered. { n: that whole in cents, rate, flat: is the
+   *  flat fee in it }, null: neither (a whole of $0 is none, as in Code.gs dealWhole_). */
+  function dsSame(w, check) {
+    if (!w || check === null) return null;
+    var u = dsCents(check);
+    if (w.n > 0 && Math.abs(w.n - u) < 100) return w;
+    return w.rate && w.flat && w.r > 0 && Math.abs(w.r - u) < 100 ? { n: w.r, r: w.r, rate: true, flat: false } : null;
+  }
+  /** What the note and the question before sending say: w = dsSame's whole, fee and ref in cents, paid: a payee (not No Success Fee) is chosen, so a success fee is on its way even while it can't be
+   *  known yet (no side, no sale price). */
+  function dsFullText(w, fee, ref, paid) {
+    var f = fee > 0 || !!paid;
+    return 'This is the whole commission (' + (w.rate ? 'sale price x commission rate' + (w.flat ? ' + flat fee' : '') : 'flat fee') + ' = ' + dsUsd(w.n / 100) + '). The '
+      + (f && ref > 0 ? 'success fee and referral fee come' : f ? 'success fee comes' : 'referral fee comes') + ' off the check first, as on the deal form.';
+  }
+  /** The check after the fees, offered right under the check (e: its field) while the check still is the whole commission and fees were entered (fix(): null, or { w: dsSame's whole, fee, ref: in
+   *  cents, x: the check after the fees in cents, null: nothing to offer }). "Use $X" puts X in the box: never an amount before the fees, never more than what is in the box. It never blocks:
+   *  it may be right. While somebody types it waits for a pause, so it doesn't come and go with every digit. */
+  function dsFullNote(e, fix) {
+    var me = ds, i = e.main(), box = el('div', 'ds-full'), p = el('p'), b = dsBtn('btn btn--line', '', use), timer = 0, x = null, D = i.getAttribute('aria-describedby');
     p.id = i.id + '-w'; box.hidden = true; box.appendChild(p); box.appendChild(b); e.node.parentNode.insertBefore(box, e.node.nextSibling);
     function show(on) {
       if (box.hidden !== on || ds !== me || !document.body.contains(box)) return;
       box.hidden = !on; i.setAttribute('aria-describedby', D + (on ? ' ' + p.id : '')); floatFit($('dealsheet')); dsRun();
     }
     function use() {
-      i.value = dsComma(dsPlain((w.n / 100).toFixed(2)));
+      if (x === null) return;
+      i.value = dsComma(dsPlain((x / 100).toFixed(2)));
       ['input', 'change'].forEach(function (ev) { i.dispatchEvent(new Event(ev, { bubbles: true })); }); // from here on as if it had been typed
-      $('status-live').textContent = 'Total check: ' + dsUsd(w.n / 100);
+      $('status-live').textContent = 'Check after fees: ' + dsUsd(x / 100);
       if (COARSE_MQ && COARSE_MQ.matches) { e.node.tabIndex = -1; dsFocus(e.node, true); } else dsFocus(i, true); // the button is gone; a phone's keyboard stays away
     }
     return { box: box, btn: b, draw: function (now) {
-      var c = dsPlain(e.get()), x = dsWhole(V); clearTimeout(timer);
-      if (!dsLow(x, c)) { show(false); return; }
-      w = x; b.textContent = 'Use ' + dsUsd(w.n / 100);
-      p.textContent = (w.rate ? 'Sale price times commission rate' + (w.flat ? ' plus the flat fee' : '') : 'The flat fee') + ' is ' + dsUsd(w.n / 100) + '. If a success fee was already taken off, use the full check.';
+      var f = fix(); clearTimeout(timer);
+      if (!f) { show(false); return; }
+      x = f.x; b.hidden = x === null; b.textContent = x === null ? '' : 'Use ' + dsUsd(x / 100);
+      p.textContent = dsFullText(f.w, f.fee, f.ref, f.paid);
       if (now) show(true); else timer = setTimeout(function () { show(true); }, 600);
     } };
   }
-  /** The details of a closed sale: the whole sum, for its agent and for Ryan and Jamie; while no split is entered, the check and what to do about it. */
+  /** Edit of a deal that is not closed (only the check is on screen, no split): the note's figures when a payee is known. A sale that was reopened keeps its saved split (payee, fee, referral fee);
+   *  else the lead source, when the office's list has it for this side and sale price, with no referral fee. The rule of the fee is dsYourCheck's: the list's percent of the whole commission when
+   *  the fee is the list's own for this check, else the fee as saved. null: nothing to say. */
+  function dsOpenFix(got) {
+    var M = got.money, V = got.values, e = dsEd('gci'); if (!M || !e) return null;
+    var at = function (k) { var x = dsEd(k); return x ? x.get() : V[k] ? V[k].v || '' : ''; }, num = function (s) { var p = dsPlain(String(s)); return p === null ? null : Number(p); };
+    var check = num(e.get()), w = dsSame(dsWhole(V), check), sv = M.values || {}, sides = got.form.filter(function (x) { return x.k === 'side'; })[0].opts, side = dsHit(sides, at('side')), price = num(at('price'));
+    var to, fee = 0, ref = 0, by;
+    if (!w) return null;
+    if (sv.feeTo) { // what was saved when it was closed out
+      to = sv.feeTo === DS_NOFEE ? '' : sv.feeTo; ref = dsCents(num(sv.referral || '0') || 0); fee = to ? dsCents(num(sv.fee || '0') || 0) : 0;
+      by = to && fee ? dsFeeBy(M.fees, to, side, price, check, ref / 100) : null;
+      if (by && !by.hand && by.pct !== null && by.fee !== null && Math.abs(fee - by.fee) <= 1) fee = dsPart(w.n, by.pct);
+    } else {
+      to = dsHit((M.fees || []).map(function (x) { return x.to; }), at('source')); by = to ? dsFeeBy(M.fees, to, side, price, null, 0) : null;
+      if (!by || by.hand || by.pct === null) return null;
+      fee = dsPart(w.n, by.pct);
+    }
+    if (fee + ref <= 0) return null;
+    var x = w.n - fee - ref;
+    return { w: w, fee: fee, ref: ref, x: x > 0 && x < dsCents(check) ? x : null };
+  }
+  /** The details of a closed sale: the whole sum, from the server's money (total: the check + the fees), for its agent and for Ryan and Jamie; while no split is entered, the check and what to do
+   *  about it. A server from before 31 Dec 2026 sends no total and took the fees off the check: its net can't go on this receipt, so the check and the net as it sent them (sum: false). */
   function dsClosedFig(d, admin, can) {
-    var m = d.money, ok = typeof d.net === 'number' && d.net >= 0, show = ok && d.gci < 1e6 && (d.gci % 1 || d.net % 1) ? dsUsd : usd, fig = el('div', 'ds-fig ' + (ok && m ? 'ds-fig--sum' : 'ds-fig--two'));
-    if (ok && m) {
-      fig.appendChild(dsReceipt({ name: 'Total Check (GCI)', check: d.gci, to: m.feeTo, fee: m.fee, referral: m.referral, left: dsNet(d.gci, m.fee, m.referral, 0).left, pct: m.pct, cut: m.cut, net: m.net }));
+    var m = d.money, ok = typeof d.net === 'number' && d.net >= 0, sum = ok && !!m && typeof m.total === 'number', show = ok && d.gci < 1e6 && (d.gci % 1 || d.net % 1) ? dsUsd : usd, fig = el('div', 'ds-fig ' + (sum ? 'ds-fig--sum' : 'ds-fig--two'));
+    if (sum) {
+      fig.appendChild(dsReceipt({ gci: true, check: d.gci, total: m.total, to: m.feeTo, fee: m.fee || 0, referral: m.referral || 0, pct: m.pct, cut: m.cut, net: m.net }));
       return fig;
     }
-    [['GCI', show(d.gci || 0), (admin ? 'The agent’s' : 'Your') + ' check before any splits.'],
+    [['GCI', show(d.gci || 0), (admin ? 'The agent’s' : 'Your') + ' check after any success or referral fee, before the brokerage cut.'],
       ['Net to Agent', ok ? show(d.net) : 'Not Entered Yet', ok ? 'After fees and brokerage cut.' : can ? 'Choose Edit Transaction to enter the fees and the brokerage cut.' : '']].forEach(function (x, i) {
       var c = el('div'); c.appendChild(el('span', 'lab', x[0])); c.appendChild(el('b', i && !ok ? 'is-none' : null, x[1]));
       if (x[2]) c.appendChild(el('small', null, x[2]));
@@ -10076,8 +10137,9 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     h.id = 'ds-yc-h'; sec.setAttribute('aria-labelledby', h.id); sec.appendChild(h);
     if (!dated) sec.appendChild(el('p', 'ds-help ds-yc-note', isDemo() ? '' : 'Ryan and Jamie get an email when these figures change.'));
     y.gci = dsAdd(Object.assign({}, got.form.filter(function (x) { return x.k === 'gci'; })[0], { label: 'Total Amount of Your Check Before Any Splits',
-      help: 'The full commission check, before any success fee, referral fee or brokerage cut comes off. If you took a fee off when you submitted this deal, enter the full amount here.' }), V.gci);
-    y.gci.node.classList.add('ds-yc-check'); grid.appendChild(y.gci.node); y.full = dsFullNote(y.gci, V);
+      help: 'Your check after any success fee (Zillow Preferred, Movoto) and any referral fee to another brokerage, before the brokerage split, as on the deal form. The fees you enter here are recorded; they don’t come off this check again.' }), V.gci);
+    y.gci.node.classList.add('ds-yc-check'); grid.appendChild(y.gci.node);
+    y.full = dsFullNote(y.gci, function () { var s = y.now(); return s.full ? { w: s.full, fee: dsCents(s.fee || 0), ref: dsCents(s.referral || 0), x: s.fix, paid: !y.none() } : null; }); // y.now is there by the time it is drawn
     add('feeTo', { blank: 'Choose who the success fee goes to, or No Success Fee.' }, M.values.feeTo || M.guess);
     add('fee', { req: true, blank: 'Enter the success fee, or choose No Success Fee.' }, M.values.fee);
     add('referral', {}, M.values.referral);
@@ -10094,11 +10156,12 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     });
     y.fee.main().addEventListener('mousedown', function (e) { if (e.target.readOnly) e.preventDefault(); }); // filled in: a click doesn't make a box to type in of it (Tab still gets there)
     y.fee.node.querySelector('.ds-foot').appendChild(own); y.auto = false; y.bare = !M.values.cut && !M.values.fee; // bare: a closed sale nobody has entered a split for
+    y.whole = !!M.values.feeTo && !!M.values.cut && (M.values.feeTo === DS_NOFEE || !!M.values.fee); // every value of a split is saved (whether the portal can use it is the server's word: d.net)
     /** What the list says for the sale as the form has it now (see dsFeeBy). */
     var sides = got.form.filter(function (x) { return x.k === 'side'; })[0].opts;
     y.by = function () {
       var at = function (k) { var e = dsEd(k); return e ? e.get() : V[k] ? V[k].v || '' : ''; }, n = function (s) { var p = dsPlain(s); return p === null ? null : Number(p); };
-      return y.none() ? null : dsFeeBy(M.fees, y.to(), dsHit(sides, at('side')), n(at('price')), n(y.gci.get())); // the side however it was typed on the sheet
+      return y.none() ? null : dsFeeBy(M.fees, y.to(), dsHit(sides, at('side')), n(at('price')), n(y.gci.get()), y.referral.get() ? n(y.referral.get()) : 0); // the side however it was typed on the sheet; the referral fee counts, as it came off the check too
     };
     /** Before every sum. Another payee or side starts over: with the list's fee, or, when the list has none, with an empty box. */
     y.fill = function () {
@@ -10116,42 +10179,45 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       k = y.auto ? by.side ? 'side' : 'auto' : 'hand'; if (k !== y.st) y.fee.err(''); y.st = k; // a red line was about the box as it was before
       return by;
     };
-    /** The sum as it stands: every number, null while it can't be known, and say: the one thing that is still missing. */
+    /** The sum as it stands: every number, null while it can't be known, and say: the one thing that is still missing. full: the check still is the whole commission while fees were entered (dsSame),
+     *  fix: then the check after the fees in cents (null: nothing to offer). The fees are never taken off the check: cut and net are of the check, total = the check + the fees. */
     y.now = function () {
       var num = function (e) { var p = dsPlain(e.get()); return p === null ? null : Number(p); }, none = y.none(), to = y.to(), pct = y.cut.get();
-      var s = { check: num(y.gci), to: to, fee: none ? 0 : num(y.fee) || null, referral: y.referral.get() ? num(y.referral) : 0, left: null, pct: pct ? dsCutOf(pct) : null, cut: null, net: null };
+      var s = { check: num(y.gci), to: to, fee: none ? 0 : num(y.fee) || null, referral: y.referral.get() ? num(y.referral) : 0, total: null, left: null, pct: pct ? dsCutOf(pct) : null, cut: null, net: null };
       s.fees = (dsCents(s.fee || 0) + dsCents(s.referral || 0)) / 100;
-      s.over = s.check !== null && dsCents(s.fees) > dsCents(s.check);
-      var by = y.by(), fee = dsCents(s.fee || 0), w = s.whole = dsWhole(V), low = dsLow(w, s.check), off = low ? w.n - dsCents(s.check) - dsCents(s.referral || 0) : 0; // off: what the check is short of, less the referral fee
+      var by = y.by(), fee = dsCents(s.fee || 0), ofList = !!by && !by.hand && by.pct !== null && by.fee !== null && Math.abs(fee - by.fee) <= 1; // ofList: the fee is the list's own for this check (within a cent)
       s.by = by && by.fee && by.fee === fee ? by.pct : 0; // the fee is the one of the office's list
-      s.gone = low && fee && Math.abs(off - fee) > 100 ? dsGone(M.fees, w.n, off) : 0; // a fee that fills itself in is worked out from what is left of the check, so the two don't add up to the full one; the percent that is gone tells
-      s.twice = !s.over && s.fees > 0 && low && (s.gone > 0 || Math.abs(off - fee) <= 100); // what the check is short of is just a success fee
-      s.say = s.over ? (s.fee && s.referral ? 'The two fees add up to more than the check.' : 'The ' + (s.fee ? 'success' : 'referral') + ' fee is more than the check.')
-        : s.pct === null ? 'Choose the brokerage cut.' : s.check === null ? 'Enter the total amount of your check' + (y.gci.get() ? ' in dollars.' : '.') : !to ? 'Choose who the success fee goes to.'
+      s.whole = dsWhole(V); s.full = s.fees > 0 ? dsSame(s.whole, s.check) : null; s.fix = null;
+      if (s.full && s.referral !== null && (none || s.fee !== null)) { // after the fees: the list's percent of the whole commission when the fee is the list's (worked back from a check that still held it, it is too high), else the fee as entered
+        var x = s.full.n - (none ? 0 : ofList ? dsPart(s.full.n, by.pct) : fee) - dsCents(s.referral);
+        if (x > 0 && x < dsCents(s.check)) s.fix = x;
+      }
+      s.say = s.pct === null ? 'Choose the brokerage cut.' : s.check === null ? 'Enter the total amount of your check' + (y.gci.get() ? ' in dollars.' : '.') : !to ? 'Choose who the success fee goes to.'
+        : s.referral === null ? 'Enter the referral fee in dollars, or leave it blank.' // first: the success fee is worked out with it
         : s.fee === null ? y.auto && by && by.pct === null ? (by.side ? 'Choose the buyer or seller side.' : 'Enter the sale price.') + ' The success fee depends on it.' : !y.fee.get() ? 'Enter the success fee.' : num(y.fee) === null ? 'Enter the success fee in dollars, like 4,000.' : y.fee.def.blank // typed: "40%", or 0
-        : s.referral === null ? 'Enter the referral fee in dollars, or leave it blank.' : '';
-      if (s.twice) s.say = DS_TWICE;
-      if (to && !s.over && s.check !== null && s.fee !== null && s.referral !== null) {
-        var n = dsNet(s.check, s.fee, s.referral, s.pct || 0); s.left = n.left;
+        : '';
+      if (s.full && (s.fee !== null || !s.say)) s.say = DS_FULL; // a success fee that can't be known yet: what is missing for it is said first (the note above says the rest)
+      if (to && s.check !== null && s.fee !== null && s.referral !== null) {
+        var n = dsNet(s.check, s.fee, s.referral, s.pct || 0); s.left = n.left; s.total = n.total;
         if (s.pct !== null) { s.cut = n.cut; s.net = n.net; }
       }
       return s;
     };
     y.draw = function () {
       if (!ds || ds.check !== y) return;
-      var by = y.fill(), s = y.now(), src = dsEd('source') ? dsEd('source').get() : V.source ? V.source.v : '', lead = dsHit(DS_FEELEADS, src), share = s.fee && s.check ? Math.round(s.fee / s.check * 1000) / 10 : 0, sum = dsReceipt(s);
+      var by = y.fill(), s = y.now(), src = dsEd('source') ? dsEd('source').get() : V.source ? V.source.v : '', lead = dsHit(DS_FEELEADS, src), share = s.fee && s.total ? Math.round(s.fee / s.total * 1000) / 10 : 0, sum = dsReceipt(s); // share: of the whole commission, the check and its fees together
       y.fee.node.hidden = y.none();
-      var part = share > 0 && share <= 100 ? share + '% of the check' : '';
+      var part = share > 0 && share <= 100 ? share + '% of the total check' : '';
       y.fee.help(!by || (by.pct === null && !y.auto) ? part : by.hand ? (part ? part + '. ' : '') + (by.both ? 'With dual agency the check covers both sides, so enter this fee yourself.' : y.to() + '’s rates here are for buyer leads, so enter this fee yourself.')
-        : by.pct === null ? (by.side ? 'Choose the buyer or seller side below.' : 'Enter the sale price below.') + ' This fee depends on it.' : y.auto || s.by ? by.pct + '% of the check: ' + y.to() + '’s rate ' + by.where + '.'
+        : by.pct === null ? (by.side ? 'Choose the buyer or seller side below.' : 'Enter the sale price below.') + ' This fee depends on it.' : y.auto || s.by ? by.pct + '% of the total check: ' + y.to() + '’s rate ' + by.where + '.'
         : (part && share !== by.pct ? part + '. ' : '') + y.to() + '’s rate ' + by.where + ' is ' + by.pct + '%' + (by.fee ? ', ' + dsUsd(by.fee / 100) : '') + '.');
       own.hidden = !by || !!by.hand || !(y.auto || by.fee); own.textContent = y.auto || own.hidden ? 'Enter a Different Amount' : 'Use ' + dsUsd(by.fee / 100);
       own.classList.toggle('is-off', !y.auto && !!s.by); // typed, and the same as on the list: nothing to go back to, but the line keeps its place
       y.feeTo.help(lead && y.to() === DS_NOFEE ? 'This lead came from ' + lead + '. Choose No Success Fee only if none was taken.' : '');
       card.replaceChild(sum, card.firstChild);
-      line.textContent = s.say; line.className = 'ds-yc-say' + (s.over || s.twice ? ' is-bad' : '');
-      y.full.draw(!seen); dsRun(); if (ds.again && ds.again.sig !== dsSig(s)) dsTwiceOff(); // the figures of that question are not on screen any more
-      if (!s.over) [y.gci, y.fee, y.referral].forEach(function (e) { if ((e === y.fee && y.auto && s.fee) || /more than the check|less than the fees/.test($('df-' + e.k + '-e').textContent)) e.err(''); }); // another box fixed it, or the list filled the fee in
+      line.textContent = s.say; line.className = 'ds-yc-say' + (s.say === DS_FULL ? ' is-bad' : '');
+      y.full.draw(!seen); dsRun(); if (ds.again && ds.again.sig !== dsSig(s)) dsFullOff(); // the figures of that question are not on screen any more
+      if (y.auto && s.fee) y.fee.err(''); // the list filled the fee in
       var shape = [sum.childNodes.length, block.offsetHeight].join(); if (seen && shape !== seen) floatFit($('dealsheet')); seen = shape;
       if (said !== String(s.net)) { // read out once the typing stops; a choice draws twice (input and change), the second time nothing is new
         clearTimeout(timer);
@@ -10173,29 +10239,29 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   function dsRun() {
     var t = ds && ds.tip, y = ds && ds.check, s; if (!t || !y) return;
     s = $('dealsheet').classList.contains('is-typing') ? y.now() : null;
-    var bad = s && (s.over || s.twice), low = s && !bad && s.whole && !y.full.box.hidden && document.activeElement === y.gci.main(), net = s && !bad && !low && s.net !== null; // low: the note under the check is behind these buttons
-    t.n.textContent = !s ? t.t : low ? 'The full check would be ' + dsUsd(s.whole.n / 100) + '.' : net ? 'Net to Agent ' + dsUsd(s.net) : !bad && s.fees && s.left !== null ? 'After Fees ' + dsUsd(s.left) : s.say;
-    t.n.className = 'ds-tip' + (net || low ? ' is-net' : bad ? ' is-bad' : '');
+    var bad = s && s.say === DS_FULL, net = s && !bad && s.net !== null;
+    t.n.textContent = !s ? t.t : net ? 'Net to Agent ' + dsUsd(s.net) : !bad && s.fees && s.total !== null ? 'Total Check ' + dsUsd(s.total) : s.say;
+    t.n.className = 'ds-tip' + (net ? ' is-net' : bad ? ' is-bad' : '');
   }
   function dsSig(s) { return [s.check, s.fees, s.whole && s.whole.n].join(); }
-  /** Asked once more before it is sent, in place of the buttons: the check and its fees together are just the full amount, so the fee was probably taken off before. Never a must, and not
-   *  asked again for the same figures. go(): sends it. False: nothing to ask. */
-  function dsTwice(s, label, go) {
-    var bar = $('dealbar'), y = ds.check, box = el('div', 'ds-ask'), t = el('p', null, DS_TWICE), why; if (!s.twice || ds.sure === dsSig(s)) return false;
-    dsTwiceOff();
-    why = el('p', 'ds-why', s.gone ? 'The full check for this sale would be ' + dsUsd(s.whole.n / 100) + '. Less ' + s.gone + '%' + (s.referral ? ' and the referral fee' : '') + ', that is the amount entered here. So the check may already have ' + (s.referral ? 'both fees' : 'the fee') + ' taken off.' : 'The check and ' + (s.fee && s.referral ? 'the two fees' : 'the fee') + ' add up to ' + dsUsd(s.whole.n / 100) + ', the full check for this sale. So the check may already have ' + (s.fee && s.referral ? 'them' : 'it') + ' taken off.');
-    t.id = 'ds-twice-t'; why.id = 'ds-twice-w'; box.setAttribute('role', 'group'); box.setAttribute('aria-labelledby', t.id);
-    var look = dsBtn('btn btn--gold', 'Check the Amounts', function () { // back to the check, where the full amount is one tap away
-      dsTwiceOff(); y.full.draw(true); dsFocus(y.full.btn, true);
+  /** Asked once more before it is sent, in place of the buttons: the check still is the whole commission while fees were entered, so the fees were probably not taken off it yet (dsSame). Never a
+   *  must, and not asked again for the same figures. go(): sends it. False: nothing to ask. */
+  function dsFullAsk(s, label, go) {
+    var bar = $('dealbar'), y = ds.check, box = el('div', 'ds-ask'), t = el('p', null, DS_FULL), why; if (!s.full || ds.sure === dsSig(s)) return false;
+    dsFullOff();
+    why = el('p', 'ds-why', dsFullText(s.full, dsCents(s.fee || 0), dsCents(s.referral || 0), !y.none()) + (s.fix !== null ? ' After the fees your check is ' + dsUsd(s.fix / 100) + '.' : ''));
+    t.id = 'ds-full-t'; why.id = 'ds-full-w'; box.setAttribute('role', 'group'); box.setAttribute('aria-labelledby', t.id);
+    var look = dsBtn('btn btn--gold', 'Check the Amounts', function () { // back to the check, where the check after the fees is one tap away
+      dsFullOff(); y.full.draw(true); dsFocus(!y.full.box.hidden && !y.full.btn.hidden ? y.full.btn : y.gci.main(), true);
       try { document.querySelector('.ds-yc').scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' }); } catch (e) {}
     });
     look.setAttribute('aria-describedby', t.id + ' ' + why.id);
-    [t, why, look, dsBtn('btn btn--line', label, function () { ds.sure = dsSig(s); dsTwiceOff(); go(); })].forEach(function (n) { box.appendChild(n); });
+    [t, why, look, dsBtn('btn btn--line', label, function () { ds.sure = dsSig(s); dsFullOff(); go(); })].forEach(function (n) { box.appendChild(n); });
     ds.again = { box: box, sig: dsSig(s) }; bar.appendChild(box); bar.classList.add('is-asking');
     floatFit($('dealsheet')); dsFocus(look);
     return true;
   }
-  function dsTwiceOff() {
+  function dsFullOff() {
     var q = ds.again; ds.again = null;
     if (q && q.box.parentNode) { q.box.parentNode.removeChild(q.box); $('dealbar').classList.remove('is-asking'); floatFit($('dealsheet')); }
   }
@@ -10204,14 +10270,16 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     var y = ds.check, v = {}, moved = false, bad = {}, s; if (!y) return;
     y.four.forEach(function (e) { v[e.k] = e.get(); if (v[e.k] !== e.start && !(e === y.fee && y.auto && y.bare)) moved = true; }); // the portal's own fee is not an entry while there is no split
     s = y.now();
+    // Edit of a closed sale that says Not Entered Yet although every value of its split is saved (its Total Check is the check itself: saved before 31 Dec 2026, or typed so on the Deal Status
+    // tab; see Code.gs dealMoney_): Your Check as it stands on screen is the entry, so Save Changes saves it again with this check instead of "Nothing to save yet."
+    if (!moved && ds.view === 'edit' && y.whole && typeof (ds.d || {}).net !== 'number' && s.check !== null) moved = true;
     if (moved || ds.view === 'close') {
-      var wait = y.auto && !v.fee, b = out.bad || {}; // wait: nothing to fill the fee in from. When the side, the price or the check has its own mistake, that one says it
+      var wait = y.auto && !v.fee, b = out.bad || {}; // wait: nothing to fill the fee in from. When the side, the price, the check or the referral fee has its own mistake, that one says it
       y.four.forEach(function (e) { var m = e === y.fee && (y.none() || wait) ? '' : dsCheck(e); if (m) bad[e.k] = m; });
       if (!bad.feeTo && v.feeTo.length < 2) bad.feeTo = 'Use 2 to 80 characters.';
-      if (wait) { if (!b.side && !b.price && !b.gci) bad.fee = y.by().side ? 'Choose the buyer or seller side first. This fee depends on it.' : 'Enter the sale price and the check first. This fee depends on them.'; } else if (!bad.fee && s.fee === null) bad.fee = y.fee.def.blank;
-      if (!bad.fee && !bad.referral && s.over) bad[s.referral ? 'referral' : 'fee'] = s.fee && s.referral ? 'The two fees add up to more than the check.' : 'This is more than the check.';
-      out.money = v; if (moved) out.n++;
-    } else if (s.over && out.set.hasOwnProperty('gci')) bad.gci = 'This is less than the fees on this sale (' + dsUsd(s.fees) + ').';
+      if (wait) { if (!b.side && !b.price && !b.gci && !bad.referral) bad.fee = y.by().side ? 'Choose the buyer or seller side first. This fee depends on it.' : 'Enter the sale price and the check first. This fee depends on them.'; } else if (!bad.fee && s.fee === null) bad.fee = y.fee.def.blank;
+      out.money = v; if (moved) out.n++; // the fees are not part of the check, so either may be larger than it (owner, 31 Dec 2026)
+    }
     Object.keys(bad).forEach(function (k) { out.bad = out.bad || {}; out.bad[k] = bad[k]; });
   }
   /* PASS3-1 CLOSE OUT: end */
@@ -10222,14 +10290,16 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     dsBlank('edit', 'Edit Transaction', dsPlace(ds.d));
     dsBar({ go: 'Save Changes', cls: 'btn--gold', out: 'Cancel', send: dsSave });
     dsLoad(function (got) {
-      var f = dsForm(dsSave), split = got.status === 'Closed' && got.money; // a closed sale starts with Your Check
+      var split = got.status === 'Closed' && got.money; // a closed sale starts with Your Check
+      if (split && got.money.after !== true) { dsStop(DS_UPDATING, 'Try Again', function () { dsEdit(at); }); return; } // a server of the old model would take the fees off the check again
+      var f = dsForm(dsSave);
       if (split) dsYourCheck(f, got);
       dsGroups(!split ? got.form : got.form.filter(function (x) { return x.k !== 'gci'; }).map(function (x) { return x.k === 'close' ? Object.assign({}, x, { label: 'Actual Closing Date' }) : x; })).forEach(function (g, i) {
         var box = el('div', 'ds-group'), h = el('h3', null, g.name); h.id = 'ds-g' + i;
         box.appendChild(h); box.appendChild(dsFields(g.list, got.values, h.id)); f.appendChild(box);
       });
-      if (!split && dsEd('gci')) {
-        var full = dsFullNote(dsEd('gci'), got.values); full.draw(true);
+      if (!split && dsEd('gci')) { // not closed: the check still the whole commission while a payee is known (dsOpenFix); no question before saving, the note is enough
+        var full = dsFullNote(dsEd('gci'), function () { return dsOpenFix(got); }); full.draw(true);
         ['input', 'change'].forEach(function (ev) { f.addEventListener(ev, function () { full.draw(); }); });
       }
       if (at && dsEd(at)) dsFocus(dsEd(at).main());
@@ -10245,8 +10315,8 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       if (was.money && !c.money && ds.check) { c.money = {}; c.n++; ds.check.four.forEach(function (e) { c.money[e.k] = e.get(); }); }
     });
     if (!c.n) { dsMsg('Nothing to save yet.', true); return; }
-    if (ds.check && (c.money || ['gci', 'price', 'rate', 'flatFee'].some(function (k) { return c.set.hasOwnProperty(k); })) && dsTwice(ds.check.now(), 'Save Anyway', dsSave)) return;
-    var ask = { action: 'dealSave', id: ds.id, rev: ds.got.rev, set: c.set }; if (c.money) ask.money = c.money;
+    if (ds.check && (c.money || ['gci', 'price', 'rate', 'flatFee', 'side'].some(function (k) { return c.set.hasOwnProperty(k); })) && dsFullAsk(ds.check.now(), 'Save Anyway', dsSave)) return;
+    var ask = { action: 'dealSave', id: ds.id, rev: ds.got.rev, set: c.set, after: true }; if (c.money) ask.money = c.money; // after: this page keeps the check after the fees (the server refuses a check or a split from a page without it)
     var id = ds.id, y = ds.got.status === 'Closed' ? +String(c.set.close || '').slice(0, 4) : 0; // y: the year of a closed sale that gets another closing date
     var off = function (res) { return res.left && !(isHr() && dealById(id)); }; // Jamie and Ryan keep a closed sale from before 2027, on the other card
     dsSend({
@@ -10271,6 +10341,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     dsLoad(function (got) {
       if (got.status === 'Closed') { dsStop('This sale is already closed out.'); return; }
       if (!got.money) { dsStop('The portal needs its latest update before deals can be changed here.', 'Try Again', dsCloseOut); return; }
+      if (got.money.after !== true) { dsStop(DS_UPDATING, 'Try Again', dsCloseOut); return; } // a server of the old model would take the fees off the check again
       var f = dsForm(), V = got.values;
       f.appendChild(el('p', 'ds-intro', 'Check everything you submitted. Fix anything that changed, then submit.'));
       dsYourCheck(f, got, true);
@@ -10299,16 +10370,18 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     var tried = ds.lost, sum = ds.check.now(); // tried: an earlier try got no answer, so "already closed" is then that try, not someone else
     dsMsg('');
     if (c.bad) { dsMark(c.bad); return; }
-    if (dsTwice(sum, 'Submit Anyway', dsSubmit)) return;
+    if (dsFullAsk(sum, 'Submit Anyway', dsSubmit)) return;
     delete c.set.closedOn;
     dsSend({
-      ask: { action: 'dealClose', id: ds.id, rev: ds.got.rev, set: c.set, closedOn: on, money: c.money }, btn: ds.go, busy: 'Submitting…',
+      ask: { action: 'dealClose', id: ds.id, rev: ds.got.rev, set: c.set, closedOn: on, money: c.money, after: true }, btn: ds.go, busy: 'Submitting…', // after: see dsSave
       said: function (res) { return 'Sale Closed Out. ' + mail(res); },
       held: function (res) { var z = res.deal || res.saved; return !z || (+parseDate(z.closedOn || z.close) === +isoDay(on) && dsCents(z.gci) === dsCents(sum.check) && typeof z.net === 'number' && dsCents(z.net) === dsCents(sum.net)); },
       ok: function (res) { // from the answer (saved: closed before this try, and no longer in this list), or from what was sent when the deal left the list
-        var x = res.deal || res.saved || { address: c.set.address || ds.d.address, town: c.set.town || ds.d.town, close: '', gci: sum.check, net: sum.net };
-        dsDone('Sale Closed Out', [['Address', dsPlace(x), true], ['Closing Date', fmtDate(parseDate(x.closedOn || x.close) || (res.deal || res.saved ? null : isoDay(on))), true], ['Total Check', dsUsd(x.gci || 0), true, '', 'is-sum'],
-          ['Net to Agent', typeof x.net === 'number' ? dsUsd(x.net) : 'Not Entered Yet', true, '', 'is-net']], mail(res) + (res.left ? ' This deal is no longer in the 2027 list.' : ''));
+        var x = res.deal || res.saved || { address: c.set.address || ds.d.address, town: c.set.town || ds.d.town, close: '', gci: sum.check, net: sum.net, money: { total: sum.total } };
+        var tot = x.money && typeof x.money.total === 'number' ? x.money.total : null, g = dsUsd(x.gci || 0); // the check is after the fees: with fees, Total Check and After Fees as on the receipt
+        dsDone('Sale Closed Out', [['Address', dsPlace(x), true], ['Closing Date', fmtDate(parseDate(x.closedOn || x.close) || (res.deal || res.saved ? null : isoDay(on))), true]]
+          .concat(tot === null ? [['GCI', g, true, '', 'is-sum']] : dsCents(tot) === dsCents(x.gci || 0) ? [['Total Check (GCI)', g, true, '', 'is-sum']] : [['Total Check', dsUsd(tot), true], ['After Fees (GCI)', g, true, '', 'is-sum']],
+            [['Net to Agent', typeof x.net === 'number' ? dsUsd(x.net) : 'Not Entered Yet', true, '', 'is-net']]), mail(res) + (res.left ? ' This deal is no longer in the 2027 list.' : ''));
       },
       no: dsRefused
     });
@@ -10396,7 +10469,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
    *  iframe, where the buttons can be far below the X). go: what Discard Changes does. */
   function dsAsk(go, top) {
     var bar = $('dealbar'), body = $('dealbody'), q = ds.asking;
-    dsTwiceOff(); // one question at a time
+    dsFullOff(); // one question at a time
     if (!q) {
       q = ds.asking = { back: document.activeElement, box: el('div', 'ds-ask') };
       var t = el('p', null, 'Leave Without Saving?'); t.id = 'ds-ask-t';
