@@ -15,8 +15,8 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
-<meta name="pl-build" content="20261231-2242-33f7ec73">
-<script>window.PL_BUILD="20261231-2242-33f7ec73";</script>
+<meta name="pl-build" content="20270101-0528-52921260">
+<script>window.PL_BUILD="20270101-0528-52921260";</script>
 <meta name="robots" content="noindex, nofollow">
 <script>
 /* run mode, set on <html> before the first paint (app shell, spec 01):
@@ -2720,6 +2720,283 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 @media (pointer:coarse){.hr-contact a{display:inline-block;padding:12px 0;margin:-12px 0}}
 .hr-by{margin:0;color:#a8a294;font-size:13px;line-height:1.45}
 /* PASS4-2 PROFILE AND CELEBRATIONS: end */
+/* SCORECARD: start */
+/* Eleven sections: the one login that also has the Scorecard (.tabs.many11, set in buildTabs). Measured in Chrome with the eleven real
+   labels at every width from 900 to 2576px (page\tabs11.js): one line from 1140px, where the room beside a word (--tp) and the letter
+   spacing (--tl) step down as the window narrows and "Preferred " goes below 1530px; two even rows of six and five from 900 to 1139px.
+   Type never under 11px, never less than 12px between two words, nothing past the header's column.
+   Below 900px the menu is the panel of big buttons: eleven stand in three columns from 600px (rows of 3, 3, 3, 2). */
+@media (min-width:900px){.tabs.many11{--tp:14px;--tl:.14em}}
+@media (min-width:900px) and (max-width:1639px){.tabs.many11{--tp:12px;--tl:.1em}}
+@media (min-width:900px) and (max-width:1529px){.tabs.many11{--tp:10px;--tl:.08em}.tabs.many11 .tl-x{display:none}}
+@media (min-width:900px) and (max-width:1379px){.tabs.many11{--tp:8px;--tl:.05em}.tabs.many11 button{font-size:11px}}
+@media (min-width:900px) and (max-width:1249px){.tabs.many11{--tp:6px;--tl:.03em}}
+@media (min-width:900px) and (max-width:1179px){.tabs.many11{--tp:5px;--tl:.02em}}
+@media (min-width:900px) and (max-width:1139px){.tabs.many11{--tp:10px;--tl:.08em;display:grid;grid-template-columns:repeat(6,max-content);justify-content:space-between;justify-items:start}}
+@media (min-width:600px) and (max-width:899px){.tabs.many9.many10.many11{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Portal Sections with eleven cards (that login, with My Profile): 2 + 3 + 3 + 3, and 4 + 4 + 3 on wide screens, so no row has a hole.
+   From 900 to 1100px they stand two by two and the eleventh spans the row, as every odd count does there. */
+@media (min-width:1101px){
+  .launch button:first-child:nth-last-child(11),.launch button:first-child:nth-last-child(11) ~ button:nth-child(2){grid-column:span 6}
+}
+@media (min-width:1640px){
+  .launch button:first-child:nth-last-child(11),.launch button:first-child:nth-last-child(11) ~ button:nth-child(-n+8){grid-column:span 3}
+}
+
+/* ---- the section ---- */
+/* the heading: the title with Print on one line, the week picker with the time of the last update on the next */
+.scd-head{margin-bottom:22px}
+.scd-headtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin-bottom:14px}
+.scd-headtop .sechead{margin:0}
+.scd h2:focus{outline:none}
+.scd-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+.scd-weeks{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.scd-weeks .btn{min-height:40px}
+.scd-step{padding-left:12px;padding-right:12px}
+.scd-prev .ic svg{transform:rotate(90deg)}
+.scd-next .ic svg{transform:rotate(-90deg)}
+.scd-pick{min-width:0;max-width:100%;font-weight:700;text-overflow:ellipsis}
+.scd-now[aria-pressed="true"]{background:var(--black);border-color:var(--black);color:#fff}
+.scd-stamp{display:flex;flex-wrap:wrap;gap:2px 10px;margin:0 0 0 auto;font-size:13.5px;color:var(--ink2)}
+.scd-upd{font-weight:700;color:var(--goldink)}
+.scd-same{margin:-8px 0 18px;font-size:14.5px;color:var(--ink2)}
+.scd-banner .btn{background:#fff}
+@media (max-width:699px){
+  .scd-headtop{margin-bottom:12px}
+  .scd-print{width:100%}
+  .scd-weeks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .scd-pick{grid-column:1 / -1;width:100%;order:-1}
+  .scd-weeks .btn{padding-left:6px;padding-right:6px;min-height:44px}
+  .scd-stamp{margin-left:0}
+}
+
+/* a card in place of the numbers (choose a password, no numbers yet, could not load): the heading and the card in the middle, as wide as
+   their sentences, with two lines on what the section shows, so a wide screen is not one short line across */
+.scd.scd-narrow{max-width:680px;margin-left:auto;margin-right:auto}
+.scd-about{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.scd-about p{margin:0 0 6px;font-size:13.5px;line-height:1.5;color:var(--ink2);text-wrap:pretty}
+.scd-about p:last-child{margin-bottom:0}
+
+/* the three headline figures: this week large, the comparison beside it, so a wide tile has no empty half */
+.scd-tiles{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:var(--gap);margin-bottom:var(--gap)}
+.scd-tile{position:relative;padding:20px 24px 22px}
+.scd-tiles .scd-tile .lab{min-height:0}
+.scd-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:10px 24px;margin-top:12px}
+.scd-tile .val{margin-top:0;font-size:clamp(42px,3.6vw,58px);line-height:1}
+.scd-tile.hero .val{margin-top:0;font-size:clamp(48px,4.2vw,66px)}
+.scd-tile .sub{margin-top:6px}
+.scd-fig2{padding-left:24px;border-left:1px solid var(--line2)}
+.scd-tile.hero .scd-fig2{border-left-color:rgba(255,255,255,.2)}
+.scd-v2{font-size:clamp(24px,2vw,30px);font-weight:900;line-height:1.1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.scd-confirm{position:absolute;top:14px;right:16px;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 12px 4px 9px;border:1px solid #EBCB9C;border-radius:999px;background:#FBEEDD;color:#8A4B12;font:700 13px/1.2 var(--font);cursor:pointer}
+.scd-confirm:hover,.scd-confirm:focus-visible{background:#F6E5CB;outline:none;border-color:#8A4B12}
+@media (pointer:coarse){.scd-confirm{min-height:44px}}
+@media (max-width:1199px){.scd-pair{grid-template-columns:auto minmax(0,1fr)}.scd-tile{padding-left:20px;padding-right:20px}.scd-fig2{padding-left:20px}}
+@media (max-width:899px){.scd-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.scd-tile.hero{grid-column:1 / -1}}
+@media (max-width:699px){.scd-tiles{grid-template-columns:minmax(0,1fr)}.scd-tile{padding:16px 18px 18px}}
+
+/* This Week's Focus: the first line as the headline, the further points under it, side by side where there is room */
+.scd-focus{border-top:3px solid var(--gold)}
+.scd-focus .cardhead,.scd-box .cardhead{min-height:0;margin-bottom:10px}
+.scd-focus .textlink,.scd-box .textlink{padding:6px 0;min-height:32px}
+@media (pointer:coarse){.scd-focus .textlink,.scd-box .textlink{min-height:44px}}
+.scd-lead{margin:0;max-width:44em;font:600 clamp(20px,1.6vw,24px)/1.3 var(--display);text-wrap:balance}
+.scd-focus-rest{margin-top:14px;max-width:62em}
+.scd-focus-rest p{margin:0 0 10px;font-size:15px;line-height:1.55;color:var(--ink3);text-wrap:pretty;break-inside:avoid}
+.scd-focus-rest p:last-child{margin-bottom:0}
+.scd-by{margin:14px 0 0;font-size:12.5px;color:var(--ink2)}
+@media (min-width:1000px){.scd-focus-rest.is-cols{max-width:none;column-count:2;column-gap:48px}}
+.scd-focus-rest.is-one p{break-inside:auto}
+
+/* the scoreboard */
+.scd-boardcard .cap{margin-bottom:16px}
+.scd-board .tablewrap{max-height:none}
+/* every figure is a number over one or two small lines, centered under its heading as on the weekly sheet; the columns keep fixed shares */
+.scd-board table{table-layout:fixed}
+.scd-board th,.scd-board td{padding:11px 6px}
+.scd-board th{white-space:normal;vertical-align:bottom;letter-spacing:.09em}
+.scd-board th.num,.scd-board td.num{text-align:center}
+.scd-board th:nth-child(1){width:12.5%}.scd-board th:nth-child(2){width:7.5%}.scd-board th:nth-child(3){width:9.5%}.scd-board th:nth-child(4){width:9%}
+.scd-board th:nth-child(5),.scd-board th:nth-child(6),.scd-board th:nth-child(9){width:7.5%}.scd-board th:nth-child(8){width:7%}
+.scd-board th:nth-child(7),.scd-board th:nth-child(10),.scd-board th:nth-child(11),.scd-board th:nth-child(12){width:8%}
+.scd-board th:first-child,.scd-board td:first-child{padding-left:16px}
+.scd-board th:last-child,.scd-board td:last-child{padding-right:16px}
+.scd-board td{vertical-align:middle}
+.scd-name{font-weight:700;white-space:nowrap}
+.scd-m{font-size:18px;font-weight:900;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scd-board td .when,.scd-pcard dd .when{font-size:12px;line-height:1.35;font-weight:400;margin-top:1px;white-space:nowrap}
+.scd-board th.scd-em{background:var(--black);color:#fff}
+.scd-board td.scd-em,.scd-board tbody tr:hover td.scd-em{background:var(--tint);box-shadow:inset 1px 0 0 #eadfc6,inset -1px 0 0 #eadfc6}
+.scd-board tr.total td.scd-em,.scd-board tbody tr.total:hover td.scd-em{background:var(--cream)}
+.scd-board td.scd-em .scd-m{font-size:23px}
+.scd-mark{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;line-height:1.35;color:var(--ink2);white-space:nowrap}
+.scd-mark.is-low{color:#8A4B12}
+.scd-mark-i{display:inline-flex;flex:none}
+.scd-mark-i svg{width:13px;height:13px;stroke-width:2.2}
+@media (max-width:1439px){.scd-board td .when{white-space:normal}.scd-board .scd-name{white-space:normal}.scd-board th,.scd-board td{padding-left:4px;padding-right:4px}.scd-board th:first-child,.scd-board td:first-child{padding-left:14px}}
+.scd-foot{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5;color:var(--ink2);text-wrap:pretty}
+.scd-boardcard .scd-foot{border-top:0;padding-top:0}
+/* below 1200px: one card per person, the figures in two to six columns */
+.scd-board .rt-cards{grid-template-columns:minmax(0,1fr)}
+.scd-pcard dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.scd-pcard dd .scd-m{font-size:19px}
+/* the emphasized figure: a tinted field around it, drawn as a shadow so it takes no room and nothing is pushed out of the card */
+.scd-pcard dl > .scd-em{border-radius:2px;background:var(--tint);box-shadow:0 0 0 6px var(--tint),0 0 0 7px #eadfc6}
+.scd-pcard.is-total dl > .scd-em{background:var(--cream);box-shadow:0 0 0 6px var(--cream),0 0 0 7px #eadfc6}
+@media (min-width:560px){.scd-pcard dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:700px){.scd-pcard dl{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:900px){.scd-pcard dl{grid-template-columns:repeat(6,minmax(0,1fr))}}
+/* a label of two lines never pushes its number out of line with the others of the row (subgrid, as on the page's own tiles) */
+@supports (grid-template-rows:subgrid){
+  .scd-pcard dl > div,.scd-wcard dl > div{display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);grid-row:span 2;row-gap:0;align-content:start}
+  .scd-pcard dt,.scd-wcard dt{align-self:end}
+}
+
+/* day by day: a time sheet per person (the days across, the figures down, the week at the end); two side by side on a wide screen */
+.scd-dgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px var(--gap)}
+@media (min-width:1560px){.scd-dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.scd-day.is-span{grid-column:1 / -1}}
+/* somebody with nothing on any day of the week: the name and one calm line, side by side with the others like them, under the time sheets */
+.scd-idle{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px var(--gap)}
+.scd-dgrid + .scd-idle{margin-top:20px}
+.scd-idle .scd-day.is-idle{padding:12px 14px 13px;border:1px solid var(--line);border-radius:var(--r)}
+.scd-day.is-idle .scd-h3{min-height:0;margin:0 0 2px;font-size:16px}
+.scd-calm{margin:0;font-size:14px;line-height:1.45;color:var(--ink2)}
+.scd-h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-height:24px;margin:0 0 10px;font:600 17px/1.25 var(--display)}
+.scd-h3note{font:700 10.5px/1.4 var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.scd-h3--gap{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.scd-dt{table-layout:fixed;font-size:13.5px}
+.scd-dt th,.scd-dt td{padding:8px 8px;vertical-align:middle;white-space:nowrap}
+.scd-dt thead th{line-height:1.25;letter-spacing:.1em}
+.scd-dt .scd-dc0,.scd-dt .scd-rl{width:128px;padding-left:14px;text-align:left}
+.scd-dt tbody th.scd-rl{position:static;background:#fff;border-bottom:1px solid var(--line);font:400 13.5px/1.4 var(--font);letter-spacing:0;text-transform:none;color:var(--ink2)}
+.scd-dt tr.scd-r-main th.scd-rl,.scd-dt tr.scd-r-main td{font-weight:700;color:var(--ink)}
+.scd-dw,.scd-dd{display:block}
+.scd-dd{font-weight:600;letter-spacing:.04em;color:var(--ink2)}
+.scd-dt .is-none{color:#8a857b}
+.scd-dt .scd-wk,.scd-dt tr.scd-r-main td.scd-wk{width:11.5%;padding-right:14px;background:var(--tint);font-weight:900;color:var(--ink)}
+.scd-dt thead .scd-wk{background:#F0EADC}
+.scd-dt tbody tr:last-child th,.scd-dt tbody tr:last-child td{border-bottom:0}
+.scd-miss{font-weight:700;color:#8A4B12}
+.scd-dlist{display:none;list-style:none;margin:0;padding:0}
+.scd-dlist li{padding:10px 0;border-top:1px solid var(--line)}
+.scd-dlist li:first-child{border-top:0;padding-top:2px}
+.scd-dlist li:last-child{padding-bottom:0}
+.scd-dl-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.scd-dl-h{font-weight:700;font-variant-numeric:tabular-nums}
+.scd-dlist li.is-none,.scd-dlist li.is-none .scd-dl-h{color:var(--ink2);font-weight:400}
+.scd-dlist li.is-week{margin-top:2px;padding:10px 12px;border:1px solid #eadfc6;border-radius:var(--r);background:var(--tint)}
+.scd-dl-io,.scd-dl-n{margin:3px 0 0;font-size:13.5px;line-height:1.45}
+.scd-dl-io{color:var(--ink2);display:flex;flex-wrap:wrap;gap:2px 12px}
+@media (max-width:1023px){.scd-dt th,.scd-dt td{padding:8px 5px}.scd-dt .scd-dc0,.scd-dt .scd-rl{width:112px;padding-left:12px}.scd-dt .scd-wk{padding-right:10px}}
+@media (max-width:759px){.scd-day .mwrap{display:none}.scd-dlist{display:block}.scd-day + .scd-day{padding-top:18px;border-top:1px solid var(--line2)}.scd-dgrid{gap:18px}}
+
+/* the lists: one card each, below each other */
+.scd-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);margin-bottom:var(--gap)}
+.scd-cols > .card{margin-bottom:0}
+.scd-list{list-style:none;margin:0;padding:0}
+.scd-item{padding:14px 0;border-top:1px solid var(--line)}
+.scd-item:first-child{border-top:0}
+.scd-item:last-child{padding-bottom:2px}
+/* From 760px (an iPad held upright) the items of a list sit side by side and every row is full: the items of a row share its width. The page tells each item
+   how many stand in its row (--n2 from 760px, --n3 from 1400px, --n4 from 1900px), so five items make 3 + 2 and ten make 4 + 3 + 3 */
+@media (min-width:760px){
+.scd-cols .scd-even{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.scd-cols .scd-even > li{flex:1 1 calc(100% / var(--n2,2) - 12px);min-width:0;padding:14px 16px 16px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.scd-cols .scd-even > li.is-quiet{background:var(--page)}
+/* while a form is open in one item, that item takes the whole row (no empty room beside a narrow form) and its neighbors keep their own height */
+.scd-cols .scd-even.scd-open{align-items:flex-start}
+.scd-cols .scd-even > li.is-open{flex-basis:100%}
+}
+/* the fields of a form in a list stand in three columns from 1100px (the page is 1600px wide at most): each choice and each date takes one
+   column, a long text (the note, the status line) the whole row */
+@media (min-width:1100px){.scd-cols .scd-form .fields{grid-template-columns:repeat(3,minmax(0,1fr))}.scd-cols .scd-form .field.wide{grid-column:auto}.scd-cols .scd-form .field.scd-long{grid-column:1 / -1}}
+@media (min-width:1400px){.scd-cols .scd-even > li{flex-basis:calc(100% / var(--n3,3) - 12px)}}
+@media (min-width:1900px){.scd-cols .scd-even > li{flex-basis:calc(100% / var(--n4,4) - 12px)}}
+.scd-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:6px 12px}
+.scd-ttl{flex:1 1 180px;min-width:0}
+.scd-top > .scd-up{flex:0 0 auto}
+.scd-ttl b{display:block;font-size:15.5px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.scd-sub{display:block;font-size:13.5px;line-height:1.45;color:var(--ink2);overflow-wrap:anywhere}
+.scd-fact{margin:6px 0 0;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.scd-fl{margin-right:8px;font:700 10.5px/1.5 var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+.scd-fact .st{margin-right:8px}
+.scd-hint{margin:8px 0 0;font-size:13.5px;font-weight:700;color:#8A4B12}
+.scd-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.scd-q{margin-right:4px;font-size:14px;font-weight:700}
+@media (pointer:fine){.scd-sm{min-height:34px;padding:5px 12px}}
+.scd-add{margin-top:14px}
+.scd-none{padding:12px 0 2px}
+.scd-chip{flex:none}
+.scd-chip.is-warm{color:#8A4B12;background:#FBEEDD;border-color:#EBCB9C}
+.scd-st-lost{background:#EFEDE8;border-color:#DDD8CC;color:var(--ink2)}
+/* On the Calendar: the time on the left, who and where beside it */
+.scd-cal .scd-item{display:grid;grid-template-columns:minmax(104px,min(36%,190px)) minmax(0,1fr);gap:4px 16px;align-items:start;padding:12px 0}
+.scd-when{font-size:14.5px;font-weight:700;line-height:1.35;font-variant-numeric:tabular-nums}
+.scd-cal .scd-fact{margin-top:3px}
+/* Set This Week: who set how many in one line, then the bookings; the line for a week whose count is final; Not Counted: tests and the owner's own entries last and muted */
+.scd-tally{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:14px 0 0;font-size:14px;line-height:1.5}
+.scd-tally .scd-fl{margin-right:0}
+.scd-tally-t{flex:1 1 220px;min-width:0;font-weight:700}
+.scd-frozen{margin:12px 0 0;font-size:13px;line-height:1.45;color:var(--ink2);text-wrap:pretty}
+.scd-item.is-quiet{color:var(--ink2)}
+.scd-item.is-quiet .scd-ttl b{font-weight:400}
+.scd-qmsg{margin:8px 0 0}
+
+/* week by week: six small column charts (gold = the other weeks, black = the week on screen) over the table that holds every value */
+.scd-histhead{margin-bottom:0}
+.scd-hist .cap{margin-bottom:16px}
+.scd-histlab{display:none;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--ink2)}
+.scd-trends{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap);margin-bottom:20px}
+.scd-trend{padding:14px 16px 12px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.scd-tv{margin-top:6px;font-size:24px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+.scd-bars{display:flex;align-items:flex-end;gap:4px;height:64px;margin-top:10px;border-bottom:1px solid var(--base)}
+.scd-bars i{flex:1 1 0;min-width:0;min-height:2px;border-radius:4px 4px 0 0;background:var(--s1)}
+.scd-bars i.is-on{background:var(--s2)}
+.scd-bars i.is-na{background:var(--base);border-radius:0}
+.scd-axis{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:12px;color:var(--ink2)}
+@media print{.scd-bars i,.scd-chip,.scd-confirm{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.scd-histtable th{white-space:normal;vertical-align:bottom}
+.scd-histtable th,.scd-histtable td{padding:9px 12px}
+.scd-histtable tr.scd-cur td,.scd-histtable tbody tr.scd-cur:hover td{background:var(--tint);font-weight:700}
+.scd-curtag{display:inline-block;margin-left:8px;padding:3px 6px;border-radius:4px;background:var(--cream);color:var(--goldink);font:700 10px/1 var(--label);letter-spacing:.1em;text-transform:uppercase;vertical-align:1px}
+.scd-wcard dl{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scd-wcard.scd-cur{background:var(--tint)}
+@media (max-width:1199px){.scd-trends{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:899px){.scd-histtable th,.scd-histtable td{padding:9px 7px}.scd-histtable th{letter-spacing:.05em}.scd-curtag{display:none}}
+@media (max-width:699px){.scd-seg{display:none}.scd-histlab{display:flex}.scd-trends{grid-template-columns:repeat(2,minmax(0,1fr))}.scd-trend{padding:12px 12px 10px}}
+
+/* the three standing boxes and the rules */
+/* one below the other on a phone; two side by side on a tablet, where an odd one out takes the whole row; all in one row from 960px */
+.scd-boxes{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);margin-bottom:var(--gap)}
+@media (min-width:640px) and (max-width:959px){.scd-boxes{grid-template-columns:repeat(2,minmax(0,1fr))}.scd-boxes > .scd-box:last-child:nth-child(odd){grid-column:1 / -1}}
+@media (min-width:960px){.scd-boxes{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}}
+.scd-box{margin-bottom:0;background:var(--tint);border-color:#eadfc6}
+.scd-box .cardhead{align-items:flex-start;flex-wrap:nowrap}
+.scd-box .cardhead h2{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.scd-box .cardhead .textlink{flex:none}
+.scd-points{margin:0;padding:0 0 0 18px;font-size:14.5px;line-height:1.5}
+.scd-points li{margin:0 0 6px;text-wrap:pretty}
+.scd-points li:last-child{margin-bottom:0}
+.scd-points li::marker{color:var(--goldink)}
+.scd-rules{margin-top:24px;padding-top:18px;border-top:1px solid var(--line2);columns:3 320px;column-gap:40px}
+.scd-rules h3{margin:0 0 10px;column-span:all}
+.scd-rules p{margin:0 0 8px;font-size:13px;line-height:1.5;color:var(--ink2);break-inside:avoid}
+
+/* forms: the portal's own tinted form, inside a list or a card */
+.scd-form{margin:12px 0 0}
+.scd-item .scd-form{margin-bottom:2px}
+.scd-form .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.scd-form .field input[type=date]{min-width:0}
+.scd-form .field{align-content:start} /* a field beside one with a line under it keeps its own height */
+/* a headline: one line that grows as it fills, so a long one reads in full on a phone (the page sets the height) */
+.scd-form textarea.scd-line{display:block;min-height:44px;resize:none;overflow:hidden;line-height:1.35}
+.scd-form .actions .scd-rm{margin-left:auto}
+.scd-box .scd-form{background:#fff}
+/* "Discard What You Typed?" stands in place of Save and Cancel */
+.scd-leave .scd-q{flex:1 1 100%;margin:0 0 2px;font-size:15px}
+.scd-leave .btn{min-height:44px}
+@media (max-width:520px){.scd-form .fields{grid-template-columns:minmax(0,1fr)}.scd-form .actions .scd-rm{margin-left:0}}
+/* SCORECARD: end */
 </style>
 </head>
 <body data-tab="home">
@@ -2962,6 +3239,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     // Agent Files (26 Dec 2026): the HR section, only when Code.gs says user.hr (Access "Admin"); see viewAgentFiles()
     { id: 'agentfiles', label: 'Agent Files', icon: 'idcard', hr: true, blurb: 'Each agent’s ICA Agreement, documents, start date, status and commission history.' },
     { id: 'onboarding', label: 'Onboarding', icon: 'list', blurb: 'Each new agent’s onboarding checklist, initialed as you go.' },
+    { id: 'scorecard', label: 'Scorecard', icon: 'scd', scd: true, blurb: 'Calls, appointments and listings of the closing team, week by week.' }, // SCORECARD: only for the login whose portal answer says user.scorecard (see scdCan)
     // My Profile (PASS4-2): a page of its own, not in the main menu (own); the account area, Home and an announcement lead there
     { id: 'profile', label: 'My Profile', icon: 'user', own: true, blurb: 'Your photo, phone numbers, birthday and password.' }
   ];
@@ -3384,7 +3662,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   function isDemo() { return !!(state.data && state.data.demo === true); }
   // the sections this login may open: admin-only ones (Lenders & Title) are left out for agents everywhere, and Agent Files
   // (hr) for everyone but Access "Admin" (an answer from the previous Code.gs has no hr flag: the section stays hidden)
-  function visibleSections() { var a = isAdmin(), h = isHr(); return SECTIONS.filter(function (s) { return !s.own && (!s.admin || a) && (!s.hr || h); }); }
+  function visibleSections() { var a = isAdmin(), h = isHr(), c = scdCan(); return SECTIONS.filter(function (s) { return !s.own && (!s.admin || a) && (!s.hr || h) && (!s.scd || c); }); }
   function userName() { return (state.data && state.data.user && state.data.user.name) || ''; }
   function firstName() { return isDemo() ? '' : userName().split(' ')[0]; } // the demo: "Welcome to the Agent Portal"
   // Titles as shown on prolegacyrealty.com/about-us. Everyone not named here is a REALTOR®-Associate there.
@@ -6802,7 +7080,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
    *  for a change plus the time a big upload takes. A change may have worked all the same, like any lost answer. */
   function postLimit(body, size) {
     var a = body.action || 'getPortal';
-    return /^(getPortal|names|onbList|dealGet|dealFell|hrList|myIca)$/.test(a) ? 45e3 : /^(hrFile|myIcaFile)$/.test(a) ? 3e5 : 9e4 + Math.round(size / 50);
+    return /^(getPortal|names|onbList|dealGet|dealFell|hrList|myIca|scorecardGet)$/.test(a) ? 45e3 : /^(hrFile|myIcaFile)$/.test(a) ? 3e5 : 9e4 + Math.round(size / 50);
   }
   function post(body, fn, done) {
     if (window.google && google.script && google.script.run) {
@@ -7415,6 +7693,1302 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     return li;
   }
 
+  /* SCORECARD: script */
+  // ---------- Scorecard: the closing team week by week ----------
+  // One login only. The portal answer says user.scorecard for it (Code.gs scdFlag_) and Scorecard.gs checks the same on every
+  // request, so this page never decides who may read it: it only leaves the menu entry out for everybody else. Nothing of it is
+  // in the portal answer and nothing of it is written in this file: scorecardGet brings every name, number and sentence when
+  // the section opens (the Agent Files pattern), Refresh and the minute tick ask again, Lock forgets it. Only labels live here.
+  ICONS.scd = '<rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9.5 4.5V3.3h5v1.2"/><path d="m8.6 13 2.3 2.3 4.6-4.9"/>';
+  ICONS.scdok = '<path d="m5 12.6 4.4 4.4L19 7.4"/>';
+  var SCD_OLD = 600000; // ms: an answer older than this is read again while the section is open (the same ten minutes as ASK_OLD)
+  // What a Code.gs from before the Scorecard answers to an action it does not know: "unknown action.", or, because every name it does not know
+  // ends in its onboarding branch, "that checklist was not found. Press Refresh." Neither is ever an answer of Scorecard.gs.
+  var SCD_OLDRE = /unknown action|checklist was not found/i;
+  var SCD_TARGET = 20;  // dials per hour: the mark under the figure ("Target 20+"). Scorecard.gs sends no target of its own, so the page asks the answer for none
+  function scdFresh() {
+    return { data: null, loading: false, at: 0, week: '', stale: false, err: '', old: false, locked: false, lockAuth: null, empty: '',
+      form: null, draft: null, busy: false, ask: '', hist: 'team', watch: 0 };
+  }
+  var scd = scdFresh(), scdUi = null; // scdUi: the Save and Cancel row of the form that is open (see scdActions)
+  /** The menu entry and the section: only when the portal answer of this sign-in carries the flag (never for the demo login). */
+  function scdCan() { return isAdmin() && !!(state.data && state.data.user && state.data.user.scorecard === true); }
+  function scdHas() { return !!(scd.data || scd.loading || scd.at || scd.form); }
+  function scdReset() {
+    var paper = $('scdPrintFrame'); if (paper) paper.parentNode.removeChild(paper); // the sheet that was printed last stands in a hidden frame
+    if (scd.watch) clearInterval(scd.watch);
+    scd = scdFresh(); scdUi = null;
+  }
+  function scdStale() { if (scd.at || scd.data) scd.stale = true; }
+  /** A form is open, a change is on its way, or a yes or no is being asked: nothing redraws the section meanwhile (see midForm). */
+  function scdMid() { return !!(scd.form || scd.busy || scd.ask); }
+  /** The tab opens on this week with no form open. The one exception: something was typed in a form and not saved. Then the section opens where it was left, with that form and its text. */
+  function scdOpen() {
+    if (scdDirty()) { setTimeout(function () { var f = scdOpenForm(); if (f) { scdSee(f); var x = f.querySelector('[data-f]'); if (x) focusNow(x); } }, 0); return; }
+    scd.form = null; scd.draft = null; scd.ask = ''; if (scd.week) { scd.week = ''; scd.stale = true; }
+  }
+  // ---- what is typed in the open form is never dropped without a yes ----
+  function scdKey(form) { return form ? String(form.kind) + ':' + String(form.id || '') : ''; }
+  /** Something was typed in the form that is open and it is not saved. */
+  function scdDirty() { return !!(scd.form && scd.draft && scd.draft.key === scdKey(scd.form)); }
+  function scdOpenForm() { return state.tab === 'scorecard' ? $('view').querySelector('form.scd-form') : null; }
+  /**
+   * Before anything that closes or replaces the open form (Update or Edit of another item, another week, Drop From List, a quick Yes or No):
+   * when something was typed, the form asks "Discard What You Typed?" first, and go runs only after Discard. Nothing typed: go runs at once.
+   */
+  function scdLeave(go) {
+    if (scd.busy) return;
+    if (!scdDirty() || !scdUi || !scdOpenForm()) { go(); return; }
+    scdUi.ask(go);
+  }
+  /** The open form goes without a redraw: the thing that was pressed stays where it is (a quick Yes or No beside another item's form). */
+  function scdDropForm() { var f = scdOpenForm(); scd.form = null; scd.draft = null; if (f && f.parentNode) f.parentNode.removeChild(f); }
+  /** Opens a form, in place of the one that is open, and gives its first field the keyboard. ids: that field, the first of them that is there. */
+  function scdShow(form, ids) {
+    scdLeave(function () {
+      scd.form = form; scd.draft = null; scd.ask = '';
+      scdDraw();
+      var f = null; ids.forEach(function (id) { f = f || $(id); });
+      if (f) { focusNow(f); scdSee(f.form || f); }
+    });
+  }
+  /**
+   * The fields of the open form (every [data-f]) as they are typed, in scd.draft: a redraw builds the form again with them, and scdDirty()
+   * knows that something differs from what was there. after: called when kept values were put back (the stage decides which dates show).
+   */
+  function scdKeep(f, after) {
+    var key = scdKey(scd.form), init = {}, each = function (fn) { [].forEach.call(f.querySelectorAll('[data-f]'), function (x) { fn(x, x.getAttribute('data-f')); }); };
+    each(function (x, k) { init[k] = x.value; });
+    if (scd.draft && scd.draft.key === key) {
+      each(function (x, k) { if (Object.prototype.hasOwnProperty.call(scd.draft.v, k)) x.value = scd.draft.v[k]; });
+      if (after) after();
+    } else scd.draft = null;
+    var keep = function () {
+      var v = {}, changed = false;
+      each(function (x, k) { v[k] = x.value; if (x.value !== init[k]) changed = true; });
+      scd.draft = changed ? { key: key, v: v } : null;
+    };
+    f.addEventListener('input', keep); f.addEventListener('change', keep);
+  }
+  /** A thing of the section is on screen, under the menu bar: the page moves only when it is not, and no further than it has to. */
+  function scdSee(n) {
+    if (!n || !n.getBoundingClientRect) return;
+    var box = n.closest ? n.closest('.scd-item') || n : n, r = box.getBoundingClientRect(), h = window.innerHeight || document.documentElement.clientHeight;
+    var bar = document.querySelector('.top'), off = bar && getComputedStyle(bar).position === 'sticky' ? Math.max(0, bar.getBoundingClientRect().bottom) : 0;
+    if (r.top < off + 8 || r.height > h - off - 16) window.scrollBy(0, r.top - off - 12);
+    else if (r.bottom > h - 8) window.scrollBy(0, r.bottom - h + 12);
+  }
+  /** Escape: the open form asks before it drops what was typed, or closes when nothing was; the Drop From List question is taken back. Never from a dialog or the menu. */
+  document.addEventListener('keydown', function (e) {
+    if ((e.key !== 'Escape' && e.key !== 'Esc' && e.keyCode !== 27) || e.defaultPrevented || e.isComposing) return;
+    if (state.tab !== 'scorecard' || scd.busy || $('portal').hidden || !(scd.form || scd.ask)) return;
+    var at = document.activeElement;
+    if (at && at !== document.body && !$('view').contains(at)) return;
+    if (scd.form && scdUi && scdOpenForm()) { e.preventDefault(); scdUi.esc(); return; }
+    if (scd.ask) { var id = scd.ask; e.preventDefault(); scd.ask = ''; scdDraw('rebook:' + id); }
+  });
+  function scdDue() { return !scd.loading && !scdMid() && (scd.stale || !scd.at || +new Date() - scd.at > SCD_OLD); }
+  /** Once a minute, when the tab comes back to the front, and after the page asked the portal by itself. */
+  function scdTick() {
+    if (state.tab !== 'scorecard' || !state.data || !state.auth || !scdCan() || document.hidden || $('portal').hidden || pwPending) return;
+    if (scdDue()) scdLoad();
+  }
+  setInterval(scdTick, 60000);
+  document.addEventListener('visibilitychange', scdTick);
+
+  // ---- data ----
+  function scdLoad() {
+    if (!scdCan() || scd.loading) return;
+    var s = scd, ask = { action: 'scorecardGet' };
+    if (s.week) ask.week = s.week;
+    s.loading = true; s.stale = false;
+    dealApi(ask, function (res) {
+      if (s !== scd) return; // signed out, or another login, since
+      s.loading = false; s.at = +new Date();
+      if ((ask.week || '') !== s.week) s.stale = true; // another week was chosen meanwhile: this answer is not shown, the next one is asked for
+      else scdTake(res);
+      if (scdMid()) scdStamp(); else scdDraw(); // never a redraw under a form that is open
+    });
+  }
+  /** One answer: the week with its numbers, the password card, "no numbers yet", or a refusal. */
+  function scdTake(res) {
+    var s = scd;
+    s.old = false;
+    if (res.ok && res.locked) { s.data = null; s.empty = ''; s.err = ''; s.locked = true; s.lockAuth = state.auth; return; }
+    s.locked = false;
+    if (res.ok && res.empty) { s.data = null; s.err = ''; s.empty = String(res.why || 'no data yet'); return; }
+    if (res.ok && res.week && typeof res.week === 'object' && Array.isArray(res.people)) {
+      s.data = res; s.err = ''; s.empty = ''; s.week = res.week.current ? '' : String(res.week.start || '');
+      return;
+    }
+    s.old = !res.ok && SCD_OLDRE.test(String(res.error || '')); // a Code.gs from before the Scorecard
+    s.err = scdErr(res);
+    if (/not allowed/i.test(String(res.error || ''))) { s.data = null; s.empty = ''; } // not this login's any more: nothing stays on screen
+  }
+  function scdErr(res) {
+    if (!res || res.offline || (!res.ok && !res.error)) return 'The portal didn\u2019t answer. Check your connection and try again.';
+    if (res.ok) return 'The answer could not be read. Try again in a minute.';
+    if (SCD_OLDRE.test(res.error)) return 'This section opens once the portal has its latest update. Nothing is wrong with your sign-in.';
+    return capFirst(res.error);
+  }
+  /** The section again, the page where it was. focus = the data-scd mark of the thing that gets the keyboard. */
+  function scdDraw(focus) {
+    if (state.tab !== 'scorecard') return;
+    var at = function () { return window.pageYOffset || document.documentElement.scrollTop || 0; }, y = at();
+    render();
+    if (Math.abs(at() - y) > 1) window.scrollTo(0, y);
+    if (focus) scdFocus(focus);
+  }
+  function scdFocus(mark) {
+    var n = [].slice.call($('view').querySelectorAll('[data-scd]')).filter(function (x) { return x.getAttribute('data-scd') === mark && x.offsetParent !== null; })[0];
+    if (n) { focusNow(n); scdSee(n); }
+  }
+  /** While a form is open only the small "Updating" word follows the request. */
+  function scdStamp() { var n = $('scdUpd'); if (n) n.hidden = !scd.loading; }
+  function scdWeek(start) {
+    scdLeave(function () {
+      scd.week = start || ''; scd.form = null; scd.draft = null; scd.ask = ''; scd.stale = true;
+      scdDraw('head');
+    });
+  }
+
+  // ---- small pieces. Every figure may be missing (null reads "n/a"), and nothing a person typed ever becomes HTML ----
+  function scdArr(x) { return Array.isArray(x) ? x : []; }
+  function scdObj(x) { return x && typeof x === 'object' ? x : {}; }
+  function scdIs(n) { return typeof n === 'number' && isFinite(n); }
+  function scdInt(n) { return scdIs(n) ? goalCount(n) : 'n/a'; }
+  /** One decimal, a half always up: 5.05 reads 5.1 (toFixed alone reads the stored 5.04999 and says 5.0). */
+  function scdDec(n) { return scdIs(n) ? (Math.floor(Math.round(n * 100) / 10 + 0.5) / 10).toFixed(1) : 'n/a'; }
+  /** The hours of one day, with the two decimals they are stored with: the days of a time sheet then add up to its Week figure. */
+  function scdDec2(n) { return scdIs(n) ? (Math.round(n * 100) / 100).toFixed(2) : 'n/a'; }
+  /** A share in whole percent, a half always up, worked out in whole numbers: 57 of 200 reads 29%, not 28%. */
+  function scdPct(a, b) { return scdIs(a) && scdIs(b) && b > 0 ? Math.floor((200 * a + b) / (2 * b)) + '%' : 'n/a'; }
+  function scdOf(a, b) { return scdIs(a) && scdIs(b) ? goalCount(a) + ' of ' + goalCount(b) : ''; }
+  function scdDelta(n, dec) {
+    if (!scdIs(n)) return '';
+    var t = dec ? Math.abs(n).toFixed(1) : goalCount(Math.abs(n));
+    return +t.replace(/,/g, '') === 0 ? 'Same' : (n > 0 ? '+' : '\u2212') + t;
+  }
+  function scdClock(t) { var m = /^(\d{1,2}):(\d{2})/.exec(String(t || '')); if (!m) return ''; var h = +m[1]; return ((h + 11) % 12 + 1) + ':' + m[2] + (h < 12 ? ' AM' : ' PM'); }
+  function scdDate(iso) { var d = isoDay(String(iso || '').slice(0, 10)); return d ? MONTHS[d.getMonth()] + ' ' + d.getDate() + (d.getFullYear() === new Date().getFullYear() ? '' : ', ' + d.getFullYear()) : ''; }
+  function scdWhenText(t) { return String(t || '').replace(/ (AM|PM)$/, '\u00a0$1'); }
+  function scdNames(d) {
+    var m = Object.create(null);
+    [scdObj(d.options).people, d.people].forEach(function (l) { scdArr(l).forEach(function (p) { if (p && p.key != null && p.name) m[String(p.key)] = String(p.name); }); });
+    return m;
+  }
+  function scdWho(names, key) { return key ? names[key] || String(key) : 'Not Recorded'; }
+  function scdMine(what) { var f = firstName(); return f ? f + '\u2019s ' + what : what; }
+  function scdLines(text) { return String(text == null ? '' : text).replace(/\r\n?/g, '\n').split('\n').map(function (l) { return l.replace(/^\s+|\s+$/g, ''); }).filter(function (l) { return !!l; }); }
+  /** A status in words with a sign beside it: the tone only helps (above = green, below = red, warm = a calm note, even = neutral). */
+  function scdChip(kind, iconName, text) {
+    var c = el('span', 'cmchip scd-chip is-' + kind);
+    c.appendChild(svgIcon(iconName, 'cmchip-i')); c.appendChild(el('span', null, text));
+    return c;
+  }
+  function scdMark(iconName, text, low) {
+    var m = el('span', 'scd-mark' + (low ? ' is-low' : ''));
+    m.appendChild(svgIcon(iconName, 'scd-mark-i')); m.appendChild(el('span', null, text));
+    return m;
+  }
+  var SCD_STATE = { met: ['above', 'scdok', 'Met'], presumed: ['warm', 'info', 'Presumed Met'], notmet: ['below', 'x', 'Did Not Happen'], canceled: ['below', 'x', 'Canceled'], upcoming: ['even', 'calendar', 'Upcoming'] };
+  var SCD_STAGE = { signed: ['st--contract', 'Signed'], contract: ['st--contract', 'Under Contract'], closed: ['st--closed', 'Closed'], lost: ['scd-st-lost', 'Did Not List'] };
+  var SCD_REMIND = { confirmed: ['above', 'scdok', 'Confirmed'], not_coming: ['below', 'x', 'Not Coming'], resched: ['warm', 'info', 'Asked to Reschedule'] };
+  var SCD_FLAG = { no_posts: 'No Posts', no_out: 'No OUT', no_in: 'No IN' };
+  // Why a booking is not counted as set. The answer brings a short code; the words live here.
+  var SCD_WHY = { canceled: 'Canceled', not_coming: 'Said Not Coming', resched: 'Asked to Reschedule', no_show: 'No Show', test: 'Test Booking',
+    owner_login: 'Entered From Your Own Calendly', not_in_calendly: 'Not in Calendly Yet, Book It', override: 'Marked Not Counted by You' };
+  /** A code this page has no words for, in plain words: underscores become spaces, the words start with a capital ("double_booked" reads "Double Booked"). */
+  function scdWords(code) {
+    var small = /^(a|an|and|at|but|by|for|in|nor|of|on|or|the|to|via)$/, w = String(code == null ? '' : code).replace(/[_\s]+/g, ' ').replace(/^ | $/g, '').split(' ');
+    return w.map(function (x, i) { return i > 0 && i < w.length - 1 && small.test(x.toLowerCase()) ? x.toLowerCase() : x.charAt(0).toUpperCase() + x.slice(1); }).join(' ');
+  }
+  function scdWhy(code) { code = String(code == null ? '' : code); return Object.prototype.hasOwnProperty.call(SCD_WHY, code) ? SCD_WHY[code] : scdWords(code); }
+  /**
+   * What the answer says about "counts as set" for one booking: its own keys, or those of the same booking in Set This Week or Not Counted.
+   * null = the answer does not say (the booking was made in another week, or the server is from before this choice): then the page neither shows nor sends it.
+   */
+  function scdCounts(d, it) {
+    var L = scdObj(d.lists), hit = null;
+    (it.id ? [it].concat(scdArr(L.setWeek), scdArr(L.notCounted)) : [it]).forEach(function (x) {
+      if (!hit && x && x.id === it.id && (typeof x.auto === 'boolean' || typeof x.counts === 'string')) hit = x;
+    });
+    if (!hit) return null;
+    return { counts: hit.counts === 'yes' || hit.counts === 'no' ? hit.counts : '', auto: typeof hit.auto === 'boolean' ? hit.auto : null, why: typeof hit.autoWhy === 'string' ? hit.autoWhy : typeof hit.why === 'string' && hit.why !== 'override' ? hit.why : '' }; // autoWhy: the automatic reason, which the server also sends for a booking that was overruled
+  }
+  /** What the automatic answer is, in words, for the line under the choice. Empty when the answer does not say. */
+  function scdAutoText(c) { return c.auto === true ? 'Automatic: Counted' : c.auto === false ? 'Automatic: Not Counted' + (c.why ? ', ' + scdWhy(c.why) : '') : ''; }
+  /** The change from last week is left out when either week is missing part of that figure: no number is better than a misleading one. */
+  function scdNoDelta(p, part) {
+    var v = p.prevIncomplete;
+    return v === true || v === 'true' || v === 'yes' || ((Array.isArray(v) || typeof v === 'string') && v.indexOf(part) >= 0) || scdArr(p.incomplete).indexOf(part) >= 0;
+  }
+  function scdStage(k) { var s = SCD_STAGE[k]; return s ? el('span', 'st ' + s[0], s[1]) : null; }
+  function scdBanner(title, text, action, fn) {
+    var b = el('div', 'pastline scd-banner'), t = el('div', 'txt');
+    b.setAttribute('role', 'status'); b.appendChild(svgIcon('info', 'itile itile--sm'));
+    t.appendChild(el('b', null, title)); if (text) t.appendChild(el('p', null, text));
+    b.appendChild(t);
+    if (action) b.appendChild(hrBtn('btn--line', action, fn));
+    return b;
+  }
+  function scdEmptyLine(text) { return el('p', 'empty scd-none', text); }
+  function scdListHead(iconName, title, count) { return groupHead(iconName, title, count, 'h2'); }
+
+  // ---- the view ----
+  function viewScorecard() {
+    var v = el('div', 'scd'), s = scd, d = s.data;
+    if (!scdCan()) return v; // never reached: render() sends every other login Home
+    if (scdDue()) scdLoad();
+    if (!d) {
+      var sh = sechead('Closing Team Scorecard', null), ht = sh.querySelector('h2'), c0 = card(null, null);
+      ht.setAttribute('data-scd', 'head'); ht.tabIndex = -1; v.appendChild(sh);
+      if (s.loading || !s.at) { v.appendChild(scdSkeleton()); return v; }
+      v.className += ' scd-narrow'; // a card in place of the numbers: the heading and the card stand in the middle, as wide as their sentences
+      if (s.locked) { v.appendChild(scdLocked()); return v; }
+      if (s.err) c0.appendChild(emptyState('info', s.old ? 'The Scorecard Needs the Portal\u2019s Latest Update' : 'The Scorecard Could Not Load', s.err, 'Try Again', function () { scd.err = ''; scd.stale = true; scdDraw('head'); }));
+      else { // the reason the answer gives, unless it only repeats the title ("no data yet" under "No Numbers Yet")
+        var why = scdSentence(s.empty);
+        c0.appendChild(emptyState('chart', 'No Numbers Yet', (/^no data yet\.?$/i.test(why) ? '' : why + ' ') + 'The numbers show here after the next daily update.', 'Check Again', function () { scd.stale = true; scdDraw('head'); }));
+      }
+      scdAbout(c0, []);
+      v.appendChild(c0);
+      return v;
+    }
+    var names = scdNames(d);
+    v.appendChild(scdHead(d));
+    scdNotes(d).forEach(function (n) { v.appendChild(n); });
+    v.appendChild(scdTiles(d));
+    v.appendChild(scdFocusCard(d));
+    v.appendChild(scdBoard(d));
+    var day = scdDaily(d); if (day) v.appendChild(day);
+    v.appendChild(scdLists(d, names));
+    var hist = scdHistory(d, names); if (hist) v.appendChild(hist);
+    v.appendChild(scdBoxes(d));
+    v.appendChild(scdRules(d));
+    return v;
+  }
+  function scdSentence(t) { t = capFirst(String(t || '').replace(/^\s+|\s+$/g, '')); return t ? t + (/[.!?]$/.test(t) ? '' : '.') : ''; }
+  /** Under a card that stands in place of the numbers: what this section shows and when its numbers arrive. first: lines that belong to that card alone. */
+  function scdAbout(c, first) {
+    var box = el('div', 'scd-about');
+    first.concat(['This section shows the closing team week by week: hours, dials, conversations, appointments set and met, and signed listings.',
+      'The numbers are brought up to date twice a day, in the evening and again early in the morning, New York time.']).forEach(function (l) { box.appendChild(el('p', null, l)); });
+    c.appendChild(box);
+  }
+  function scdSkeleton() {
+    var sk = el('div', 'skel'), tl = el('div', 'scd-tiles'), wait = el('p', 'sr-only', 'Loading the scorecard\u2026');
+    wait.setAttribute('role', 'status'); sk.appendChild(wait);
+    tl.appendChild(skTile(true)); tl.appendChild(skTile(false)); tl.appendChild(skTile(false));
+    sk.appendChild(tl); sk.appendChild(skCard(3)); sk.appendChild(skCard(6)); sk.appendChild(skCard(5));
+    return sk;
+  }
+  /** Signed in with a password the office gave out or typed, or with one that was chosen before the Scorecard knew it: the numbers wait until this login has chosen its own (Scorecard.gs scdOwnPw_). */
+  function scdLocked() {
+    var c = card(null, null), e = emptyState('lock', 'Set Your Own Password', 'The Scorecard opens once you have chosen your own 4-digit password.', 'Change Password', function () { openPw(e.querySelector('button')); });
+    e.querySelector('button').setAttribute('data-scd', 'lock');
+    c.appendChild(e);
+    scdAbout(c, ['Already chose one? If the office has reset it since then, or you chose it before this section was added, choose a new one with Change Password.']);
+    if (!scd.watch) { // the new password brings a new sign-in: then the section asks again by itself
+      var s = scd;
+      s.watch = setInterval(function () {
+        if (s !== scd || !s.locked) { clearInterval(s.watch); s.watch = 0; return; }
+        if (state.tab === 'scorecard' && state.auth && state.auth !== s.lockAuth && !pwPending && !s.loading) { s.stale = true; scdDraw('head'); }
+      }, 1000);
+    }
+    return c;
+  }
+
+  // ---- 1. heading, week picker, time of the last update, Print ----
+  function scdHead(d) {
+    var w = scdObj(d.week), meta = scdObj(d.meta), h = el('div', 'scd-head'), top = el('div', 'scd-headtop'), sh = sechead('Closing Team Scorecard', null), ht = sh.querySelector('h2');
+    ht.setAttribute('data-scd', 'head'); ht.tabIndex = -1; top.appendChild(sh);
+    top.appendChild(hrBtn('btn--dark scd-print', 'Print Weekly Sheet', scdPrint, 'print'));
+    h.appendChild(top);
+    var bar = el('div', 'scd-bar'), pick = el('div', 'scd-weeks');
+    pick.setAttribute('role', 'group'); pick.setAttribute('aria-label', 'Week');
+    var prev = hrBtn('btn--line scd-step scd-prev', 'Previous', function () { scdWeek(w.prev); }, 'chev'); prev.setAttribute('aria-label', 'Previous Week'); prev.disabled = !w.prev;
+    var next = hrBtn('btn--line scd-step scd-next', 'Next', function () { scdWeek(w.next); }, 'chev'); next.setAttribute('aria-label', 'Next Week'); next.disabled = !w.next;
+    next.appendChild(next.firstChild); // the arrow after the word
+    var sel = el('select', 'scd-pick'), weeks = scdArr(d.weeks).filter(function (x) { return x && x.start; }), seen = false;
+    sel.setAttribute('aria-label', 'Choose a Week');
+    weeks.forEach(function (x) { if (x.start === w.start) seen = true; });
+    (seen || !w.start ? weeks : [{ start: w.start, label: w.label }].concat(weeks)).forEach(function (x) { var o = el('option', null, x.label || x.start); o.value = x.start; sel.appendChild(o); });
+    sel.value = w.start || '';
+    sel.addEventListener('change', function () { var to = sel.value; sel.value = w.start || ''; scdWeek(to); });
+    var now = hrBtn('btn--line scd-now', 'This Week', function () { scdWeek(''); }); now.setAttribute('aria-pressed', String(!!w.current));
+    pick.appendChild(prev); pick.appendChild(sel); pick.appendChild(next); pick.appendChild(now);
+    var stamp = el('p', 'scd-stamp'), upd = el('span', 'scd-upd', 'Updating\u2026'), when = meta.updated ? whenText(meta.updated) : '';
+    stamp.appendChild(el('span', null, when ? 'Updated ' + when : 'Not Updated Yet'));
+    upd.id = 'scdUpd'; upd.hidden = !scd.loading; upd.setAttribute('role', 'status'); stamp.appendChild(upd);
+    bar.appendChild(pick); bar.appendChild(stamp); h.appendChild(bar);
+    return h;
+  }
+  /** What stands between the heading and the numbers when something about them has to be said. */
+  function scdNotes(d) {
+    var out = [], meta = scdObj(d.meta), w = scdObj(d.week), note = scdSentence(meta.notes);
+    if (scd.err) out.push(scdBanner('This Scorecard May Be Out of Date', scd.err, 'Try Again', function () { scd.err = ''; scd.stale = true; scdDraw('head'); }));
+    if (meta.stale) out.push(scdBanner('These Numbers May Be Out of Date', (meta.updated ? 'The daily update last finished ' + whenText(meta.updated) + '.' : 'The daily update has not finished yet.') + (note ? ' ' + note : '')));
+    else if (meta.status === 'partial') out.push(scdBanner('Some Numbers Are Incomplete', note || 'Part of the last update could not be read. Figures marked Incomplete are missing some days.'));
+    // Two comparisons run while the week does. Appointments set: the same days of last week, through today (week.thru). Hours and convos:
+    // through the last day that has numbers (week.dataThru), which can be earlier than today, or no day yet. The line says which is which
+    // when they differ; a server from before dataThru sends only thru.
+    if (w.sameDays) {
+      var day = scdDate(w.thru), known = typeof w.dataThru === 'string' && w.dataThru !== w.thru, calls = known ? scdDate(w.dataThru) : '';
+      out.push(el('p', 'scd-same', 'This week is still running. ' + (!known ? 'Changes compare with the same days of last week' + (day ? ', through ' + day : '') + '.'
+        : 'Seller Appts Set compares with the same days of last week' + (day ? ', through ' + day : '') + '. '
+          + (calls ? 'Hours and convos compare through ' + calls + ', the last day with numbers.' : 'Hours and convos have no day with numbers yet.'))));
+    }
+    return out;
+  }
+
+  // ---- 2. the three headline figures ----
+  function scdTile(label, big, bigCap, small, smallCap, hero) {
+    var t = el('div', 'tile scd-tile' + (hero ? ' hero' : '')), p = el('div', 'scd-pair'), a = el('div', 'scd-fig'), b = el('div', 'scd-fig scd-fig2');
+    t.appendChild(el('div', 'lab', label));
+    a.appendChild(el('div', 'val', big)); a.appendChild(el('div', 'sub', bigCap));
+    b.appendChild(el('div', 'scd-v2', small)); b.appendChild(el('div', 'sub', smallCap));
+    p.appendChild(a); p.appendChild(b); t.appendChild(p);
+    return t;
+  }
+  function scdYtdLow(d) { var c = scdYtdCap(d); return c.charAt(0).toLowerCase() + c.slice(1); }
+  function scdBare(name) { return String(name || '').replace(/\s*\(former\)\s*$/i, ''); }
+  function scdFormer(name) { return scdBare(name) + ' (former)'; }
+  function scdYtdCap(d) { var l = String(scdObj(d.ytd).label || ''); return !l ? 'Year to Date' : /^\d{4}$/.test(l) ? 'In ' + l : l; }
+  function scdTiles(d) {
+    var t = scdObj(d.tiles), met = scdObj(t.met), signed = scdObj(t.signed), set = scdObj(t.set), box = el('div', 'scd-tiles'), cap = scdYtdCap(d);
+    var m = scdTile('Appointments Met', scdInt(met.week), 'This Week', scdInt(met.ytd), cap, true);
+    if (scdIs(met.toConfirm) && met.toConfirm > 0) {
+      var ask = el('button', 'scd-confirm'); ask.type = 'button';
+      ask.appendChild(svgIcon('info', 'scd-mark-i')); ask.appendChild(el('span', null, goalCount(met.toConfirm) + ' to Confirm'));
+      ask.addEventListener('click', function () { var n = $('scdDue'); if (n) { n.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' }); focusNow(n); } });
+      m.appendChild(ask);
+    }
+    box.appendChild(m);
+    box.appendChild(scdTile('Listings Signed', scdInt(signed.week), 'This Week', scdInt(signed.ytd), cap, false));
+    box.appendChild(scdTile('Seller Appts Set', scdInt(set.week), 'This Week', scdInt(set.last), 'Last Week', false));
+    return box;
+  }
+
+  // ---- 3. This Week's Focus (typed here, saved with scorecardNote) ----
+  function scdFocusCard(d) {
+    var c = card(null, null), head = el('div', 'cardhead'), f = scdObj(scdObj(d.notes).focus), lines = scdLines(f.text), open = scd.form && scd.form.kind === 'focus';
+    c.className += ' scd-focus';
+    head.appendChild(el('h2', null, 'This Week\u2019s Focus'));
+    if (!open) { var ed = textBtn(lines.length || f.title ? 'Edit' : 'Write the Focus', function () { scdShow({ kind: 'focus' }, ['scdFocusText']); }); ed.setAttribute('data-scd', 'focus'); head.appendChild(ed); }
+    c.appendChild(head);
+    var ttl = String(f.title || '').replace(/^\s+|\s+$/g, ''), more = ttl ? lines : lines.slice(1);
+    if (open) { c.appendChild(scdNoteForm({ week: scdObj(d.week).start, key: 'focus', title: ttl, text: f.text || '' }, 'focus')); return c; }
+    if (!lines.length && !ttl) { c.appendChild(scdEmptyLine('Nothing is written for this week yet.')); return c; }
+    // several points stand in two columns; one long paragraph runs over both, so a wide card has no empty half
+    var body = el('div', 'scd-focus-body'), rest = el('div', 'scd-focus-rest' + (more.length > 1 ? ' is-cols' : more.length && more[0].length > 260 ? ' is-cols is-one' : ''));
+    body.appendChild(el('p', 'scd-lead', ttl || lines[0]));
+    more.forEach(function (l) { rest.appendChild(el('p', null, l)); });
+    if (more.length) body.appendChild(rest);
+    c.appendChild(body);
+    if (f.updated && whenText(f.updated)) c.appendChild(el('p', 'scd-by', 'Last Changed ' + whenText(f.updated)));
+    return c;
+  }
+
+  // ---- 4. the scoreboard: one row per person and the team ----
+  var SCD_COLS = [['hours', 'Hours Worked'], ['dials', 'Dials'], ['dph', 'Dials per Hour'], ['hung', 'Hung Up Early'], ['convos', 'Convos 90+ Sec'], ['asked', 'Asked for the Appt'],
+    ['set', 'Appts Set'], ['met', 'Appts Met'], ['signed', 'Signed Listings'], ['contract', 'Under Contract'], ['closed', 'Closed This Year']];
+  var SCD_PART = { hours: ['hours'], dials: ['calls'], dph: ['calls', 'hours'], hung: ['calls'], convos: ['calls'], asked: ['scores'] }; // which missing part of a day makes which figure incomplete
+  function scdTarget(d) { return SCD_TARGET; } // (integration, step 6) it read options.dphTarget, a field the server never sends: the contract has one target, this one
+  /** One figure of the scoreboard: the number, and the small lines under it (text, or a mark with a sign). */
+  function scdCell(p, k, team, target) {
+    var c = { main: '', subs: [] }, off = !team && p.tracked === false, inc = scdArr(p.incomplete), t;
+    if (k === 'hours') {
+      if (off) { c.main = 'n/a'; c.subs.push('Not Tracked'); }
+      else { c.main = scdDec(p.hours); t = scdNoDelta(p, 'hours') ? '' : scdDelta(p.hoursDelta, true); if (t) c.subs.push(t); if (team) c.subs.push('Closers Only'); }
+    } else if (k === 'dials') { c.main = scdInt(p.dials); if (scdIs(p.dialsAll)) c.subs.push(goalCount(p.dialsAll) + ' With Redials'); }
+    else if (k === 'dph') {
+      c.main = off ? 'n/a' : scdDec(p.dph);
+      if (!off) c.subs.push(team ? 'Closers Only' : 'Target ' + target + '+');
+      if (!off && scdIs(p.dph)) c.subs.push(p.dph < target ? scdMark('down', 'Below Target', true) : scdMark('scdok', 'On Target', false));
+    } else if (k === 'hung') { c.main = scdPct(p.hung, p.dials); t = scdOf(p.hung, p.dials); if (t) c.subs.push(t); }
+    else if (k === 'convos') { c.main = scdInt(p.convos); t = scdNoDelta(p, 'calls') ? '' : scdDelta(p.convosDelta, false); if (t) c.subs.push(t); }
+    else if (k === 'asked') { c.main = scdPct(p.askedYes, p.askedN); t = scdOf(p.askedYes, p.askedN); if (t) c.subs.push(t); }
+    else if (k === 'set' || k === 'met' || k === 'signed') { c.main = scdInt(p[k]); if (scdIs(p[k + 'Ytd'])) c.subs.push(goalCount(p[k + 'Ytd']) + ' YTD'); }
+    else c.main = scdInt(p[k]);
+    if ((SCD_PART[k] || []).some(function (x) { return inc.indexOf(x) >= 0; })) c.subs.push(scdMark('info', 'Incomplete', true));
+    return c;
+  }
+  function scdFill(node, c) {
+    node.appendChild(el('div', 'scd-m', c.main));
+    c.subs.forEach(function (s) { var l = el('div', 'when'); if (typeof s === 'string') l.textContent = s; else l.appendChild(s); node.appendChild(l); });
+    return node;
+  }
+  function scdBoard(d) {
+    var c = card('Scoreboard', 'Small numbers show the change from last week, or the year to date (YTD).'), target = scdTarget(d);
+    var rows = scdArr(d.people).map(function (p) { return { p: scdObj(p), team: false }; });
+    if (d.team) rows.push({ p: Object.assign({ name: 'Team' }, scdObj(d.team)), team: true });
+    c.className += ' scd-boardcard';
+    var outer = el('div', 'rt rt--wide scd-board'), w = el('div', 'tablewrap'), t = el('table'), thead = el('thead'), tr = el('tr'), tb = el('tbody'), cards = el('div', 'rt-cards');
+    var th0 = el('th', null, 'Name'); th0.setAttribute('scope', 'col'); tr.appendChild(th0);
+    SCD_COLS.forEach(function (col) { var th = el('th', 'num' + (col[0] === 'met' ? ' scd-em' : ''), col[1]); th.setAttribute('scope', 'col'); tr.appendChild(th); });
+    thead.appendChild(tr); t.appendChild(thead);
+    rows.forEach(function (r) {
+      var row = el('tr', r.team ? 'total' : null), dc = el('article', 'dcard scd-pcard' + (r.team ? ' is-total' : '')), dl = el('dl');
+      row.appendChild(el('td', 'scd-name', r.p.name || ''));
+      dc.appendChild(el('h3', null, r.p.name || ''));
+      SCD_COLS.forEach(function (col) {
+        var cell = scdCell(r.p, col[0], r.team, target), x = el('div', col[0] === 'met' ? 'scd-em' : null);
+        row.appendChild(scdFill(el('td', 'num' + (col[0] === 'met' ? ' scd-em' : '')), cell));
+        x.appendChild(el('dt', null, col[1])); x.appendChild(scdFill(el('dd', 'num'), scdCell(r.p, col[0], r.team, target)));
+        dl.appendChild(x);
+      });
+      tb.appendChild(row); dc.appendChild(dl); cards.appendChild(dc);
+    });
+    t.appendChild(tb); w.appendChild(t); outer.appendChild(w); outer.appendChild(cards);
+    if (!rows.length) c.appendChild(scdEmptyLine('Nobody has numbers for this week.')); else c.appendChild(outer);
+    var gone = scdArr(d.formers).filter(function (f) { return f && f.name; });
+    var un = scdObj(d.unrecorded), foot = [];
+    if (gone.length) foot.push('No longer on the team, ' + scdYtdLow(d) + ': ' + gone.map(function (f) {
+      var wk = [scdIs(f.hours) && f.hours > 0 ? scdDec(f.hours) + ' hours' : '', scdIs(f.dials) && f.dials > 0 ? scdInt(f.dials) + ' dials' : ''].filter(function (x) { return !!x; });
+      return scdBare(f.name) + ', ' + scdInt(f.setYtd) + ' set, ' + scdInt(f.metYtd) + ' met, ' + scdInt(f.signedYtd) + ' signed' + (wk.length ? ' (this week: ' + wk.join(', ') + ')' : '');
+    }).join('; ') + '. Their numbers stay in the Team row.');
+    if (un.setYtd > 0 || un.metYtd > 0 || un.signedYtd > 0) foot.push('With no Set By recorded, ' + scdYtdLow(d) + ': ' + scdInt(un.setYtd) + ' set, ' + scdInt(un.metYtd) + ' met, ' + scdInt(un.signedYtd) + ' signed. They count in the Team row too.');
+    if (foot.length) c.appendChild(el('p', 'scd-foot', foot.join(' ')));
+    return c;
+  }
+
+  // ---- 5. day by day: one block per person, laid out like a time sheet (the days across, the figures down, the week at the end) ----
+  function scdDayRow(p, day) {
+    var r = scdArr(day.rows).filter(function (x) { return x && x.key === p.key; })[0] || null, off = p.tracked === false || (r && r.basis === 'not_tracked');
+    var o = { label: day.label || scdDate(day.date), none: !r || r.none === true, off: off, hours: '\u2013', a: '', b: '', flag: '', dials: '\u2013', all: '\u2013', hung: '\u2013', first: '', last: '', dph: '\u2013', convos: '\u2013', asked: '\u2013', set: '\u2013', partial: false, r: r || {} };
+    if (o.none) { if (r && r.set > 0) o.set = scdInt(r.set); return o; }
+    var part = String(r.partial || '');
+    o.a = scdClock(r.inAt); o.b = scdClock(r.outAt);
+    o.none = !part && !r.flag && !o.a && !o.b && !(r.hours > 0) && !(r.dials > 0) && !(r.dialsAll > 0) && !(r.convos > 0) && !(r.askedN > 0) && !(r.set > 0);
+    if (o.none) return o;
+    o.partial = !!part;
+    if (!off) o.hours = scdIs(r.hours) ? scdDec2(r.hours) : 'n/a';
+    o.flag = SCD_FLAG[r.flag] ? r.flag : '';
+    o.dials = scdInt(r.dials); if (!off) o.dph = scdIs(r.dph) ? scdDec(r.dph) : '\u2013';
+    o.all = scdInt(r.dialsAll); o.hung = scdInt(r.hung); o.first = scdClock(r.firstCall); o.last = scdClock(r.lastCall);
+    o.convos = scdInt(r.convos); o.asked = scdIs(r.askedN) && r.askedN > 0 ? scdOf(r.askedYes, r.askedN) : scdIs(r.askedN) ? '\u2013' : 'n/a'; o.set = scdInt(r.set);
+    return o;
+  }
+  /** A post that is missing, in words: bold and in the warning ink (the words say it, the color only helps). */
+  function scdMiss(text) { return el('span', 'scd-miss', text); }
+  /** A line of short items with dots between: where it wraps, the dot that would start a line is cut off (the page's own slot, as on the tiles). */
+  function scdSep(e) { var n = e.children.length; if (n > 1 && e.querySelectorAll('.sepi').length === n) { sepSlot(e); e.classList.add('sepfit'); } return e; }
+  /** A day, or the week, in one line for phones: only the figures there are, each with its word. */
+  function scdDayLine(x, off) {
+    var bits = [scdInt(x.dials) + (x.dials === 1 ? ' Dial' : ' Dials')];
+    if (!off && scdIs(x.dph)) bits.push(scdDec(x.dph) + ' per Hour');
+    bits.push(scdInt(x.convos) + (x.convos === 1 ? ' Convo' : ' Convos'));
+    if (scdIs(x.askedN) && x.askedN > 0) bits.push('Asked ' + scdOf(x.askedYes, x.askedN));
+    bits.push(scdInt(x.set) + ' Set');
+    return scdSep(el('p', 'scd-dl-n', bits.join(' \u00b7 ')));
+  }
+  function scdDaily(d) {
+    var days = scdArr(d.daily).map(scdObj), people = scdArr(d.people); if (!days.length || !people.length) return null;
+    var c = card('Day by Day', 'Hours come from the IN and OUT posts. Only an IN counts to the last call, only an OUT counts from the first call, and a day with no posts counts 0.'), grid = el('div', 'scd-dgrid');
+    var idle = el('div', 'scd-idle'), live = [], calm = scdObj(d.week).current ? 'No calls or posts recorded yet this week.' : 'No calls or posts were recorded this week.';
+    people.forEach(function (p) {
+      p = scdObj(p);
+      var off = p.tracked === false, rows = days.map(function (day) { return scdDayRow(p, day); });
+      if (rows.every(function (o) { return o.none && o.set === '\u2013'; })) { // nothing on any day: one calm line, not seven columns of dashes
+        var q = el('section', 'scd-day is-idle');
+        q.appendChild(el('h3', 'scd-h3', p.name || '')); q.appendChild(el('p', 'scd-calm', calm));
+        idle.appendChild(q);
+        return;
+      }
+      var box = el('section', 'scd-day'), wrap = el('div', 'mwrap'), t = el('table', 'mtable scd-dt'), thead = el('thead'), hr0 = el('tr'), tb = el('tbody'), list = el('ul', 'scd-dlist');
+      var h3 = el('h3', 'scd-h3', p.name || ''); if (off) h3.appendChild(el('span', 'scd-h3note', 'Hours Not Tracked'));
+      box.appendChild(h3);
+      var c0 = el('th', 'scd-dc0'); c0.setAttribute('scope', 'col'); c0.appendChild(el('span', 'sr-only', 'Figure')); hr0.appendChild(c0);
+      rows.forEach(function (o) {
+        var th = el('th', 'num' + (o.none ? ' is-none' : '')), bits = String(o.label).split(' ');
+        th.setAttribute('scope', 'col'); th.appendChild(el('span', 'scd-dw', bits[0])); if (bits.length > 1) th.appendChild(el('span', 'scd-dd', bits.slice(1).join(' ')));
+        hr0.appendChild(th);
+      });
+      var thw = el('th', 'num scd-wk', 'Week'); thw.setAttribute('scope', 'col'); hr0.appendChild(thw);
+      thead.appendChild(hr0); t.appendChild(thead);
+      var line = function (label, cell, week, cls) {
+        var tr = el('tr', cls || null), th = el('th', 'scd-rl', label); th.setAttribute('scope', 'row'); tr.appendChild(th);
+        rows.forEach(function (o) { var td = el('td', 'num' + (o.none ? ' is-none' : '')), x = cell(o); if (typeof x === 'string') td.textContent = x; else td.appendChild(x); tr.appendChild(td); });
+        tr.appendChild(el('td', 'num scd-wk', week));
+        tb.appendChild(tr);
+      };
+      if (off) { // no posts to show: every call placed, the ones hung up early, and when the first and the last call went out
+        line('Dials', function (o) { return o.dials; }, scdInt(p.dials), 'scd-r-main');
+        line('With Redials', function (o) { return o.all; }, scdInt(p.dialsAll));
+        line('Hung Up Early', function (o) { return o.hung; }, scdInt(p.hung));
+        if (rows.some(function (o) { return !!(o.first || o.last); })) {
+          line('First Call', function (o) { return o.first || '\u2013'; }, '');
+          line('Last Call', function (o) { return o.last || '\u2013'; }, '');
+        }
+      } else {
+        line('Hours', function (o) { return o.hours; }, scdDec(p.hours), 'scd-r-main');
+        line('IN', function (o) { return o.flag === 'no_posts' ? scdMiss('No Posts') : o.flag === 'no_in' ? scdMiss('No IN') : o.a || '\u2013'; }, '');
+        line('OUT', function (o) { return o.flag === 'no_out' ? scdMiss('No OUT') : o.b || '\u2013'; }, '');
+        line('Dials', function (o) { return o.dials; }, scdInt(p.dials), 'scd-r-main');
+        line('Dials per Hour', function (o) { return o.dph; }, scdDec(p.dph));
+      }
+      line('Convos', function (o) { return o.convos; }, scdInt(p.convos));
+      line('Asked', function (o) { return o.asked; }, scdOf(p.askedYes, p.askedN) || 'n/a');
+      line('Set', function (o) { return o.set; }, scdInt(p.set));
+      if (rows.some(function (o) { return o.partial; })) line('Data', function (o) { return o.partial ? scdMiss('Incomplete') : ''; }, '');
+      t.appendChild(tb); wrap.appendChild(t); box.appendChild(wrap);
+      // the same days as two or three lines each, for phones
+      rows.forEach(function (o) {
+        var li = el('li', o.none ? 'is-none' : null), top = el('div', 'scd-dl-top'), span = o.a && o.b ? o.a + ' to ' + o.b : o.a ? 'IN ' + o.a : o.b ? 'OUT ' + o.b : '';
+        top.appendChild(el('b', null, o.label)); top.appendChild(el('span', 'scd-dl-h', o.none ? 'No Activity' : o.off ? '' : o.hours === 'n/a' ? 'Hours n/a' : o.hours === '\u2013' ? 'No Hours' : o.hours + ' Hours'));
+        li.appendChild(top);
+        if (!o.none) {
+          if (span || o.flag || o.partial) {
+            var io = el('p', 'scd-dl-io');
+            if (span) io.appendChild(el('span', null, span));
+            if (o.flag) io.appendChild(scdMark('info', SCD_FLAG[o.flag], true));
+            if (o.partial) io.appendChild(scdMark('info', 'Incomplete', true));
+            li.appendChild(io);
+          }
+          li.appendChild(scdDayLine(o.r, o.off));
+        }
+        list.appendChild(li);
+      });
+      var wk = el('li', 'is-week'), wt = el('div', 'scd-dl-top');
+      wt.appendChild(el('b', null, 'Week')); wt.appendChild(el('span', 'scd-dl-h', off ? 'Hours Not Tracked' : scdDec(p.hours) + ' Hours'));
+      wk.appendChild(wt);
+      wk.appendChild(scdDayLine(p, off));
+      list.appendChild(wk);
+      box.appendChild(list);
+      grid.appendChild(box); live.push(box);
+    });
+    if (live.length % 2) live[live.length - 1].className += ' is-span'; // the odd one out takes the whole row where two stand side by side
+    c.className += ' scd-daily';
+    if (live.length) c.appendChild(grid);
+    if (idle.children.length) c.appendChild(idle);
+    return c;
+  }
+
+  // ---- 6. the lists: one card each, the items side by side in even rows on a wide screen, one below the other on a phone ----
+  function scdLists(d, names) {
+    var L = scdObj(d.lists), cols = el('div', 'scd-cols');
+    cols.appendChild(scdDueCard(d, L, names));
+    cols.appendChild(scdSignedCard(d, L, names));
+    cols.appendChild(scdCalCard(L, names));
+    cols.appendChild(scdRebookCard(d, L, names));
+    cols.appendChild(scdSetCard(d, L, names));
+    cols.appendChild(scdPostsCard(L, names));
+    return cols;
+  }
+  /** The items of a list sit side by side on a wide screen, and every row is full: six items make 3 + 3, five make 3 + 2 (the two share the row), ten make 4 + 3 + 3.
+   *  Called when the list is complete. Each item is told how many stand in its row at each of the three widths (--n2 from 760px, --n3 from 1400px, --n4 from 1900px).
+   *  Short items without a form in them (small) take one more to the row on a wide screen. */
+  function scdEven(ul, small) {
+    var items = [].slice.call(ul.children), n = items.length;
+    function rows(most) { // how many stand in the row of each item
+      var r = Math.ceil(n / most), base = Math.floor(n / r), extra = n - base * r, out = [], i, k, size;
+      for (i = 0; i < r; i++) { size = base + (i < extra ? 1 : 0); for (k = 0; k < size; k++) out.push(size); }
+      return out;
+    }
+    ul.className += ' scd-even';
+    if (!n) return ul;
+    var a = rows(2), b = rows(small ? 4 : 3), c = rows(small ? 5 : 4);
+    items.forEach(function (li, i) { li.style.setProperty('--n2', String(a[i])); li.style.setProperty('--n3', String(b[i])); li.style.setProperty('--n4', String(c[i])); });
+    return ul;
+  }
+  function scdFact(label, value) { var p = el('p', 'scd-fact'); p.appendChild(el('span', 'scd-fl', label)); p.appendChild(el('span', null, value)); return p; }
+  function scdStageLine(it) {
+    var bits = [];
+    if (it.signedOn && scdDate(it.signedOn)) bits.push('Signed ' + scdDate(it.signedOn));
+    if (it.contractOn && scdDate(it.contractOn)) bits.push('Under Contract ' + scdDate(it.contractOn));
+    if (it.closedOn && scdDate(it.closedOn)) bits.push('Closed ' + scdDate(it.closedOn));
+    return bits.join(' \u00b7 ');
+  }
+  /** Who the appointments met of the year so far belong to: each person, the former ones, and the ones with no Set By recorded, so the names add up to the total. */
+  function scdMetPer(d) {
+    var un = scdObj(d.unrecorded);
+    return scdArr(d.people).filter(function (p) { return p && p.name && scdIs(p.metYtd); }).map(function (p) { return p.name + ' ' + goalCount(p.metYtd); })
+      .concat(scdArr(d.formers).filter(function (f) { return f && f.name && scdIs(f.metYtd) && f.metYtd > 0; }).map(function (f) { return scdFormer(f.name) + ' ' + goalCount(f.metYtd); }))
+      .concat(scdIs(un.metYtd) && un.metYtd > 0 ? ['Not Recorded ' + goalCount(un.metYtd)] : []);
+  }
+  /** Appointments This Week: what happened to each one that was due, and the form that records it. */
+  function scdDueCard(d, L, names) {
+    var c = card(null, null), due = scdArr(L.due), met = scdObj(scdObj(d.tiles).met), ul = el('ul', 'scd-list');
+    var head = scdListHead('calendar', 'Appointments This Week', due.length ? due.length + ' Due' : ''), h2 = head.querySelector('h2');
+    h2.id = 'scdDue'; h2.tabIndex = -1; c.appendChild(head);
+    if (!due.length) c.appendChild(scdEmptyLine('No appointments were due this week.'));
+    due.forEach(function (it) {
+      it = scdObj(it);
+      var li = el('li', 'scd-item'), top = el('div', 'scd-top'), ttl = el('div', 'scd-ttl'), st = SCD_STATE[it.state], open = scd.form && scd.form.kind === 'appt' && scd.form.id === it.id, mark = 'due:' + it.id;
+      ttl.appendChild(el('b', null, it.lead || 'No Name')); ttl.appendChild(scdSep(el('span', 'scd-sub', [it.town, scdWhenText(it.when)].filter(function (x) { return !!x; }).join(' \u00b7 '))));
+      top.appendChild(ttl); if (st) top.appendChild(scdChip(st[0], st[1], st[2]));
+      li.appendChild(top);
+      if (open) { li.className += ' is-open'; li.appendChild(scdEditForm('appt', it, d, names, mark)); ul.appendChild(li); ul.className += ' scd-open'; return; }
+      li.appendChild(scdFact('Set By', scdWho(names, it.setBy)));
+      if (it.stage && SCD_STAGE[it.stage]) { var sl = el('p', 'scd-fact'); sl.appendChild(scdStage(it.stage)); var when = scdStageLine(it); if (when) sl.appendChild(el('span', null, when)); li.appendChild(sl); }
+      if (it.statusText) li.appendChild(scdFact('Status', it.statusText));
+      if (it.note) li.appendChild(scdFact(scdMine('Note'), it.note));
+      if (it.autoNote) li.appendChild(scdFact('From the Reminder', it.autoNote));
+      if (it.suggestSigned && !it.stage) li.appendChild(el('p', 'scd-hint', 'This one looks signed. Confirm it under Update.'));
+      var act = el('div', 'scd-acts');
+      if (it.state === 'presumed') {
+        act.appendChild(el('span', 'scd-q', 'Did it happen?'));
+        act.appendChild(hrBtn('btn--line scd-sm', 'Yes, Met', function () { scdLeave(function () { scdDropForm(); scdQuick(it, 'yes', d, mark, act); }); }));
+        act.appendChild(hrBtn('btn--line scd-sm', 'No', function () { scdLeave(function () { scdDropForm(); scdQuick(it, 'no', d, mark, act); }); }));
+      }
+      var up = hrBtn('btn--line scd-sm', 'Update', function () { scdShow({ kind: 'appt', id: it.id }, ['scdMet']); });
+      up.setAttribute('data-scd', mark); up.setAttribute('aria-label', 'Update ' + (it.lead || 'this appointment'));
+      act.appendChild(up); li.appendChild(act);
+      ul.appendChild(li);
+    });
+    if (due.length) c.appendChild(scdEven(ul));
+    var per = scdMetPer(d);
+    if (scdIs(met.ytd) && per.length) c.appendChild(el('p', 'scd-foot', 'Appointments met, ' + scdYtdLow(d) + ': ' + goalCount(met.ytd) + '. ' + per.join(', ') + '.'));
+    return c;
+  }
+  /** Yes or No for an appointment the portal only presumes was met: saved at once, without the form. */
+  function scdQuick(it, met, d, mark, act) {
+    var btns = [].slice.call(act.querySelectorAll('button')), msg = act.parentNode.querySelector('.scd-qmsg');
+    if (!msg) { msg = el('p', 'hr-msg scd-qmsg is-empty'); msg.setAttribute('role', 'status'); act.parentNode.appendChild(msg); }
+    scdSend({ action: 'scorecardSave', kind: 'appt', id: it.id, week: scdObj(d.week).start, met: met }, {
+      busy: function (on) { btns.forEach(function (b) { b.disabled = on; }); msg.textContent = on ? 'Saving\u2026' : ''; msg.className = 'hr-msg scd-qmsg' + (on ? '' : ' is-empty'); },
+      fail: function (text) { btns.forEach(function (b) { b.disabled = false; }); msg.textContent = text + ' Choose Yes or No again to try once more.'; msg.className = 'hr-msg scd-qmsg bad'; msg.setAttribute('role', 'alert'); }
+    }, met === 'yes' ? 'Marked as Met.' : 'Marked as Not Met.', mark, function (data) {
+      scdArr(scdObj(data.lists).due).forEach(function (x) { if (x && x.id === it.id) { x.met = met; x.state = met === 'yes' ? 'met' : 'notmet'; } });
+    });
+  }
+  function scdSignedCard(d, L, names) {
+    var c = card(null, null), list = scdArr(L.signed), ul = el('ul', 'scd-list'), adding = scd.form && scd.form.kind === 'new';
+    c.appendChild(scdListHead('sign', 'Signed Listings', list.length ? String(list.length) : ''));
+    if (!list.length && !adding) c.appendChild(scdEmptyLine('No signed listings are open right now.'));
+    list.forEach(function (it) {
+      it = scdObj(it);
+      var li = el('li', 'scd-item'), top = el('div', 'scd-top'), ttl = el('div', 'scd-ttl'), open = scd.form && scd.form.kind === 'listing' && scd.form.id === it.id, mark = 'signed:' + it.id, pill = scdStage(it.stage);
+      ttl.appendChild(el('b', null, it.lead || 'No Name')); if (it.town) ttl.appendChild(el('span', 'scd-sub', it.town));
+      top.appendChild(ttl); if (pill) top.appendChild(pill);
+      li.appendChild(top);
+      if (open) { li.className += ' is-open'; li.appendChild(scdEditForm(it.kind === 'listing' ? 'listing' : 'stage', it, d, names, mark)); ul.appendChild(li); ul.className += ' scd-open'; return; }
+      li.appendChild(scdFact('Whose Lead', scdWho(names, it.credit)));
+      if (scdStageLine(it)) li.appendChild(el('p', 'scd-fact', scdStageLine(it)));
+      if (it.statusText) li.appendChild(scdFact('Status', it.statusText));
+      var act = el('div', 'scd-acts'), ed = hrBtn('btn--line scd-sm', 'Edit', function () { scdShow({ kind: 'listing', id: it.id }, ['scdStage']); });
+      ed.setAttribute('data-scd', mark); ed.setAttribute('aria-label', 'Edit ' + (it.lead || 'this listing'));
+      act.appendChild(ed); li.appendChild(act);
+      ul.appendChild(li);
+    });
+    if (list.length) c.appendChild(scdEven(ul));
+    if (adding) c.appendChild(scdEditForm('new', {}, d, names, 'addlisting'));
+    else {
+      var add = hrBtn('btn--line scd-add', 'Add a Listing', function () { scdShow({ kind: 'new' }, ['scdLead']); }, 'plus');
+      add.setAttribute('data-scd', 'addlisting'); c.appendChild(add);
+    }
+    return c;
+  }
+  function scdCalCard(L, names) {
+    var c = card(null, null), list = scdArr(L.calendar);
+    c.appendChild(scdListHead('calendar', 'On ' + scdMine('Calendar'), list.length ? list.length + ' Upcoming' : ''));
+    if (!list.length) { c.appendChild(scdEmptyLine('No seller appointments are on the calendar.')); return c; }
+    var ul = el('ul', 'scd-list scd-cal');
+    list.forEach(function (it) {
+      it = scdObj(it);
+      var li = el('li', 'scd-item'), who = el('div', 'scd-ttl'), r = SCD_REMIND[it.reminder];
+      li.appendChild(el('b', 'scd-when', scdWhenText(it.when) || 'No Time'));
+      who.appendChild(el('b', null, it.lead || 'No Name')); if (it.town) who.appendChild(el('span', 'scd-sub', it.town));
+      who.appendChild(scdFact('Set By', scdWho(names, it.setBy)));
+      if (r) { var cl = el('p', 'scd-fact'); cl.appendChild(scdChip(r[0], r[1], r[2])); who.appendChild(cl); }
+      li.appendChild(who); ul.appendChild(li);
+    });
+    c.appendChild(scdEven(ul));
+    return c;
+  }
+  function scdRebookCard(d, L, names) {
+    var c = card(null, null), list = scdArr(L.rebook), ul = el('ul', 'scd-list');
+    var rh = scdListHead('refresh', 'Rebook These', list.length ? String(list.length) : ''), rh2 = rh.querySelector('h2');
+    rh2.setAttribute('data-scd', 'rebookhead'); rh2.tabIndex = -1; c.appendChild(rh);
+    if (!list.length) { c.appendChild(scdEmptyLine('Nobody is waiting to be rebooked.')); return c; }
+    list.forEach(function (it) {
+      it = scdObj(it);
+      var li = el('li', 'scd-item'), top = el('div', 'scd-top'), ttl = el('div', 'scd-ttl'), act = el('div', 'scd-acts'), mark = 'rebook:' + it.id, asking = scd.ask === it.id;
+      ttl.appendChild(el('b', null, it.lead || 'No Name')); if (it.town) ttl.appendChild(el('span', 'scd-sub', it.town));
+      top.appendChild(ttl); li.appendChild(top);
+      if (it.what) li.appendChild(scdFact('What Happened', it.what));
+      li.appendChild(scdFact('Owner', scdWho(names, it.owner)));
+      if (asking) {
+        act.appendChild(el('span', 'scd-q', 'Drop this one from the list?'));
+        var yes = hrBtn('btn--dark scd-sm', 'Yes, Drop It', function () {
+          var btns = [].slice.call(act.querySelectorAll('button')), msg = el('p', 'hr-msg is-empty'); msg.setAttribute('role', 'status'); li.appendChild(msg);
+          scdSend({ action: 'scorecardSave', kind: 'appt', id: it.id, week: scdObj(d.week).start, rebook: 'drop' }, {
+            busy: function (on) { btns.forEach(function (b) { b.disabled = on; }); msg.textContent = on ? 'Saving\u2026' : ''; msg.className = 'hr-msg' + (on ? '' : ' is-empty'); },
+            fail: function (text) { btns.forEach(function (b) { b.disabled = false; }); yes.lastChild.textContent = 'Try Again'; msg.textContent = text; msg.className = 'hr-msg bad'; msg.setAttribute('role', 'alert'); }
+          }, 'Dropped From the List.', 'rebookhead', function (data) { var ls = scdObj(data.lists); ls.rebook = scdArr(ls.rebook).filter(function (x) { return !x || x.id !== it.id; }); });
+        });
+        yes.setAttribute('data-scd', mark + ':yes');
+        act.appendChild(yes);
+        act.appendChild(hrBtn('btn--line scd-sm', 'Keep It', function () { scd.ask = ''; scdDraw(mark); }));
+      } else {
+        var drop = hrBtn('btn--line scd-sm', 'Drop From List', function () { scdLeave(function () { scd.ask = it.id; scd.form = null; scd.draft = null; scdDraw(mark + ':yes'); }); });
+        drop.setAttribute('data-scd', mark); drop.setAttribute('aria-label', 'Drop ' + (it.lead || 'this one') + ' From the List');
+        act.appendChild(drop);
+      }
+      li.appendChild(act); ul.appendChild(li);
+    });
+    c.appendChild(scdEven(ul, true));
+    return c;
+  }
+  /** One booking of Set This Week or of Not Counted. Update stands there when the answer says how the booking counts (a server from before that choice sends neither key). */
+  function scdSetItem(it, d, names, ul, not) {
+    var li = el('li', 'scd-item' + (not && it.quiet === true ? ' is-quiet' : '')), top = el('div', 'scd-top'), ttl = el('div', 'scd-ttl'), mark = 'set:' + it.id;
+    var can = !!it.id && (typeof it.auto === 'boolean' || typeof it.counts === 'string'), open = can && !!scd.form && scd.form.kind === 'set' && scd.form.id === it.id;
+    var sub = [it.town, scdWhenText(it.when)].filter(function (x) { return !!x; }).join(' \u00b7 ');
+    ttl.appendChild(el('b', null, it.lead || 'No Name')); if (sub) ttl.appendChild(scdSep(el('span', 'scd-sub', sub)));
+    top.appendChild(ttl); li.appendChild(top);
+    if (open) {
+      // The same form as for a due appointment when the answer carries what is recorded about the booking (it does on both lists; for a
+      // booking that is also due this week its due row is used). Otherwise only what this item says: the server changes the keys that are
+      // sent, so a field whose saved value is not known here is never sent. A booking that is not in Calendly yet (an id that starts
+      // with F-) takes Set By, Counts as Set and the note only.
+      var due = scdArr(scdObj(d.lists).due).filter(function (x) { return x && x.id === it.id; })[0];
+      var whole = /^F-/.test(String(it.id)) ? null : due ? scdObj(due) : typeof it.met === 'string' && typeof it.note === 'string' && typeof it.stage === 'string' ? it : null;
+      li.className += ' is-open';
+      li.appendChild(scdEditForm(whole ? 'appt' : 'set', whole || it, d, names, mark));
+      ul.className += ' scd-open';
+      return li;
+    }
+    if (not) li.appendChild(scdFact('Why', scdWhy(it.why) || 'Not Recorded'));
+    li.appendChild(scdFact('Set By', scdWho(names, it.setBy)));
+    if (!not && it.counts === 'yes' && it.auto === false) li.appendChild(scdFact('Counted', 'Marked Counted by You'));
+    if (can) {
+      // beside the name, not on a row of its own: fourteen bookings stay a short list on a phone
+      var up = hrBtn('btn--line scd-sm scd-up', 'Update', function () { scdShow({ kind: 'set', id: it.id }, ['scdCounts', 'scdSetBy']); });
+      up.setAttribute('data-scd', mark); up.setAttribute('aria-label', 'Update ' + (it.lead || 'this booking'));
+      top.appendChild(up);
+    }
+    return li;
+  }
+  /** Set This Week: who set how many, then every booking. Not Counted: every booking of the week that does not count, with the reason; tests and the owner's own entries last, muted. */
+  function scdSetCard(d, L, names) {
+    var c = card(null, null), set = scdArr(L.setWeek).map(scdObj), not = scdArr(L.notCounted).map(scdObj), by = Object.create(null), order = [];
+    c.appendChild(scdListHead('badge', 'Set This Week', set.length ? String(set.length) : ''));
+    if (!set.length) c.appendChild(scdEmptyLine('No seller appointments were set this week.'));
+    else {
+      set.forEach(function (it) { var k = it.setBy || ''; if (!by[k]) { by[k] = 0; order.push(k); } by[k]++; });
+      var tally = el('p', 'scd-tally'), ul = el('ul', 'scd-list');
+      tally.appendChild(el('span', 'scd-fl', 'Set By'));
+      tally.appendChild(scdSep(el('span', 'scd-tally-t', order.map(function (k) { return scdWho(names, k) + ' ' + by[k]; }).join(' \u00b7 '))));
+      c.appendChild(tally);
+      set.forEach(function (it) { ul.appendChild(scdSetItem(it, d, names, ul, false)); });
+      c.appendChild(scdEven(ul));
+    }
+    if (scdObj(d.week).frozen === true && (set.length || not.length)) c.appendChild(el('p', 'scd-frozen', 'Counted as of the end of that week. A later cancellation does not change it.'));
+    c.appendChild(el('h3', 'scd-h3 scd-h3--gap', 'Not Counted'));
+    if (!not.length) c.appendChild(scdEmptyLine('Every booking of this week counts.'));
+    else {
+      var u2 = el('ul', 'scd-list');
+      not.filter(function (it) { return it.quiet !== true; }).concat(not.filter(function (it) { return it.quiet === true; })).forEach(function (it) { u2.appendChild(scdSetItem(it, d, names, u2, true)); });
+      c.appendChild(scdEven(u2));
+    }
+    return c;
+  }
+  function scdPostsCard(L, names) {
+    var c = card(null, null), list = scdArr(L.posts);
+    c.appendChild(scdListHead('info', 'Missing IN and OUT Posts', list.length ? String(list.length) : ''));
+    if (!list.length) { c.appendChild(scdEmptyLine('Every shift of this week has its IN and its OUT.')); return c; }
+    var ul = el('ul', 'scd-list');
+    list.forEach(function (it) {
+      it = scdObj(it);
+      var li = el('li', 'scd-item'), ttl = el('div', 'scd-ttl');
+      ttl.appendChild(el('b', null, scdWho(names, it.key))); ttl.appendChild(el('span', 'scd-sub', it.label || scdDate(it.date)));
+      li.appendChild(ttl);
+      li.appendChild(scdFact('Posts', SCD_FLAG[it.flag] || capFirst(String(it.flag || ''))));
+      li.appendChild(scdFact('Dials', scdInt(it.dials)));
+      ul.appendChild(li);
+    });
+    c.appendChild(scdEven(ul, true));
+    return c;
+  }
+
+  // ---- 7. week by week: the last twelve weeks of the team or of one person ----
+  var SCD_HIST = [['hours', 'Hours'], ['dials', 'Dials'], ['dph', 'Dials per Hour'], ['hung', 'Hung Up Early'], ['convos', 'Convos'], ['asked', 'Asked'], ['set', 'Set'], ['met', 'Met'], ['signed', 'Signed']];
+  var SCD_TREND = [['dials', 'Dials'], ['dph', 'Dials per Hour'], ['convos', 'Convos 90+ Sec'], ['asked', 'Asked for the Appt'], ['set', 'Appts Set'], ['met', 'Appts Met']];
+  function scdHistVal(x, k) { // [text, number or null]
+    x = scdObj(x);
+    if (k === 'hung') return [scdPct(x.hung, x.dials), scdIs(x.hung) && x.dials > 0 ? x.hung / x.dials * 100 : null];
+    if (k === 'asked') return [scdPct(x.askedYes, x.askedN), scdIs(x.askedYes) && x.askedN > 0 ? x.askedYes / x.askedN * 100 : null];
+    if (k === 'hours' || k === 'dph') return [scdDec(x[k]), scdIs(x[k]) ? x[k] : null];
+    return [scdInt(x[k]), scdIs(x[k]) ? x[k] : null];
+  }
+  function scdHistory(d, names) {
+    var hist = scdArr(d.history).filter(function (h) { return h && h.start; }); if (!hist.length) return null;
+    var people = scdArr(d.people).filter(function (p) { return p && p.key != null && hist.some(function (h) { return !!scdObj(h.people)[p.key]; }); });
+    if (scd.hist !== 'team' && !people.some(function (p) { return p.key === scd.hist; })) scd.hist = 'team';
+    var c = card(null, null), head = el('div', 'cardhead scd-histhead'), who = scd.hist, seg = el('div', 'seg scd-seg'), sel = el('select', 'scd-histsel'), lab = el('label', 'scd-histlab', 'Show'), view = scdObj(d.week).start;
+    var pickOf = function (h) { return who === 'team' ? scdObj(h.team) : scdObj(scdObj(h.people)[who]); };
+    c.className += ' scd-hist';
+    head.appendChild(el('h2', null, 'Week by Week'));
+    seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Whose numbers');
+    [{ key: 'team', name: 'Team' }].concat(people).forEach(function (p) {
+      var b = el('button', null, p.key === 'team' ? 'Team' : String(p.name || p.key).split(' ')[0]), o = el('option', null, p.name || p.key);
+      b.type = 'button'; b.setAttribute('aria-pressed', String(who === p.key)); if (p.key !== 'team') b.setAttribute('aria-label', p.name || p.key);
+      b.setAttribute('data-scd', 'hist:' + p.key);
+      b.addEventListener('click', function () { scd.hist = p.key; scdDraw('hist:' + p.key); });
+      o.value = p.key; seg.appendChild(b); sel.appendChild(o);
+    });
+    sel.value = who; sel.addEventListener('change', function () { scd.hist = sel.value; scdDraw(); });
+    lab.appendChild(sel); head.appendChild(seg); head.appendChild(lab); c.appendChild(head);
+    c.appendChild(el('p', 'cap', (hist.length === 1 ? 'One week so far' : 'The last ' + hist.length + ' weeks, newest first') + (who === 'team' ? '. Hours and dials per hour count closers only.' : ' for ' + scdWho(names, who) + '.')));
+    // the trend of six figures as small columns, oldest on the left; the week on screen is the dark one and every value is in the table below.
+    // Somebody whose hours are not tracked has no dials per hour: that place shows the calls hung up early instead.
+    var old = hist.slice().reverse(), strip = el('div', 'scd-trends'), noHours = who !== 'team' && people.some(function (p) { return p.key === who && p.tracked === false; });
+    SCD_TREND.map(function (col) { return noHours && col[0] === 'dph' ? ['hung', 'Hung Up Early'] : col; }).forEach(function (col) {
+      var vals = old.map(function (h) { return scdHistVal(pickOf(h), col[0]); }), max = Math.max.apply(null, vals.map(function (x) { return x[1] || 0; }).concat([0]));
+      var box = el('div', 'scd-trend'), bars = el('div', 'scd-bars'), last = vals[vals.length - 1], cur = null;
+      old.forEach(function (h, i) { if (h.start === view) cur = vals[i]; });
+      box.appendChild(el('div', 'lab', col[1])); box.appendChild(el('div', 'scd-tv', (cur || last)[0]));
+      bars.setAttribute('role', 'img'); bars.setAttribute('aria-label', col[1] + ', ' + plural(old.length, 'week') + ', oldest first: ' + vals.map(function (x) { return x[0]; }).join(', '));
+      old.forEach(function (h, i) {
+        var bar = el('i', h.start === view ? 'is-on' : null), n = vals[i][1];
+        bar.style.height = n === null || !max ? '2px' : Math.max(3, Math.round(n / max * 100)) + '%';
+        if (n === null) bar.className += ' is-na';
+        bar.addEventListener('pointermove', function (e) { showTip(bar, [vals[i][0], col[1], h.label || h.start], e); }); // the table below has every value: the tip only adds
+        bar.addEventListener('pointerleave', hideTip);
+        bars.appendChild(bar);
+      });
+      box.appendChild(bars);
+      var ax = el('div', 'scd-axis'); ax.appendChild(el('span', null, scdDate(old[0].start))); ax.appendChild(el('span', null, scdDate(old[old.length - 1].start)));
+      box.appendChild(ax);
+      strip.appendChild(box);
+    });
+    if (old.length > 1) c.appendChild(strip);
+    var outer = el('div', 'rt rt--narrow scd-histtable'), w = el('div', 'tablewrap'), t = el('table'), thead = el('thead'), tr = el('tr'), tb = el('tbody'), cards = el('div', 'rt-cards');
+    var th0 = el('th', null, 'Week Of'); th0.setAttribute('scope', 'col'); tr.appendChild(th0);
+    SCD_HIST.forEach(function (col) { var th = el('th', 'num', col[1]); th.setAttribute('scope', 'col'); tr.appendChild(th); });
+    thead.appendChild(tr); t.appendChild(thead);
+    hist.forEach(function (h) {
+      var x = pickOf(h), row = el('tr', h.start === view ? 'scd-cur' : null), dc = el('article', 'dcard scd-wcard' + (h.start === view ? ' scd-cur' : '')), dl = el('dl'), first = el('td', 'scd-name');
+      first.appendChild(el('span', null, scdDate(h.start))); if (h.start === view) first.appendChild(el('span', 'scd-curtag', 'On Screen'));
+      row.appendChild(first);
+      dc.appendChild(el('h3', null, h.label || scdDate(h.start)));
+      SCD_HIST.forEach(function (col) {
+        var val = scdHistVal(x, col[0])[0], cell = el('div');
+        row.appendChild(el('td', 'num', val));
+        cell.appendChild(el('dt', null, col[1])); cell.appendChild(el('dd', 'num', val)); dl.appendChild(cell);
+      });
+      tb.appendChild(row); dc.appendChild(dl); cards.appendChild(dc);
+    });
+    t.appendChild(tb); w.appendChild(t); outer.appendChild(w); outer.appendChild(cards);
+    c.appendChild(outer);
+    return c;
+  }
+
+  // ---- 8. the three standing boxes and the rules ----
+  function scdBoxes(d) {
+    var boxes = scdArr(scdObj(d.notes).boxes), row = el('div', 'scd-boxes');
+    boxes.forEach(function (b, i) {
+      b = scdObj(b);
+      var c = el('section', 'card scd-box'), head = el('div', 'cardhead'), lines = scdLines(b.text), open = scd.form && scd.form.kind === 'box' && scd.form.id === b.key, mark = 'box:' + b.key;
+      head.appendChild(el('h2', null, b.title || 'Box ' + (i + 1)));
+      if (!open) { var ed = textBtn('Edit', function () { scdShow({ kind: 'box', id: b.key }, ['scdBoxTitle']); }); ed.setAttribute('data-scd', mark); ed.setAttribute('aria-label', 'Edit ' + (b.title || 'Box ' + (i + 1))); head.appendChild(ed); }
+      c.appendChild(head);
+      if (open) c.appendChild(scdNoteForm({ week: 'standing', key: b.key, title: b.title || '', text: b.text || '' }, mark));
+      else if (!lines.length) c.appendChild(scdEmptyLine('Nothing is written here yet.'));
+      else {
+        var ul = el('ul', 'scd-points');
+        lines.forEach(function (l) { ul.appendChild(el('li', null, l.replace(/^[\u2022\-\*]\s*/, ''))); });
+        c.appendChild(ul);
+      }
+      row.appendChild(c);
+    });
+    return row;
+  }
+  /** How the numbers are counted, in plain words. The text lives here: the answer's meta.rules is only a short label and is not shown. */
+  function scdRuleLines(d) {
+    var ytd = String(scdObj(d.ytd).label || '');
+    return [
+      'Weeks run Sunday to Saturday, New York time. Only outbound calls count.',
+      'Dials are first dials: a call to a number less than 10 minutes after the last call to that number is a redial and is not counted. Exactly 10 minutes counts. With Redials is every outbound call.',
+      'Hung Up Early: first dials that ended as a hang up, and first dials that did not connect but ran 10 seconds or more.',
+      'Convos: outbound calls of 90 seconds or more, redials included. Asked for the Appt: of the AI-scored outbound calls longer than 90 seconds, the ones where the caller asked for the appointment.',
+      'Hours come from the IN and OUT posts in the team chats: first IN to last OUT, breaks ignored. An IN with no OUT counts to the end of the last call. An OUT with no IN counts from the first call. A day with no posts counts 0.',
+      'Dials per Hour: first dials divided by the hours shown. Team hours add up the closers, and team dials per hour counts closers only.',
+      'Appts Set: seller consultations, counted in the week they were booked, not in the week of the appointment. A booking counts when, at the end of that week, it was in Calendly and not canceled, the seller had not said not coming or asked to reschedule, it was not a no show, and it was not a test or an entry from the owner\u2019s own Calendly login. A rebooking counts again. When the week ends its count is frozen: a later cancellation does not change it. Counts as Set, under Update, overrules the automatic answer.',
+      'Appts Met: appointments due in the week. A Yes or No recorded here always wins. Without one, an appointment whose time has passed counts as met unless the reminder said otherwise, and shows as Presumed Met until it is confirmed.',
+      'Signed, Under Contract and Closed come from what is recorded here. Year to date starts on January 1, or on the first day with numbers when that is later.' + (ytd ? ' On screen: ' + (/^\d{4}$/.test(ytd) ? 'all of ' + ytd : ytd.charAt(0).toLowerCase() + ytd.slice(1)) + '.' : '')
+    ];
+  }
+  function scdRules(d) {
+    var box = el('div', 'scd-rules');
+    box.appendChild(el('h3', 'lab', 'How the Numbers Are Counted'));
+    scdRuleLines(d).forEach(function (l) { box.appendChild(el('p', null, l)); });
+    return box;
+  }
+
+  // ---- forms: the portal's own fields; Saving, then the fresh numbers, or the reason and Try Again ----
+  /**
+   * Sends one change. The form stays exactly as it is until the answer. Saved: the answer's fresh week replaces the one on screen (or, when
+   * the answer brings none, or says it was saved but could not be read back, patch(data) changes what is on screen and the week is read
+   * again) and the form closes. Refused or lost: ui.fail shows the reason in the form, which keeps what was typed, and the field the
+   * answer names gets the keyboard.
+   */
+  function scdSend(payload, ui, doneText, focus, patch) {
+    if (scd.busy || !scd.data) return;
+    var s = scd, shown = String(scdObj(s.data.week).start || '');
+    s.busy = true; ui.busy(true);
+    dealApi(payload, function (res) {
+      if (s !== scd) return; // signed out since
+      s.busy = false;
+      if (!res.ok && res.saved !== true) {
+        ui.fail(res.offline || !res.error ? 'The portal didn\u2019t answer, so this may not be saved. Try again.'
+          : SCD_OLDRE.test(res.error) ? 'The portal needs its latest update before this can be saved.' : capFirst(res.error), res.field, !res.offline && !!res.error && !!res.field);
+        return;
+      }
+      s.form = null; s.draft = null; s.ask = ''; s.at = +new Date();
+      if (res.ok && (res.locked || res.empty || (res.week && Array.isArray(res.people) && String(res.week.start || '') === shown))) scdTake(res);
+      else { if (patch && s.data) patch(s.data); s.stale = true; } // saved, but the answer is not this week's numbers: read them again
+      scdDraw(focus);
+      say(doneText);
+    });
+  }
+  function scdFormEl(label) { var f = el('form', 'onb-info hr-form scd-form'); f.setAttribute('autocomplete', 'off'); f.setAttribute('aria-label', label); return f; }
+  /** Save, Cancel and the line that says what happened. Returns what scdSend needs. */
+  function scdActions(f, saveText, focus) {
+    var act = el('div', 'actions'), save = el('button', 'btn btn--gold', saveText), msg = el('p', 'hr-msg is-empty');
+    var close = function () { scd.form = null; scd.draft = null; scdDraw(focus); };
+    var cancel = hrBtn('btn--line', 'Cancel', close);
+    // the question before typed text is dropped: it stands in place of Save and Cancel, so there is one thing to decide
+    var q = el('div', 'actions scd-leave'), next = null;
+    var stay = hrBtn('btn--line', 'Keep Editing', function () { q.hidden = true; act.hidden = false; next = null; focusNow(save); });
+    var drop = hrBtn('btn--dark', 'Discard', function () { var go = next || close; next = null; scd.form = null; scd.draft = null; go(); });
+    q.hidden = true; q.setAttribute('role', 'group'); q.setAttribute('aria-label', 'Discard What You Typed?');
+    q.appendChild(el('span', 'scd-q', 'Discard What You Typed?')); q.appendChild(stay); q.appendChild(drop);
+    save.type = 'submit'; msg.setAttribute('role', 'status'); msg.setAttribute('aria-live', 'polite');
+    act.appendChild(save); act.appendChild(cancel); f.appendChild(act); f.appendChild(q); f.appendChild(msg);
+    scdUi = {
+      /** Something was typed: ask before go runs (see scdLeave). */
+      ask: function (go) { next = go; act.hidden = true; q.hidden = false; focusNow(stay); scdSee(q); },
+      /** Escape: the question is taken back; or it is asked when something was typed; or the form closes. Never while a change is on its way. */
+      esc: function () { if (save.disabled) return; if (!q.hidden) stay.click(); else if (scdDirty()) scdUi.ask(close); else close(); }
+    };
+    return {
+      act: act, msg: msg,
+      busy: function (on) { save.disabled = on; cancel.disabled = on; save.textContent = on ? 'Saving\u2026' : saveText; f.setAttribute('aria-busy', String(on)); msg.textContent = ''; msg.className = 'hr-msg is-empty'; },
+      /** typed: a mistake in what was typed (the button keeps its word, the field gets the keyboard); otherwise the change did not get through: Try Again. */
+      fail: function (text, field, typed) {
+        var at = field ? f.querySelector('[data-f="' + String(field).replace(/[^A-Za-z]/g, '') + '"]') : null;
+        save.disabled = false; cancel.disabled = false; save.textContent = typed ? saveText : 'Try Again'; f.setAttribute('aria-busy', 'false'); msg.textContent = text; msg.className = 'hr-msg bad'; msg.setAttribute('role', 'alert');
+        focusNow(at && !at.disabled && at.offsetParent !== null ? at : save);
+      }
+    };
+  }
+  /** A field that holds a long text: it takes the whole row of its form at every width. */
+  function scdLong(w) { w.className += ' scd-long'; return w; }
+  function scdArea(value, max, rows) { var t = el('textarea'); t.rows = rows; t.maxLength = max; t.value = value || ''; return t; }
+  /** A field of one line that grows with what is typed, so a long headline or status line reads in full on a phone. It holds no line break; Enter saves, as in any one-line field. */
+  function scdLine(value, max) {
+    var t = el('textarea', 'scd-line');
+    t.rows = 1; t.maxLength = max; t.value = String(value || '').replace(/\s*[\r\n]+\s*/g, ' ');
+    t.addEventListener('keydown', function (e) {
+      if (e.isComposing || (e.key !== 'Enter' && e.keyCode !== 13)) return; // Enter that only ends a composed character is left alone
+      e.preventDefault();
+      var b = t.form && t.form.querySelector('button[type="submit"]'); if (b && !b.disabled) b.click();
+    });
+    t.addEventListener('input', function () { if (/[\r\n]/.test(t.value)) t.value = t.value.replace(/\s*[\r\n]+\s*/g, ' '); scdGrow(t); });
+    setTimeout(function () { scdGrow(t); }, 0); // once it stands in the page
+    return t;
+  }
+  function scdGrow(t) {
+    if (!t || t.offsetParent === null) return;
+    var cs = getComputedStyle(t), edge = parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+    t.style.height = 'auto';
+    t.style.height = (cs.boxSizing === 'border-box' ? t.scrollHeight + edge : t.scrollHeight - pad) + 'px';
+  }
+  window.addEventListener('resize', function () { [].forEach.call(document.querySelectorAll('.scd-line'), scdGrow); }); // a turned phone: the lines break elsewhere
+  /** This Week's Focus, or one of the three boxes. n = { week, key, title (boxes only), text }. */
+  function scdNoteForm(n, focus) {
+    var box = n.key !== 'focus', f = scdFormEl(box ? 'Edit this box' : 'Edit this week\u2019s focus'), grid = el('div', 'fields'), title = scdLine(n.title, box ? 60 : 160);
+    title.setAttribute('data-f', 'title');
+    grid.appendChild(box ? hrField('scdBoxTitle', 'Title', title, true) : hrField('scdFocusTitle', 'Headline', title, true, 'Optional. Without one, the first line of the focus stands out.'));
+    var text = scdArea(n.text, 1500, box ? 7 : 6); text.setAttribute('data-f', 'text');
+    grid.appendChild(hrField(box ? 'scdBoxText' : 'scdFocusText', box ? 'Text' : 'Focus', text, true, box ? 'One point per line.' : 'Start a new line for each further point.'));
+    f.appendChild(grid);
+    scdKeep(f, null);
+    var ui = scdActions(f, box ? 'Save Box' : 'Save Focus', focus);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var t = title.value.replace(/\s+/g, ' ').replace(/^ | $/g, ''), x = text.value.replace(/^\s+|\s+$/g, '');
+      scdSend({ action: 'scorecardNote', week: n.week, view: String(scdObj(scd.data && scd.data.week).start || ''), key: n.key, title: t, text: x }, ui, box ? 'Box Saved.' : 'Focus Saved.', focus, function (data) {
+        var notes = data.notes = scdObj(data.notes);
+        if (!box) notes.focus = { title: t, text: x, updated: new Date().toISOString() };
+        else scdArr(notes.boxes).forEach(function (b) { if (b && b.key === n.key) { b.title = t; b.text = x; } });
+      });
+    });
+    return f;
+  }
+  /**
+   * The outcome of an appointment, or a signed listing.
+   *   'appt'     an appointment that was due: Met, Set By, whether it counts as set, the note, and what became of the listing
+   *   'set'      a booking of Set This Week or Not Counted whose outcome this answer does not carry: Set By and whether it counts as set
+   *   'stage'    a signed listing that came from an appointment: only what became of it
+   *   'listing'  a listing typed in by hand: everything, and Remove
+   *   'new'      a listing that is being typed in
+   */
+  function scdEditForm(mode, it, d, names, focus) {
+    var appt = mode === 'appt', brief = mode === 'set', hand = mode === 'listing' || mode === 'new';
+    var f = scdFormEl(mode === 'new' ? 'Add a listing' : (appt || brief ? 'Update ' : 'Edit ') + (it.lead || '')), grid = el('div', 'fields');
+    var people = scdArr(scdObj(d.options).people).filter(function (p) { return p && p.key != null; }).map(function (p) { return [String(p.key), p.name || String(p.key)]; });
+    var has = function (k) { return people.some(function (p) { return p[0] === k; }); }, who = [['', 'Not Recorded']].concat(people);
+    var fake = /^F-/.test(String(it.id || '')); // not in Calendly yet: it counts once it is booked there, a Yes here would change nothing
+    var cs = (appt || brief) && !fake ? scdCounts(d, it) : null, knows = typeof scdObj(d.week).frozen === 'boolean'; // knows: this server has the choice at all
+    var lead = null, town = null, credit = null, met = null, setBy = null, counts = null, note = null, stage = null, status = null, on = {}, onW = {}, statusW = null;
+    if (hand) {
+      lead = hrInput('text', it.lead, 80); lead.required = true; grid.appendChild(hrField('scdLead', 'Name', lead));
+      town = hrInput('text', it.town, 60); grid.appendChild(hrField('scdTown', 'Town', town));
+      credit = hrSelect(who, has(it.credit) ? it.credit : ''); grid.appendChild(hrField('scdCredit', 'Whose Lead', credit, true));
+    }
+    if (appt) { met = hrSelect([['', 'Not Yet'], ['yes', 'Yes'], ['no', 'No']], it.met === 'yes' || it.met === 'no' ? it.met : ''); grid.appendChild(hrField('scdMet', 'Met', met, !!cs)); }
+    if (appt || brief) {
+      setBy = hrSelect(who, has(it.setBy) ? it.setBy : '');
+      grid.appendChild(hrField('scdSetBy', 'Set By', setBy, false, fake ? 'Counts once it is booked in Calendly.' : !cs && knows ? 'Booked in another week. Open that week to change whether it counts as set.' : ''));
+      if (cs) { // Automatic = what the daily update decided; Yes or No overrules it. The line under the choice says what Automatic is for this booking.
+        counts = hrSelect([['', 'Automatic'], ['yes', 'Yes'], ['no', 'No']], cs.counts);
+        grid.appendChild(hrField('scdCounts', 'Counts as Set', counts, false, scdAutoText(cs)));
+      }
+      if (appt || typeof it.note === 'string') { note = scdArea(it.note, 1000, 3); grid.appendChild(scdLong(hrField('scdNote', scdMine('Note'), note, true))); }
+    }
+    var show = function () {};
+    if (!brief) {
+      var stages = [['signed', 'Signed'], ['contract', 'Under Contract'], ['closed', 'Closed'], ['lost', 'Did Not List']];
+      stage = hrSelect(hand ? stages : [['', 'None']].concat(stages), SCD_STAGE[it.stage] ? it.stage : hand ? 'signed' : '');
+      grid.appendChild(hrField('scdStage', appt ? 'Listing' : 'Stage', stage, true));
+      on = { signed: hrInput('date', it.signedOn), contract: hrInput('date', it.contractOn), closed: hrInput('date', it.closedOn) };
+      onW = { signed: hrField('scdSignedOn', 'Signed On', on.signed), contract: hrField('scdContractOn', 'Under Contract On', on.contract), closed: hrField('scdClosedOn', 'Closed On', on.closed) };
+      grid.appendChild(onW.signed); grid.appendChild(onW.contract); grid.appendChild(onW.closed);
+      status = scdLine(it.statusText, 200); statusW = scdLong(hrField('scdStatus', 'Status Line', status, true, 'What happens next, in a few words.'));
+      grid.appendChild(statusW);
+      if (hand) { note = scdArea(it.note, 1000, 3); grid.appendChild(scdLong(hrField('scdNote', 'Note', note, true))); }
+      show = function () { // the dates a stage has reached; a stage that is not chosen shows none
+        var s = stage.value, n = s === 'signed' ? 1 : s === 'contract' ? 2 : s === 'closed' ? 3 : 0;
+        onW.signed.hidden = n < 1; onW.contract.hidden = n < 2; onW.closed.hidden = n < 3; statusW.hidden = !s;
+        onW.signed.classList.toggle('wide', n === 1 || n === 3);
+        scdGrow(status); // it was hidden until now: as tall as its text
+      };
+      stage.addEventListener('change', show); show();
+    }
+    [[lead, 'lead'], [town, 'town'], [credit, 'credit'], [met, 'met'], [setBy, 'setBy'], [counts, 'counts'], [note, 'note'], [stage, 'stage'], [on.signed, 'signedOn'], [on.contract, 'contractOn'], [on.closed, 'closedOn'], [status, 'statusText']]
+      .forEach(function (x) { if (x[0]) x[0].setAttribute('data-f', x[1]); });
+    f.appendChild(grid);
+    scdKeep(f, show);
+    var ui = scdActions(f, mode === 'new' ? 'Add Listing' : appt || brief ? 'Save Update' : 'Save Listing', focus);
+    if (mode === 'listing') { // a hand-typed listing can be taken off again, after a yes
+      var rm = hrBtn('btn--line scd-rm', 'Remove This Listing', function () {
+        if (rm.getAttribute('data-sure') !== '1') { rm.setAttribute('data-sure', '1'); rm.lastChild.textContent = 'Yes, Remove It'; return; }
+        scdSend({ action: 'scorecardSave', kind: 'listing', id: it.id, week: scdObj(d.week).start, remove: true }, { busy: function (b) { ui.busy(b); rm.disabled = b; }, fail: function (t) { ui.fail(t); rm.disabled = false; } },
+          'Listing Removed.', 'addlisting', function (data) { var ls = scdObj(data.lists); ls.signed = scdArr(ls.signed).filter(function (x) { return !x || x.id !== it.id; }); });
+      });
+      ui.act.appendChild(rm);
+    }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var trim = function (x) { return x.value.replace(/^\s+|\s+$/g, ''); }, p;
+      if (brief) { // only what this form shows is sent: the server changes the keys it gets and leaves the rest alone
+        p = { action: 'scorecardSave', kind: 'appt', id: it.id, week: scdObj(d.week).start, setBy: setBy.value };
+        if (counts) p.counts = counts.value;
+        if (note) p.note = trim(note);
+        scdSend(p, ui, 'Update Saved.', focus, null);
+        return;
+      }
+      var s = stage.value, n = s === 'signed' ? 1 : s === 'contract' ? 2 : s === 'closed' ? 3 : 0;
+      p = { action: 'scorecardSave', kind: hand ? 'listing' : 'appt', id: mode === 'new' ? '' : it.id, week: scdObj(d.week).start, stage: s,
+        signedOn: n >= 1 ? on.signed.value : '', contractOn: n >= 2 ? on.contract.value : '', closedOn: n >= 3 ? on.closed.value : '', statusText: s ? trim(status) : '' };
+      if (hand) {
+        p.lead = trim(lead); p.town = trim(town); p.credit = credit.value; p.note = trim(note);
+        if (!p.lead) { ui.fail('Type the name first.', 'lead', true); return; }
+      }
+      if (appt) { p.met = met.value; p.setBy = setBy.value; p.note = trim(note); if (counts) p.counts = counts.value; }
+      if (n >= 1 && !p.signedOn) { ui.fail('Enter the day it was signed.', 'signedOn', true); return; } // Signed, Under Contract and Closed: without that day it is counted as signed in no week
+      if (s === 'closed' && !p.closedOn) { ui.fail('Enter the day it closed.', 'closedOn', true); return; }
+      if (mode === 'new') p.once = onceFor('scd|' + JSON.stringify(p)); // sent again after a lost answer: the same listing, never a second one
+      scdSend(p, ui, mode === 'new' ? 'Listing Added.' : appt ? 'Update Saved.' : 'Listing Saved.', focus, null);
+    });
+    return f;
+  }
+
+  // ---- Print Weekly Sheet: one letter page in the arrangement of the weekly sheet, through a hidden frame (the onbPrint way) ----
+  /** The Status column of the printed Signed Listings: the stage with its days, then the status line. The stage word stands there once:
+   *  "Signed Dec 8. Moves forward in January.", never "Signed. Signed Dec 8." and not again when the status line itself starts with it. */
+  function scdPrintStatus(x) {
+    var word = (SCD_STAGE[x.stage] || [])[1] || '', days = scdStageLine(x), text = String(x.statusText || '').replace(/^\s+|\s+$/g, ''), bits = [];
+    var starts = function (t, w) { return !!w && t.toLowerCase().indexOf(w.toLowerCase()) === 0; };
+    if (days) {
+      bits.push(days);
+      if (starts(text, days)) text = text.slice(days.length); // the same days again
+      else if (starts(text, word) && /^\s*([.,;:]|$)/.test(text.slice(word.length))) text = text.slice(word.length); // the bare stage word again
+      text = text.replace(/^[\s.,;:]+/, '');
+    } else if (word && !starts(text, word)) bits.push(word);
+    if (text) bits.push(text);
+    return bits.join('. ');
+  }
+  function scdPrintDoc(d, me) {
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); }
+    var names = scdNames(d), w = scdObj(d.week), L = scdObj(d.lists), t = scdObj(d.tiles), notes = scdObj(d.notes), target = scdTarget(d), cap = scdYtdCap(d), mine = function (what) { return me ? me + '\u2019s ' + what : what; };
+    var text = function (x) { return typeof x === 'string' ? x : x.textContent; };
+    var cols = function (shares) { return '<colgroup>' + shares.map(function (s) { return '<col style="width:' + s + '%">'; }).join('') + '</colgroup>'; };
+    var stat = function (n, label, sub) { return '<div class="st"><b>' + esc(n) + '</b><span>' + esc(label) + '</span><i>' + esc(sub) + '</i></div>'; };
+    var table = function (cls, heads, rows, shares) {
+      return '<table class="' + cls + '">' + cols(shares) + '<thead><tr>' + heads.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>'
+        + rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+    };
+    // The paper is one page. A long text is cut there at a word (the portal has all of it), and a list of lines stops when its room is used up.
+    var MORE = '\u2026 (more in the portal)';
+    var cut = function (x, max) { x = String(x == null ? '' : x).replace(/\s+/g, ' ').replace(/^ | $/g, ''); return x.length > max ? x.slice(0, max).replace(/\s+\S*$/, '') + MORE : x; };
+    var some = function (list, max) {
+      var out = [], used = 0, i;
+      for (i = 0; i < list.length; i++) {
+        if (used + list[i].length > max) { if (max - used >= 60) out.push(cut(list[i], max - used)); else if (out.length) out[out.length - 1] += MORE; else out.push(cut(list[i], max)); return out; }
+        out.push(list[i]); used += list[i].length;
+      }
+      return out;
+    };
+    var tall = function (x, per) { return Math.max(1, Math.ceil(String(x == null ? '' : x).length / per)); }; // how many lines a text takes in a column that holds about per letters
+    var rows = scdArr(d.people).map(function (p) { return { p: scdObj(p), team: false }; });
+    if (d.team) rows.push({ p: Object.assign({ name: 'Team' }, scdObj(d.team)), team: true });
+    var board = '<table class="board">' + cols([13, 8, 10.5, 9, 8, 7, 8.5, 6.5, 6.5, 7, 8, 8]) + '<thead><tr><th></th>' + SCD_COLS.map(function (c) { return '<th' + (c[0] === 'met' ? ' class="em"' : '') + '>' + esc(c[1]) + '</th>'; }).join('') + '</tr></thead><tbody>'
+      + rows.map(function (r) {
+        return '<tr' + (r.team ? ' class="team"' : '') + '><td class="nm">' + esc(r.p.name) + '</td>' + SCD_COLS.map(function (c) {
+          var cell = scdCell(r.p, c[0], r.team, target);
+          return '<td' + (c[0] === 'met' ? ' class="em"' : '') + '><b>' + esc(cell.main) + '</b>' + cell.subs.map(function (s) { return '<i>' + esc(text(s)) + '</i>'; }).join('') + '</td>';
+        }).join('') + '</tr>';
+      }).join('') + '</tbody></table>';
+    var focus = some(scdLines(scdObj(notes.focus).text), 600), ftitle = String(scdObj(notes.focus).title || '').replace(/^\s+|\s+$/g, ''), due = scdArr(L.due).map(scdObj), happened = due.filter(function (x) { return x.state === 'met' || x.state === 'presumed'; });
+    var per = scdMetPer(d);
+    var by = Object.create(null), order = [];
+    scdArr(L.setWeek).map(scdObj).forEach(function (x) { var k = x.setBy || ''; if (!by[k]) { by[k] = []; order.push(k); } by[k].push(x.lead || ''); });
+    var setLine = order.map(function (k) { return scdWho(names, k) + ' ' + by[k].length + ' (' + by[k].join(', ') + ')'; }).join('. ');
+    var notLine = scdArr(L.notCounted).map(scdObj).filter(function (x) { return x.quiet !== true; }).map(function (x) { return (x.lead || '') + (x.why ? ' (' + scdWhy(x.why) + ')' : ''); }).join(', '); // tests and the owner's own entries stay off the paper
+    var css = '@page{size:letter;margin:.4in}*{box-sizing:border-box}html,body{margin:0}'
+      + 'body{font:7.8pt/1.28 Lato,Arial,sans-serif;color:#17161a;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+      + '.band{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#101012;color:#fff;padding:7px 12px;border-bottom:2px solid #D3B36F}'
+      + '.band h1{font:600 14pt/1.1 "Playfair Display",Georgia,serif;margin:0}.band div{text-align:right;font-size:8.4pt;color:#f4f1ea}'
+      + '.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #d9d2c3;border-top:0;margin-bottom:5px}'
+      + '.st{text-align:center;padding:4px 8px 5px}.st + .st{border-left:1px solid #d9d2c3}.st b{display:block;font-size:17pt;line-height:1.05;font-weight:900}'
+      + '.st span{display:block;font-weight:700;font-size:8.2pt}.st i{display:block;font-style:normal;color:#5A5750;font-size:7pt}'
+      + '.focus{border-left:3px solid #101012;background:#FAF7F0;padding:5px 9px;margin-bottom:6px}.focus p{margin:0 0 2px}.focus p:last-child{margin:0}.focus p:first-child{font-weight:900;font-size:9pt}'
+      + 'h2{font:700 7.6pt/1.2 Montserrat,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:0;padding:3px 7px;background:#101012;color:#fff}'
+      + 'h2.gold{background:#7E5C22}h2 small{font:400 7pt Lato,Arial,sans-serif;letter-spacing:0;text-transform:none;color:#e9dfc8}'
+      + 'table{width:100%;border-collapse:collapse;table-layout:fixed}th{font:700 6.2pt/1.2 Montserrat,Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#5A5750;text-align:left;padding:3px 5px 2px;border-bottom:1px solid #d9d2c3}'
+      + 'td{padding:2px 5px;border-bottom:1px solid #ece8df;vertical-align:top;overflow-wrap:anywhere}td span{white-space:nowrap}'
+      + '.board th,.board td{text-align:center;padding:2px 2px 3px}.board thead th{background:#101012;color:#fff;border:0;padding:4px 2px;font-size:6pt}.board thead th.em{background:#7E5C22}'
+      + '.board td b{display:block;font-size:9.6pt;line-height:1.15;font-weight:900}.board td i{display:block;font-style:normal;font-size:6.2pt;line-height:1.2;color:#5A5750;white-space:nowrap}'
+      + '.board td.nm{text-align:left;font-weight:700;font-size:8.2pt;white-space:nowrap;vertical-align:middle;padding-left:6px}.board td{vertical-align:middle}.board td.em{background:#F4EEE1;border-left:1.5px solid #7E5C22;border-right:1.5px solid #7E5C22}'
+      + '.board tr.team td{background:#F4EEE1;border-top:1.5px solid #101012}.board tr.team td.em{border-bottom:1.5px solid #7E5C22}'
+      + '.rules{font-size:6.2pt;line-height:1.25;color:#5A5750;margin:3px 0 6px}'
+      + '.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.two > div > * + h2{margin-top:6px}'
+      + '.line{margin:3px 0 0;font-size:7.4pt}.line b{font-weight:900}'
+      + '.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}.bx{background:#FAF7F0;border:1px solid #eadfc6;padding:5px 8px}'
+      + '.bx h3{font:900 8.2pt/1.2 Lato,Arial,sans-serif;margin:0 0 2px}.bx ul{margin:0;padding:0 0 0 11px}.bx li{margin:0}'
+      + '.foot{margin-top:5px;font-size:6.4pt;color:#8a8478;display:flex;justify-content:space-between}'
+      + 'tr,.bx,.focus,.st,.line{break-inside:avoid;page-break-inside:avoid}h2{break-after:avoid;page-break-after:avoid}'
+      + '@media screen{body{background:#eceae5;padding:24px}.page{background:#fff;width:8.5in;min-height:11in;margin:0 auto;padding:.4in;box-shadow:0 1px 4px rgba(0,0,0,.15)}}';
+    var capLow = cap.charAt(0).toLowerCase() + cap.slice(1), cal = scdArr(L.calendar).map(scdObj), reb = scdArr(L.rebook).map(scdObj), signed = scdArr(L.signed).map(scdObj);
+    var noteOf = function (x) { return cut([x.statusText, x.note].filter(function (y) { return !!y; }).join(' '), 260); }, statusOf = function (x) { return cut(scdPrintStatus(x), 220); };
+    var whoOf = function (x) { return [x.lead, x.town].filter(function (y) { return !!y; }).join(', '); }, whatOf = function (x) { return cut(x.what, 160); };
+    var calWho = function (x) { return whoOf(x) + (SCD_REMIND[x.reminder] ? ' (' + SCD_REMIND[x.reminder][2] + ')' : ''); };
+    var perLine = per.length ? 'Appointments Met, ' + (/^In \d/.test(cap) ? capLow : cap) + ': ' + scdInt(scdObj(t.met).ytd) + '.' : '', setText = (setLine || 'none') + '.' + (notLine ? ' Not Counted: ' + notLine + '.' : '');
+    var metBlock = '<h2>Appointments Met <small>' + esc(scdInt(scdObj(t.met).week)) + ' this week, ' + esc(scdInt(scdObj(t.met).ytd)) + ' ' + esc(capLow) + '</small></h2>'
+      + (happened.length ? table('', ['Who', 'Set By', mine('Note')], happened.map(function (x) {
+        return ['<b>' + esc(x.lead) + '</b><br>' + esc(x.town ? x.town + (x.when ? ', ' : '') : '') + '<span>' + esc(x.when) + '</span>' + (x.state === 'presumed' ? '<br>Presumed, to confirm' : ''), esc(scdWho(names, x.setBy)), esc(noteOf(x))];
+      }), [40, 20, 40]) : '<p class="line">None this week.</p>')
+      + (per.length ? '<p class="line"><b>' + esc(perLine) + '</b> ' + esc(per.join(', ')) + '.</p>' : '');
+    var signedBlock = '<h2 class="gold">Signed Listings</h2>'
+      + (signed.length ? table('', ['Who', 'Whose Lead', 'Status'], signed.map(function (x) {
+        return ['<b>' + esc(x.lead) + '</b>' + (x.town ? ', ' + esc(x.town) : ''), esc(scdWho(names, x.credit)), esc(statusOf(x))];
+      }), [30, 20, 50]) : '<p class="line">None open.</p>')
+      + '<p class="line"><b>Set This Week (' + esc(String(scdArr(L.setWeek).length)) + '):</b> ' + esc(setLine || 'none') + '.' + (notLine ? ' <b>Not Counted:</b> ' + esc(notLine) + '.' : '') + '</p>';
+    var rebBlock = '<h2 class="gold">Rebook These</h2>'
+      + (reb.length ? table('', ['Who', 'What Happened', 'Owner'], reb.map(function (x) {
+        return [esc(whoOf(x)), esc(whatOf(x)), esc(x.owner ? scdWho(names, x.owner) : '')];
+      }), [36, 39, 25]) : '<p class="line">Nobody.</p>');
+    // How tall each block stands, in lines of text (a heading 1.5, the heads of a table 1). Rebook These goes under the column that is shorter
+    // with it, and the calendar, which can be long, shows its next 14 and then as many more as the other column is tall: the two columns end
+    // about level and the page is no longer than its longer list. What the paper leaves out is said in one line ("And 9 More in the Portal").
+    var sum = function (list, fn) { var n = 0; list.forEach(function (x) { n += fn(x); }); return n; };
+    var hMet = 1.5 + (happened.length ? 1 + sum(happened, function (x) { return Math.max(2 + (x.state === 'presumed' ? 1 : 0), tall(noteOf(x), 34)); }) : 1) + (per.length ? tall(perLine + ' ' + per.join(', '), 96) : 0);
+    var hSigned = 1.5 + (signed.length ? 1 + sum(signed, function (x) { return Math.max(tall(whoOf(x), 24), tall(statusOf(x), 42)); }) : 1) + tall('Set This Week (0): ' + setText, 96);
+    var hReb = 1.5 + (reb.length ? 1 + sum(reb, function (x) { return Math.max(tall(whoOf(x), 30), tall(whatOf(x), 32)); }) : 1);
+    var calTall = function (n) { return 1.5 + (cal.length ? 1 + sum(cal.slice(0, n), function (x) { return tall(calWho(x), 36); }) + (n < cal.length ? 1 : 0) : 1); };
+    var shown = cal.length <= 15 ? cal.length : 14, rebLeft = Math.abs(hMet + hSigned + hReb - calTall(shown)) <= Math.abs(hMet + hSigned - calTall(shown) - hReb);
+    while (shown < cal.length && (rebLeft ? 0 : hReb) + calTall(shown + 1) <= hMet + hSigned + (rebLeft ? hReb : 0)) shown++;
+    if (cal.length - shown === 1) shown = cal.length; // one more row is no taller than the line that says one is left out
+    var calBlock = '<h2 class="calh" data-all="' + cal.length + '">On ' + esc(mine('Calendar')) + (shown < cal.length ? ' <small>Next ' + shown + ' of ' + cal.length + '</small>' : '') + '</h2>'
+      + (cal.length ? table('cal', ['When', 'Who', 'Set By'], cal.slice(0, shown).map(function (x) {
+        return ['<span>' + esc(x.when) + '</span>', esc(calWho(x)), esc(x.setBy ? scdWho(names, x.setBy) : '')];
+      }), [32, 43, 25]) + (shown < cal.length ? '<p class="line more">And ' + (cal.length - shown) + ' more in the portal.</p>' : '') : '<p class="line">Nothing upcoming.</p>');
+    var left = metBlock + signedBlock + (rebLeft ? rebBlock : ''), right = calBlock + (rebLeft ? '' : rebBlock);
+    var boxes = scdArr(notes.boxes).map(scdObj).filter(function (b) { return b.title || b.text; }).map(function (b) {
+      return '<div class="bx"><h3>' + esc(b.title) + '</h3><ul>' + some(scdLines(b.text).map(function (l) { return l.replace(/^[\u2022\-\*]\s*/, ''); }), 400).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></div>';
+    }).join('');
+    return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Closing Team Weekly Scorecard - ' + esc(w.label) + '</title>'
+      + '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Montserrat:wght@700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">'
+      + '<style>' + css + '<' + '/style></head><body><div class="page"><div class="fit"><div class="sheet">'
+      + '<header class="band"><h1>Closing Team Weekly Scorecard</h1><div>Results: ' + esc(w.label) + '</div></header>'
+      + '<div class="stats">' + stat(scdInt(scdObj(t.met).week), 'Appointments Met', scdInt(scdObj(t.met).ytd) + ' ' + cap.charAt(0).toLowerCase() + cap.slice(1))
+      + stat(scdInt(scdObj(t.signed).week), 'Listings Signed', scdInt(scdObj(t.signed).ytd) + ' ' + cap.charAt(0).toLowerCase() + cap.slice(1))
+      + stat(scdInt(scdObj(t.set).week), 'Seller Appts Set', scdInt(scdObj(t.set).last) + ' last week') + '</div>'
+      + (focus.length || ftitle ? '<div class="focus">' + (ftitle ? [ftitle] : []).concat(focus).map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>' : '')
+      + '<h2>Scoreboard <small>Small Numbers Show the Change From Last Week, or the Year to Date</small></h2>' + board
+      + '<p class="rules">' + esc(scdRuleLines(d).join(' ')) + '</p>'
+      + '<div class="two"><div>' + left + '</div><div>' + right + '</div></div>'
+      + (boxes ? '<div class="boxes">' + boxes + '</div>' : '')
+      + '<div class="foot"><span>Printed ' + esc(fmtDate(new Date())) + ' from the Agent Portal</span><span>' + esc(scdObj(d.meta).updated ? 'Numbers updated ' + whenText(d.meta.updated) : '') + '</span></div>'
+      + '</div></div></div></body></html>';
+  }
+  function scdPrint() {
+    if (!scd.data) return;
+    var html = scdPrintDoc(scd.data, firstName());
+    var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (ios) { // iPhone and iPad print the whole page from a frame: the sheet opens in a tab of its own instead (Share, then Print)
+      var url = URL.createObjectURL(new Blob([html], { type: 'text/html' })), tab = window.open(url, '_blank');
+      if (tab) { setTimeout(function () { URL.revokeObjectURL(url); }, 120000); return; }
+      URL.revokeObjectURL(url);
+    }
+    var old = $('scdPrintFrame'); if (old) old.parentNode.removeChild(old);
+    var f = document.createElement('iframe'); f.id = 'scdPrintFrame'; f.title = 'Printable weekly sheet';
+    f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+    f.style.cssText = 'position:fixed;left:-10000px;top:0;width:816px;height:1056px;border:0';
+    f.onload = function () {
+      var w = f.contentWindow, done = false;
+      // one letter page: a week that is longer is made smaller until it fits (10.2in inside the margins, 96 to the inch; the frame is as wide as the paper).
+      // Never smaller than 75 percent: below that the figures are hard to read, so a week that is longer still runs on to a second page.
+      function fit() {
+        var d = w.document, box = d.querySelector('.fit'), sheet = d.querySelector('.sheet'), z = 1, h, i;
+        if (!box || !sheet) return;
+        // Before the type goes below 85 percent the calendar gives up its last rows, while its column is the longer one and never below its
+        // next 14. The line under it says how many more are in the portal.
+        var tb = d.querySelector('table.cal'), head = d.querySelector('h2.calh'), two = d.querySelector('.two');
+        if (tb && head && two && box.offsetHeight > 968) {
+          var col = tb.parentNode, other = two.children[0] === col ? two.children[1] : two.children[0], rows = tb.tBodies[0].rows, all = +head.getAttribute('data-all') || rows.length;
+          var more = col.querySelector('p.more'), small = head.querySelector('small'), foot = function (c) { var l = c && c.lastElementChild; return l ? l.getBoundingClientRect().bottom : 0; };
+          sheet.style.zoom = '0.85';
+          while (box.offsetHeight > 968 && rows.length > 14 && foot(col) > foot(other) + 4) {
+            tb.tBodies[0].removeChild(rows[rows.length - 1]);
+            if (!more) { more = d.createElement('p'); more.className = 'line more'; col.insertBefore(more, tb.nextSibling); }
+            if (!small) { small = d.createElement('small'); head.appendChild(d.createTextNode(' ')); head.appendChild(small); }
+            more.textContent = 'And ' + (all - rows.length) + ' more in the portal.'; small.textContent = 'Next ' + rows.length + ' of ' + all;
+          }
+          sheet.style.zoom = '1';
+        }
+        for (i = 0; i < 5 && (h = box.offsetHeight) > 968; i++) { z = Math.max(0.75, Math.floor(z * 968 / h * 990) / 1000); sheet.style.zoom = String(z); }
+        // smaller type puts more words on a line, so that first answer is smaller than the page needs: as large again as still fits
+        for (i = 0; i < 40 && z < 1; i++) {
+          var up = Math.min(1, Math.round((z + 0.01) * 1000) / 1000);
+          sheet.style.zoom = String(up);
+          if (box.offsetHeight > 968) { sheet.style.zoom = String(z); break; }
+          z = up;
+        }
+        f.setAttribute('data-fit', String(z));
+      }
+      function go() { if (done) return; done = true; try { fit(); } catch (e) {} try { w.focus(); w.print(); } catch (e2) {} }
+      if (w.document.fonts && w.document.fonts.ready) { w.document.fonts.ready.then(go); setTimeout(go, 3000); } else setTimeout(go, 800);
+    };
+    f.srcdoc = html;
+    document.body.appendChild(f);
+  }
+  /* SCORECARD: script end */
   // ---------- app shell (spec 01): run modes, bottom tab bar, sheets, install help, splash, offline, toast, pull to refresh ----------
   // The run mode was set on <html> by the head script: pl-frame (inside the Lofty iframe or Apps Script's own frame),
   // pl-shell (the page on its own), pl-standalone (opened from the home screen), pl-native (the later store app).
@@ -8622,7 +10196,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   }
   /** Someone may be typing in this section: a checklist form, a form of Agent Files, or the Google form of Submit a Deal. A redraw would empty it. */
   function midForm() {
-    return state.tab === 'onboarding' ? !!(onb.form || onb.item) : state.tab === 'agentfiles' ? isHr() && !!(hr.form || hr.upCat || hr.confirm) : state.tab === 'submit' && !isDemo();
+    return state.tab === 'scorecard' ? scdMid() : state.tab === 'onboarding' ? !!(onb.form || onb.item) : state.tab === 'agentfiles' ? isHr() && !!(hr.form || hr.upCat || hr.confirm) : state.tab === 'submit' && !isDemo();
   }
   // ---- pull to refresh: the installed app on touch, only at the very top, never against normal scrolling ----
   function ptrInit() {
@@ -10596,6 +12170,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     nav.classList.toggle('many', visibleSections().length > 7); // admins: 8 tabs (9 with Agent Files), tighter spacing on small laptops
     nav.classList.toggle('many9', visibleSections().length > 8);
     nav.classList.toggle('many10', visibleSections().length > 9); // PASS4-3: the owners (Agent Files)
+    nav.classList.toggle('many11', visibleSections().length > 10); // SCORECARD: eleven sections
     visibleSections().forEach(function (s) {
       var b = el('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.tab = s.id;
       b.appendChild(svgIcon(s.icon, 'ti')); b.appendChild(tabLabel(s.label));
@@ -10617,6 +12192,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     if (stat === 'brok') { state.psub = 'brok'; stat = ''; } // PASS3-2: Brokerage Cut on Home opens the Brokerage sub-tab
     dealsReset(); if (stat) state.dstat = stat; // the deals list opens on All, or on the status asked for
     if (id === 'agentfiles') { hr.open = null; hr.form = null; hr.confirm = null; hr.upCat = ''; hr.msg = null; hrRevoke(); } // the list of agents
+    if (id === 'scorecard') scdOpen(); // SCORECARD: the tab always opens on this week, with no form open
     closeAllSheets(); toastOff();
     state.tab = id; state.anim = true; hideTip(); setNav(false); render(); window.scrollTo(0, 0); siteHead();
     askAgain(from === 'submit' && id !== 'submit' ? 'sent' : ''); // a deal may have been sent; or a midnight passed in another section
@@ -10705,6 +12281,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     if (!canFell() && state.psub === 'fell') state.psub = '';
     if ((fell.src || fell.items || fell.loading) && (!canFell() || fell.hr !== isHr())) fellReset(); // Access changed: a list for the whole office is dropped at once
     if (!isHr() && (hr.data || hr.open || hr.loading)) hrReset(); // Access no longer "Admin": nothing of Agent Files stays in memory
+    if (!scdCan() && scdHas()) scdReset(); // SCORECARD: no longer this login's section: nothing of it stays in memory
     document.querySelectorAll('#tabs button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)); });
     markTabbar();
     if (briefOn && briefOn.gen !== sessGen) briefOff();
@@ -10718,6 +12295,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       t === 'lenders' ? viewPreferred() :
       t === 'links' ? viewUseful() :
       t === 'onboarding' ? viewOnboarding() :
+      t === 'scorecard' ? viewScorecard() : // SCORECARD
       t === 'agentfiles' ? viewAgentFiles() :
       t === 'profile' ? viewProfile() :
       t === 'training' ? viewLinks('training', 'Training', 'Videos and how-tos from the office.', 'Training will appear here soon.') :
@@ -10922,6 +12500,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
         }
         if (saves === meSaves) pf.old = false; // PASS4-2
         if (mode !== 'refresh') { animSeen = {}; fellReset(); pf = pfFresh(); } // a new sign-in animates again; a refresh never does (Fell Through starts empty; after a refresh it sees the new deals and asks again)
+        if (mode !== 'refresh') scdReset(); else scdStale(); // SCORECARD: a new sign-in starts empty; Refresh reads it again
         (res.deals || []).forEach(function (d) { if (d && typeof d.agent === 'string') d.agent = typedText(d.agent); });
         if (mode === 'refresh' && saves !== meSaves && state.data && state.data.user && res.user) { res.goals = state.data.goals; res.user.photo = state.data.user.photo; pfKeep(res); } // PASS3-3: a photo or goal saved meanwhile stays (this answer may be older)
         calm = quiet === 'self' && state.day === todayIso() && sameAnswer(state.data, res);
@@ -10937,6 +12516,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
         document.body.classList.add('signed-in');
         if (calm) { // nothing new: the page stays as it stands, only its time moves on (Agent Files has a list of its own)
           acctFill(); if (state.tab === 'agentfiles') hrLoad();
+          scdTick(); // SCORECARD: its own answer may be old although the portal's is not
           if (after) after(res);
           return;
         }
@@ -11048,6 +12628,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     animSeen = {}; animStop();
     onb.pending = 0; onb.status = ''; onb.err = ''; onb.form = null; onb.item = null; onb.confirmArchive = false;
     hrReset(); fellReset(); // Agent Files and Fell Through: no list, file or link survives Lock
+    scdReset(); // SCORECARD: no figure, name, note or printed sheet survives Lock
     lstDrop(); // PASS4-3
     hideTip(); $('status-live').textContent = ''; // PASS3-2: nor a figure in the tooltip or in what was last read out
     $('chpw').hidden = true;
