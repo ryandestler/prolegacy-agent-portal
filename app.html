@@ -15,8 +15,8 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
-<meta name="pl-build" content="20270102-0502-092ef44e">
-<script>window.PL_BUILD="20270102-0502-092ef44e";</script>
+<meta name="pl-build" content="20270102-0654-d7cba0be">
+<script>window.PL_BUILD="20270102-0654-d7cba0be";</script>
 <meta name="robots" content="noindex, nofollow">
 <script>
 /* run mode, set on <html> before the first paint (app shell, spec 01):
@@ -2901,7 +2901,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 }
 
 /* ---- two cards side by side; one alone takes the row and puts its lines in two columns, and so do two that would not end level (is-stack, set by scdLevel) ---- */
-.scd-two{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);margin-bottom:var(--gap)}
+.scd-two{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);margin-bottom:var(--gap);overflow-anchor:none} /* scdLevel measures the cards without their air: the browser must not move the page for that */
 .scd .scd-two > .card{margin-bottom:0}
 @media (min-width:1240px){.scd-two:not(.is-one):not(.is-stack):not(.scd-boards){grid-template-columns:repeat(2,minmax(0,1fr))}.scd-two:is(.is-one,.is-stack) .scd-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}.scd-two:is(.is-one,.is-stack) .scd-rows > .scd-row:nth-child(2){border-top:0}.scd-two:is(.is-one,.is-stack) .scd-rows > .scd-row.is-open,.scd-two:is(.is-one,.is-stack) .scd-rows > .scd-row:only-child{grid-column:1 / -1}}
 @media (min-width:1280px){.scd-boards:not(.is-one){grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -2981,7 +2981,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 .scd-private{margin-top:8px}
 .scd-lockline{font-size:12.5px;font-weight:700;color:var(--ink2)}
 
-/* ---- Appointments That Happened: the facts on the left, a bordered field for the note on the right half ---- */
+/* ---- Appointments That Happened: the facts on the left, the notes on the right half ---- */
 .scd-hap .scd-lh{border-bottom:0;padding-bottom:4px}
 .scd-hhead{display:none}
 .scd-ht > .scd-part{padding:12px 0 8px;border-bottom:1px solid var(--line2)}
@@ -2996,14 +2996,6 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 .scd-h-more .scd-acts{margin-top:10px}
 .scd-h-note{margin-top:10px}
 .scd-h-form{grid-column:1 / -1}
-.scd-note{min-height:104px;padding:10px 14px;border:1px solid var(--line2);border-radius:var(--r);background:#fff;font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
-.scd-note.can{cursor:text}
-.scd-note.can:hover{border-color:var(--goldink)}
-.scd-note.is-empty{color:var(--ink2);background:#FDFCF9}
-.scd-note .textlink{min-height:28px;padding:4px 0}
-.scd-note-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;margin-top:4px}
-.scd-note-f .textlink{min-height:28px;padding:4px 0;margin-left:auto}
-@media (pointer:coarse){.scd-note .textlink,.scd-note-f .textlink{min-height:44px}}
 @media (min-width:700px) and (max-width:1099px){
   .scd-hrow{grid-template-columns:minmax(0,42fr) minmax(0,58fr);grid-template-rows:repeat(5,auto) 1fr;gap:2px 24px}
   .scd-hrow > *{grid-column:1}
@@ -3011,7 +3003,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   .scd-hrow > .scd-h-form{grid-column:1 / -1}
 }
 @media (min-width:1100px){
-  .scd-hhead,.scd-hrow{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,11.5fr) minmax(0,10.5fr) minmax(0,10fr) minmax(140px,11.5fr) minmax(0,45fr);column-gap:16px}
+  .scd-hhead,.scd-hrow{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,11.5fr) minmax(0,10.5fr) minmax(0,10fr) minmax(140px,11.5fr) minmax(260px,45fr);column-gap:16px}
   .scd-hhead{padding:8px 0;border-bottom:1px solid var(--line2);font:700 11px/1.3 var(--label);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
   .scd-hrow{grid-template-rows:auto 1fr;padding:16px 0}
   .scd-hrow > .scd-h-date{font-weight:700}
@@ -3023,6 +3015,96 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   .scd-hrow > .scd-h-more{grid-column:1 / 6;grid-row:2}
   .scd-hrow > .scd-h-note{grid-column:6;grid-row:1 / 3;margin:0}
   .scd-hrow > .scd-h-form{grid-row:3}
+}
+
+/* ---- the notes of an appointment: a short, calm list of lines. No frame, no bubble, one thin line between two entries ---- */
+.scd-th{min-width:0}
+.scd-es,.scd-dropcard ul{list-style:none;margin:0;padding:0}
+.scd-e{position:relative;padding:14px 0;border-top:1px solid rgba(16,16,18,.1)}
+.scd-e:first-child{padding-top:0;border-top:0}
+.scd-e:last-child{padding-bottom:0}
+.scd-e:focus,.scd-r-lt:focus{outline:none}
+.scd-e-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;min-height:22px;font-size:14px;line-height:1.5}
+.scd-e-t{font:600 11px/1.5 var(--label);letter-spacing:.02em;color:var(--goldink)}
+.scd-e-at{font-size:13px;color:var(--ink2);white-space:nowrap}
+.scd-e-end{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;margin-left:auto}
+.scd-e-s{font-size:12px;line-height:1.5;color:var(--ink2)}
+.scd-e-s.is-bad{color:var(--ink);font-weight:700}
+.scd-e-x{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;max-width:30em;margin:2px 0 0;font-size:15px;line-height:1.5;text-wrap:pretty;white-space:pre-line;overflow-wrap:anywhere}
+.scd-e-x.is-full{display:block;overflow:visible}
+.scd-e-why{max-width:40em;margin:2px 0 0;font-size:13px;line-height:1.5;color:var(--ink2)}
+.scd-e.is-off .scd-e-top{color:var(--ink2)}
+.scd-e-ask{margin-top:8px}.scd-e-ask .scd-q{flex:1 1 100%;margin:0}
+/* quiet words that can be pressed: Take Off, 3 Notes, Add a Note on a line of Coming Up, Show All. The area to press is 44px high and takes no room */
+.scd-off,.scd-link{position:relative;display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:-11px -10px;padding:0 10px;border:0;background:none;font:700 13px/1.5 var(--font);color:var(--goldink);text-align:left;cursor:pointer}
+.scd-off{margin:-12px -10px;font-size:12px;font-weight:400;color:var(--ink2);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.scd-off:hover,.scd-link:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.scd-off:focus-visible,.scd-link:focus-visible{outline:2px solid var(--focus);outline-offset:-8px;border-radius:12px}
+.scd-tog svg{width:13px;height:13px;stroke-width:2.2;transition:transform .15s}
+[aria-expanded="true"].scd-tog svg,[aria-expanded="true"] > .scd-tog svg{transform:rotate(180deg)}
+.scd-e-more[hidden]{display:none}.scd-e-more{margin:-9px -10px}
+.scd-th-f{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:12px}
+.scd-th-f:first-child{margin-top:0}
+.scd-th-0{font-size:14.5px;color:var(--ink2)}
+.scd-th-m{flex:1 1 100%;margin:0}
+.scd-nl .scd-th{max-width:760px;margin-top:10px}
+.scd-r-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px;margin:3px 0 0;font-size:14px;line-height:1.45}
+.scd-r-links .scd-link:not(.scd-tog){font-weight:400;color:var(--ink2);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.scd-r-links .scd-link:not(.scd-tog):hover{color:var(--ink)}
+.scd-r-thread{padding-top:8px}
+.scd-r-two{display:flex;flex-wrap:wrap;gap:8px}
+.scd-r-last{display:flex;align-items:baseline;justify-content:space-between;gap:4px 18px;margin-top:2px}
+.scd-r-lt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-width:0;max-width:39em;margin:0;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.scd-r-last .scd-tog{flex:none}.scd-r-lw{min-width:0}.scd-r-lw .scd-e-s{display:block}
+.scd-count{display:block;font-weight:700}.scd-count[hidden]{display:none}.scd-count.is-over{color:#b3261e}
+.scd-tonotes{margin:14px 0;font-size:14px;line-height:1.45;color:var(--ink2)}
+.scd-dropform h3{margin:0 0 12px;font:900 15px/1.35 var(--font)}
+.scd-backform .scd-q{margin:0 0 4px;font-size:15px}.scd .scd-backform .fields{margin-top:10px;max-width:360px;grid-template-columns:minmax(0,1fr)}
+@media (pointer:coarse){.scd-tonotes .scd-inl{display:inline-flex;align-items:center;min-height:44px}}
+/* the Dropped list: one line at the end of Rebook These. Opened, a card of its own: it hangs on that card, or lies under both cards where Coming Up stands beside it */
+.scd-drops{margin-top:14px;border-top:1px solid var(--line2)}
+.scd-drops-b{display:flex;align-items:center;justify-content:space-between;gap:16px;width:calc(100% + 16px);min-height:44px;margin:0 -8px -10px;padding:0 8px;border:0;background:none;color:var(--ink);font:900 14px/1.3 var(--font);text-align:left;cursor:pointer}
+.scd-drops-b .scd-link{min-height:0;margin:0;padding:0}
+.scd-drops-b:focus-visible{outline:2px solid var(--focus);outline-offset:-4px;border-radius:6px}
+.scd-dropcard{container-type:inline-size}
+.scd-dropcard h3{margin:0;font:400 13px/1.5 var(--font);color:var(--ink2)}
+.scd .scd-two > .card:has(+ .scd-dropcard){border-bottom-color:transparent;border-bottom-left-radius:0;border-bottom-right-radius:0;box-shadow:none}
+.scd .scd-two > .scd-dropcard{margin-top:calc(-1px - var(--gap));border-top:0;border-top-left-radius:0;border-top-right-radius:0;padding-top:0}
+@media (min-width:1240px){
+  .scd .scd-two:not(.is-stack) > .card:has(+ .scd-dropcard){border-bottom-color:var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+  .scd .scd-two:not(.is-stack) > .scd-dropcard{grid-column:1 / -1;grid-row:2;margin-top:0;border-top:1px solid var(--line);border-radius:var(--r);padding-top:18px}
+  .scd-two:not(.is-stack) > .scd-dropcard h3{font:600 var(--t-card)/1.25 var(--display);color:var(--ink)}
+  .scd-two:not(.is-stack) > .scd-dropcard + .card{grid-column:2;grid-row:1}
+}
+.scd-drow{display:grid;grid-template-columns:minmax(0,1fr);gap:3px 20px;align-items:baseline;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.scd-drow > *{min-width:0}
+.scd-d-why{max-width:32em;margin:0;font-size:14.5px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.scd-d-by{display:flex;flex-wrap:wrap;gap:0 14px;align-items:baseline;margin:0;font-size:13px;line-height:1.5;color:var(--ink2)}
+.scd-d-act{margin-top:4px}
+.scd-drow > :is(.scd-d-th,.scd-form){margin-top:8px}
+@container (min-width:560px){
+  .scd-drow{grid-template-columns:minmax(0,1fr) auto}
+  .scd-drow > *{grid-column:1}
+  .scd-drow > .scd-d-act{grid-column:2;grid-row:1 / 3;margin:0;justify-self:end}
+  .scd-drow > :is(.scd-d-th,.scd-form){grid-column:1 / -1}
+}
+@container (min-width:1000px){
+  .scd-drow{grid-template-columns:minmax(0,22fr) minmax(0,44fr) minmax(0,24fr) 180px} /* the last one is as wide as its longest words: every row is a grid of its own */
+  .scd-drow > .scd-r-name{grid-column:1}.scd-drow > .scd-d-why{grid-column:2;grid-row:1}.scd-drow > .scd-d-by{grid-column:3;grid-row:1}.scd-drow > .scd-d-act{grid-column:4;grid-row:1}
+  .scd-drow > .scd-e-why{grid-column:2}
+}
+/* the form that drops a seller: name and reason side by side, the words below, or beside them where the card is wide */
+.scd-r-form{container-type:inline-size}.scd-r-last + .scd-r-form,.scd-r-side + .scd-r-form{padding-top:8px} /* padding, not margin: scdLevel measures it */
+.scd .scd-dropform{margin:0;padding:14px 16px 16px}
+@container (min-width:1000px){.scd .scd-dropform .fields{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,2fr)}.scd .scd-dropform .fields:not(:has(#scdMe)){grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.scd-dropform .fields > .field.scd-long{grid-column:auto}}
+@media (max-width:699px){
+  .scd-e-end{margin-left:0}.scd-e-top{gap:0 8px}
+  .scd-r-two{width:100%;margin-top:5px}.scd-r-two .btn{flex:1 1 0;padding-left:8px;padding-right:8px;justify-content:center}
+  .scd-r-last{flex-direction:column;align-items:flex-start}
+  .scd :is(.scd-noteform,.scd-dropform,.scd-backform) .fields{grid-template-columns:minmax(0,1fr)}
+  :is(.scd-noteform,.scd-dropform,.scd-backform) .actions:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr)}
+  :is(.scd-noteform,.scd-dropform,.scd-backform) .actions .btn{width:100%;justify-content:center}
+  :is(.scd-noteform,.scd-dropform,.scd-backform) :is(select,textarea){font-size:16px}
 }
 
 /* ---- Appointments Set This Week (by closer) and Did Not Happen This Week: tables in the look of Appointments That Happened. Every cell has its place by name; below 1100px the closer stands over the rows, below 700px a row is a short list ---- */
@@ -3043,7 +3125,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 .scd-a-more b{color:var(--ink)}
 .is-set .scd-a-by b{font-weight:900}.is-set .scd-a-by .scd-n{margin-left:6px}
 .scd-a-by.is-open-by b{color:#8A4B12}
-.scd-a-note{display:flex;align-items:baseline;margin-top:6px;color:var(--ink2)}.scd-a-note p{min-width:0;margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.scd-a-note{margin-top:4px}
 .scd-a-act .scd-up{white-space:nowrap;margin-top:-5px;margin-bottom:-5px}
 @media (pointer:coarse){.scd .scd-a-act .scd-up{margin-top:-11px;margin-bottom:-11px}}
 @media (max-width:699px){
@@ -3096,28 +3178,30 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 .scd-r-name span{color:var(--ink2)}.scd-r-name span::before{content:", "}
 .scd-r-side{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 10px}
 .scd-r-side .scd-chip{white-space:normal}
-.scd-r-note{grid-column:1 / -1;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--tint);font-size:14px;line-height:1.5}
-.scd-r-note p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-.scd-r-form{grid-column:1 / -1}
+.scd-r-form,.scd-r-thread,.scd-r-last{grid-column:1 / -1}
 .scd-row.is-quiet{color:var(--ink2)}.scd-row.is-quiet b{font-weight:400}
 /* in a pair the rows of the shorter card share the room that is left, so that both cards end level (--scd-air comes from scdLevel) */
 .scd-two .scd-row{padding-top:calc(11px + var(--scd-air,0px)/2);padding-bottom:calc(11px + var(--scd-air,0px)/2)}
 .scd-two .scd-rows:last-child > .scd-row:last-child{padding-bottom:calc(var(--scd-air,0px)/2)}
 .scd .scd-two .scd-more{margin-top:10px}
-.scd-two:has(.scd-r-form){align-items:start} /* a form makes its card longer: the card beside it ends after its own last line, with no empty part */
+.scd-two:has(.scd-grows){align-items:start} /* what is unfolded makes its card longer: the card beside it ends after its own last line, with no empty part */
 .scd-two:not(.is-stack) .scd-extra{display:none}
 @media (max-width:559px){.scd .scd-two .scd-more{width:100%;justify-content:center}}
 .scd-say{padding:12px 0;border-top:1px solid var(--line)}.scd-say:first-child{border-top:0}.scd-say:last-child{padding-bottom:0}
 .scd-say p{margin:0;font-size:14.5px;line-height:1.5}.scd-say .scd-fact{margin-top:4px;font-size:14px;color:var(--ink2)}
-@media (max-width:559px){.scd-r-who{grid-column:1}.scd-r-side.has-chip{grid-column:1 / -1;justify-content:flex-start}.scd-r-side.has-chip .scd-up{margin-left:auto}.scd-r-side:not(.has-chip){grid-column:2;grid-row:1 / 3;align-self:center}.scd-row:not(.no-when) .scd-r-when{grid-column:1}.scd-row.no-when .scd-r-side:not(.has-chip){grid-row:1}.scd-row.is-open .scd-r-side{align-self:start}}
+@media (min-width:560px){.scd-row.no-when > .scd-r-who{grid-column:1;grid-row:1}.scd-row.no-when > .scd-r-side{grid-column:2;grid-row:1}}
+@media (max-width:559px){.scd-r-who:has(.scd-r-links){display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px}.scd-r-who:has(.scd-r-links) > .scd-r-name{flex:0 0 100%}.scd-r-who{grid-column:1}.scd-r-side.has-chip{grid-column:1 / -1;justify-content:flex-start}.scd-r-side.has-chip .scd-up{margin-left:auto}.scd-r-side:not(.has-chip){grid-column:2;grid-row:1 / 3;align-self:center}.scd-row:not(.no-when) .scd-r-when{grid-column:1}.scd-row.no-when .scd-r-side:not(.has-chip){grid-row:1}.scd-row.is-open .scd-r-side{align-self:start}}
 @media (min-width:560px){
-  .scd-r-who{display:flex;flex-wrap:wrap;gap:0 20px}.scd-r-name{flex:0 0 100%} /* the facts share one line where there is room */
+  .scd-r-who,.scd-r-facts{display:flex;flex-wrap:wrap;gap:0 20px}.scd-r-name{flex:0 0 100%} /* the facts share one line where there is room */
   .scd-row:not(.no-when){grid-template-columns:136px minmax(0,1fr) auto}
   .scd-r-when{grid-column:1}
   .scd-soon{display:block;margin-left:0}
-  .scd-row:not(.no-when) .scd-r-note{grid-column:2 / -1}
+  .scd-row:not(.no-when) .scd-r-thread{grid-column:2 / -1}
 }
 
+/* Rebook These beside Coming Up where the two are narrow: what happened and who calls stand under the buttons, on one line */
+@media (min-width:1240px) and (max-width:1699px){.scd-two:not(.is-stack) .scd-row.no-when:has(.scd-r-facts) > .scd-r-who{grid-column:1 / -1}.scd-two:not(.is-stack) .scd-row.no-when:has(.scd-r-facts) > .scd-r-side{position:relative}.scd-two:not(.is-stack) .scd-row.no-when:has(.scd-r-two) .scd-r-name{min-height:31px;padding-right:276px}}
+@media (min-width:1240px) and (max-width:1699px) and (pointer:coarse){.scd-two:not(.is-stack) .scd-row.no-when:has(.scd-r-two) .scd-r-name{min-height:42px}}
 /* ---- Signed Listings ---- */
 .scd-shead{display:none}
 .scd-srow{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.45}
@@ -3129,7 +3213,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 .scd-s-stage{flex:1 1 100%;margin:3px 0}
 .scd-s-act{margin-left:auto}
 @media (max-width:1119px){.scd-s-who,.scd-s-town{order:-2}.scd-s-act{order:-1}}
-.scd-s-form,.scd-srow > .scd-s-note{flex:1 1 100%}
+.scd-s-form,.scd-srow > .scd-s-note,.scd-srow > .scd-s-notes{flex:1 1 100%}
 .scd-s-note{margin:0;color:var(--ink2)}.scd-s-note > span:last-child{white-space:pre-wrap}
 @media (min-width:1120px){
   .scd-shead,.scd-srow{display:grid;grid-template-columns:minmax(0,16fr) minmax(0,15fr) minmax(0,15fr) minmax(140px,15fr) minmax(0,11fr) minmax(0,14fr) minmax(0,14fr);gap:0 16px;align-items:center}
@@ -3141,7 +3225,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   .scd-srow .scd-fl{display:none}
   .scd-s-stage,.scd-s-act{margin:0}.scd-s-act{justify-self:end}
   .scd-s-who b{font-size:15px}
-  .scd-srow > .scd-s-form,.scd-srow > .scd-s-note{grid-column:1 / -1}.scd-srow .scd-s-note .scd-fl{display:inline}
+  .scd-srow > .scd-s-form,.scd-srow > .scd-s-note,.scd-srow > .scd-s-notes{grid-column:1 / -1}.scd-s-notes{margin-top:2px}.scd-srow .scd-s-note .scd-fl{display:inline}
 }
 
 /* ---- day by day: a time sheet per person, two side by side ---- */
@@ -3235,10 +3319,11 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 .scd-form textarea.scd-line{display:block;min-height:44px;resize:none;overflow:hidden;line-height:1.35}
 .scd-form textarea.scd-grow{display:block;resize:vertical;overflow:hidden}
 .scd-form .actions{flex-wrap:wrap}
+.scd-form .field > .hr-msg{margin:0;line-height:1.4}.scd-form [aria-invalid="true"]{border-color:#b3261e}
 .scd-form .actions .scd-rm{margin-left:auto}
 .scd-box .scd-form,.scd-focus .scd-form{background:#fff}
-.scd .scd-noteform{margin:0;padding:12px 14px 14px}
-.scd-noteform .actions{margin-top:12px}
+.scd .scd-noteform{margin:0;padding:12px 14px 14px}.scd .scd-th > * + .scd-noteform{margin-top:16px}
+.scd-noteform .actions,.scd-dropform .actions,.scd-backform .actions{margin-top:12px}
 /* "Discard What You Typed?" stands in place of Save and Cancel */
 .scd-leave .scd-q{flex:1 1 100%;margin:0 0 2px;font-size:15px}
 .scd-leave .btn{min-height:44px}
@@ -8308,7 +8393,8 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
   // ---------- Scorecard: the closing team week by week and year to date ----------
   // For Ryan, Mo and the closers' shared login. The portal answer says user.scorecard for them and Scorecard.gs checks the same on every request,
   // so this page never decides who may read it. viewer.canEdit in the answer says who may change something; without it nothing can be changed.
-  // The closers read everything Ryan and Mo read here, without the controls (Ryan, January 1, 2027).
+  // The closers read everything Ryan and Mo read here, without the controls (Ryan, January 1, 2027). Three things they may do too, each under a picked name: add a note,
+  // drop a seller from Rebook These with a reason, put a seller back. noteBook.can in the answer says so for every login (scdMay).
   // No name, number, rule or warning is written in this file: scorecardGet brings them when the section opens (it is a public page). Only labels live here.
   ICONS.scd = '<rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9.5 4.5V3.3h5v1.2"/><path d="m8.6 13 2.3 2.3 4.6-4.9"/>';
   ICONS.scdok = '<path d="m5 12.6 4.4 4.4L19 7.4"/>';
@@ -8319,13 +8405,17 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
   /** scope: 'week' or 'year' (2027). kept: the answers of this sign-in by week and year, so going back and forth shows something at once; every save empties it. */
   function scdFresh(scope) {
     return { scope: scope || 'week', year: '', years: [], data: null, kept: {}, loading: false, at: 0, week: '', stale: false, err: '', old: false, locked: false, lockAuth: null, empty: '', starts: null,
-      form: null, draft: null, busy: false, ask: '', hist: 'team', days: false, all: false, shut: false, more: {}, watch: 0 }; // more: which list of a pair shows all its rows ({ cal: true })
+      form: null, draft: null, busy: false, ask: '', hist: 'team', days: false, all: false, shut: false, more: {}, watch: 0, // more: which list of a pair shows all its rows ({ cal: true })
+      me: '', open: {}, long: {}, full: {}, drops: false, thread: '', reading: '', lost: '',
+      saves: 0, gone: null }; // saves: how many changes went through; gone = { once, key } of a change that got no answer, until the section was read again // the notes: me = the name the closers' login picked, in memory only; open, long, full = which threads and texts are unfolded; drops = the Dropped list; thread = the one that was asked for whole
   }
   var scd = scdFresh(), scdUi = null; // scdUi: the Save and Cancel row of the form that is open (see scdActions)
   /** The menu entry and the section: only when the portal answer of this sign-in carries the flag (never for the demo login). */
   function scdCan() { return !isDemo() && !!(state.data && state.data.user && state.data.user.scorecard === true); }
   /** Whether this login may change something. The server says so with every answer and checks it again on every save. An answer without viewer comes from a server before version 2: read only. */
   function scdEdit() { return !!(scd.data && scd.data.viewer && scd.data.viewer.canEdit === true); }
+  /** What this login may do with notes ('add', 'drop', 'putBack', 'off'). The server checks it again on every save. */
+  function scdMay(k) { return scdObj(scdBook().can)[k] === true; }
   function scdHas() { return !!(scd.data || scd.loading || scd.at || scd.form); }
   function scdReset() {
     scdPaperDrop(); // the sheet: the hidden frame of the last print, the panel of a phone and its file (sheet.js.txt)
@@ -8338,7 +8428,8 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
   /** The tab opens on Weekly, this week, with no form open. The one exception: something was typed in a form and not saved. Then the section opens where it was left, with that form and its text. */
   function scdOpen() {
     if (scdDirty()) { setTimeout(function () { var f = scdOpenForm(); if (f) { scdSee(f); var x = f.querySelector('[data-f]'); if (x) focusNow(x); } }, 0); return; }
-    scd.form = null; scd.draft = null; scd.ask = ''; scd.all = false; scd.shut = false; scd.more = {};
+    scd.form = null; scd.draft = null; scd.ask = ''; scd.all = false; scd.shut = false; scd.more = {}; scd.open = {}; scd.long = {}; scd.full = {}; scd.drops = false; scd.thread = ''; scd.lost = '';
+    if (state.tab !== 'scorecard') scd.me = ''; // the shared login picks a name again, as in the time sheets
     if (scd.scope !== 'week' || scd.week) { scd.scope = 'week'; scd.year = ''; scd.week = ''; scd.data = scd.kept[scdAt()] || null; scd.stale = true; }
   }
   // ---- what is typed in the open form is never dropped without a yes ----
@@ -8361,7 +8452,7 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
   function scdDropForm() { var f = scdOpenForm(); scd.form = null; scd.draft = null; if (f && f.parentNode) f.parentNode.removeChild(f); }
   /** Opens a form, in place of the one that is open, and gives its first field the keyboard. ids: that field, the first of them that is there. */
   function scdShow(form, ids) {
-    if (!scdEdit()) return;
+    if (!(form.kind === 'note' ? scdMay('add') : form.kind === 'drop' ? scdMay('drop') : form.kind === 'back' ? scdMay('putBack') : scdEdit())) return;
     scdLeave(function () {
       scd.form = form; scd.draft = null; scd.ask = '';
       scdDraw();
@@ -8374,7 +8465,7 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
    * knows that something differs from what was there. after: called when kept values were put back (the stage decides which dates show).
    */
   function scdKeep(f, after) {
-    var key = scdKey(scd.form), init = {}, each = function (fn) { [].forEach.call(f.querySelectorAll('[data-f]'), function (x) { fn(x, x.getAttribute('data-f')); }); };
+    var key = scdKey(scd.form), init = {}, each = function (fn) { [].forEach.call(f.querySelectorAll('[data-f]'), function (x) { if (x.getAttribute('data-f') !== 'person') fn(x, x.getAttribute('data-f')); }); }; // a picked name is kept for the visit (scd.me), it is nothing that could get lost
     each(function (x, k) { init[k] = x.value; });
     if (scd.draft && scd.draft.key === key) {
       each(function (x, k) { if (Object.prototype.hasOwnProperty.call(scd.draft.v, k)) x.value = scd.draft.v[k]; });
@@ -8390,19 +8481,30 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
   /** A thing of the section is on screen, under the menu bar: the page moves only when it is not, and no further than it has to. */
   function scdSee(n) {
     if (!n || !n.getBoundingClientRect) return;
-    var box = n.closest ? n.closest('.scd-row, .scd-hrow, .scd-srow, .scd-arow') || n : n, r = box.getBoundingClientRect(), h = window.innerHeight || document.documentElement.clientHeight;
-    var bar = document.querySelector('.top'), off = bar && getComputedStyle(bar).position === 'sticky' ? Math.max(0, bar.getBoundingClientRect().bottom) : 0;
-    if (r.top < off + 8 || r.height > h - off - 16) window.scrollBy(0, r.top - off - 12);
-    else if (r.bottom > h - 8) window.scrollBy(0, r.bottom - h + 12);
+    var box = n.closest ? n.closest('.scd-e, .scd-row, .scd-hrow, .scd-srow, .scd-arow, .scd-drow') || n : n, r = box.getBoundingClientRect(), p = scdPane();
+    if (r.top < p.top + 8 || r.height > p.low - p.top - 16) window.scrollBy(0, r.top - p.top - 12);
+    else if (r.bottom > p.low - 8) window.scrollBy(0, r.bottom - p.low + 12);
   }
-  /** Escape: the open form asks before it drops what was typed, or closes when nothing was; the Drop From List question is taken back. Never from a dialog or the menu. */
+  /** The part of the window that can be read: under the menu bar that stays, over the bar at the bottom of a phone (also while it only hides for the keyboard) and over the keyboard. */
+  function scdPane() {
+    var h = window.innerHeight || document.documentElement.clientHeight, v = window.visualViewport, bar = document.querySelector('.top'), tabs = document.querySelector('.tabbar');
+    var foot = (tabs && tabs.offsetHeight) || parseFloat(getComputedStyle(document.body).getPropertyValue('--tabbar-h')) || 0;
+    return { top: bar && getComputedStyle(bar).position === 'sticky' ? Math.max(0, bar.getBoundingClientRect().bottom) : 0, low: Math.min(h - foot, v && Math.abs(v.scale - 1) < 0.05 ? v.offsetTop + v.height : h) };
+  }
+  /** From the top of a to the end of b, all of it on screen. When that is more than fits, the end: a message stands there. */
+  function scdSpan(a, b) {
+    var p = scdPane(), y = a.getBoundingClientRect().top, z = b.getBoundingClientRect().bottom, fits = z - y < p.low - p.top - 20;
+    if (z > p.low - 8 || (!fits && z < p.top + 30)) window.scrollBy(0, z - p.low + 12);
+    else if (fits && y < p.top + 8) window.scrollBy(0, y - p.top - 12);
+  }
+  /** Escape: the open form asks before it drops what was typed, or closes when nothing was; the question Take Off asks is taken back. Never from a dialog or the menu. */
   document.addEventListener('keydown', function (e) {
     if ((e.key !== 'Escape' && e.key !== 'Esc' && e.keyCode !== 27) || e.defaultPrevented || e.isComposing) return;
     if (state.tab !== 'scorecard' || scd.busy || $('portal').hidden || !(scd.form || scd.ask)) return;
     var at = document.activeElement;
     if (at && at !== document.body && !$('view').contains(at)) return;
     if (scd.form && scdUi && scdOpenForm()) { e.preventDefault(); scdUi.esc(); return; }
-    if (scd.ask) { var id = scd.ask; e.preventDefault(); scd.ask = ''; scdDraw('rebook:' + id); }
+    if (scd.ask) { var mark = scd.ask; e.preventDefault(); scd.ask = ''; scdDraw(mark); }
   });
   function scdDue() { return !scd.loading && !scdMid() && (scd.stale || !scd.at || +new Date() - scd.at > SCD_OLD); }
   /** Once a minute, when the tab comes back to the front, and after the page asked the portal by itself. */
@@ -8420,12 +8522,18 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
     if (!scdCan() || scd.loading) return;
     var s = scd, ask = { action: 'scorecardGet' }, at = scdAt(), scope = s.scope;
     if (scope === 'year') { ask.scope = 'year'; ask.year = s.year; } else if (s.week) ask.week = s.week;
+    if (s.thread) ask.thread = s.thread; // a long thread that is unfolded comes back whole
+    var saves = s.saves, gone = s.gone && s.gone.key !== scdKey(s.form) ? s.gone : null; // a change without an answer whose form is closed by now: this answer shows whether it was saved
     s.loading = true; s.stale = false;
     dealApi(ask, function (res) {
       if (s !== scd) return; // signed out, or another login, since
       s.loading = false; s.at = +new Date();
-      if (scdAt() !== at) s.stale = true; // another week or view was chosen meanwhile: this answer is not shown, the next one is asked for
-      else scdTake(res, scope);
+      if (saves !== s.saves) s.stale = true; // something was saved meanwhile: this answer may be from before that, so it is asked for again
+      else if (scdAt() !== at) s.stale = true; // another week or view was chosen meanwhile: this answer is not shown, the next one is asked for
+      else {
+        scdTake(res, scope);
+        if (gone && res.ok) { if (s.gone === gone) s.gone = null; if (onceMark.id === gone.once) onceFor('scd|read|' + gone.once); } // its mark is used up: the same words written from now on are a new note
+      }
       if (scdMid()) { scdStamp(); return; } // never a redraw under a form that is open
       var a = document.activeElement, mark = a && $('view').contains(a) ? a.getAttribute('data-scd') : '';
       scdDraw(); if (mark) scdFocus(mark, true); // the keyboard stays at its place, and the page too
@@ -8470,7 +8578,7 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
     if (SCD_OLDRE.test(res.error)) return 'This section opens once the portal has its latest update. Nothing is wrong with your sign-in.';
     return capFirst(res.error);
   }
-  /** The section again, the page where it was. focus = the data-scd mark of the thing that gets the keyboard. */
+  /** The section again, the page where it was. focus = the data-scd mark of the thing that gets the keyboard, or several: the first one that is there. */
   function scdDraw(focus) {
     if (state.tab !== 'scorecard') return;
     var at = function () { return window.pageYOffset || document.documentElement.scrollTop || 0; }, y = at();
@@ -8481,7 +8589,9 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
   }
   function scdFocus(mark, still) {
     var at = function (m) { return [].slice.call($('view').querySelectorAll('[data-scd]')).filter(function (x) { return x.getAttribute('data-scd') === m && x.offsetParent !== null; })[0]; };
-    var n = at(mark) || at('more:' + mark.split(':')[0]); // a row that went back among the ones that do not show: the button of its list
+    var n = null, all = [].concat(mark).filter(function (m) { return !!m; }); all.forEach(function (m) { n = n || at(m); });
+    all.forEach(function (m) { var k = m.split(':'); n = n || at('more:' + k[0]) || (k[1] ? at('more:' + k[1]) : null); }); // a row that went back among the ones that do not show: the button of its list
+    all.forEach(function (m) { var k = m.split(':'), head = { rebook: 'rebookhead', dropped: 'drops', cal: 'calhead' }; n = n || at(head[k[0]] || head[k[1]] || ''); }); // a row that is not there any more: the head of its list
     if (n) { focusNow(n); if (!still) scdSee(n); }
   }
   /** While a form is open only the small "Updating" word follows the request. */
@@ -8490,7 +8600,7 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
   function scdTurn(scope, year, week, focus) {
     scdLeave(function () {
       var turned = scope !== scd.scope || year !== scd.year;
-      scd.scope = scope; scd.year = year; scd.week = week || ''; scd.form = null; scd.draft = null; scd.ask = ''; scd.err = ''; scd.empty = ''; scd.starts = null; scd.old = false; scd.all = false; scd.stale = true;
+      scd.scope = scope; scd.year = year; scd.week = week || ''; scd.form = null; scd.draft = null; scd.ask = ''; scd.err = ''; scd.empty = ''; scd.starts = null; scd.old = false; scd.all = false; scd.open = {}; scd.long = {}; scd.thread = ''; scd.lost = ''; scd.stale = true;
       scd.data = scd.kept[scdAt()] || (turned ? null : scd.data);
       scdDraw(focus || 'head');
     });
@@ -8608,25 +8718,26 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
   function scdPair(cards) {
     cards = cards.filter(function (c) { return !!c; }); if (!cards.length) return null;
     var p = el('div', 'scd-two' + (cards.length === 1 ? ' is-one' : ''));
-    cards.forEach(function (c) { p.appendChild(c); });
+    cards.forEach(function (c) { p.appendChild(c); if (c.scdUnder) p.appendChild(c.scdUnder); }); // scdUnder: what was unfolded at the end of this card (the Dropped list). It follows the card, and lies under both where two stand side by side
     return p;
   }
   /**
    * The two cards of a pair end level. The rows of the shorter card share the room that is left (--scd-air); where that would be too much, or one of the two has no rows,
-   * the cards stand one under the other, each over the whole width with its rows in two columns (the way a card that is alone stands). An open form does not count: nothing moves when one opens, and the card beside it ends where it did.
+   * the cards stand one under the other, each over the whole width with its rows in two columns (the way a card that is alone stands). What is unfolded (a form, a thread: .scd-grows) does not count: nothing moves when it opens, and the card beside it ends where it did. The Dropped list is a card of its own under the two.
    * In two columns a shortened Rebook These shows one row more when its last one would stand alone (scdEven).
    */
   var SCD_AIR = 42; // px a row may get more
   function scdLevel() {
+    scdClip();
     var beside = !window.matchMedia || window.matchMedia('(min-width:1240px)').matches;
     [].forEach.call($('view').querySelectorAll('.scd-two:not(.scd-boards)'), function (p) {
-      var c = [].slice.call(p.children); if (c.length !== 2) return;
+      var c = [].filter.call(p.children, function (x) { return !x.classList.contains('scd-dropcard'); }); if (c.length !== 2) return;
       p.classList.remove('is-stack'); c.forEach(function (x) { x.style.removeProperty('--scd-air'); });
       var plain = function () { var x = p.querySelector('.scd-extra'); if (x) x.parentNode.removeChild(x); }; // while it is measured that row only does not show, so the keyboard stays in it
       if (!beside) { plain(); return; }
       var m = c.map(function (x) {
-        var f = x.querySelector('.scd-r-form'), low = x.lastElementChild ? x.lastElementChild.getBoundingClientRect().bottom : 0;
-        return { card: x, rows: x.querySelectorAll('.scd-row:not(.scd-extra)').length, things: x.querySelectorAll('.scd-row,.scd-say').length, high: low - x.getBoundingClientRect().top - (f ? f.offsetHeight + 4 : 0) };
+        var grown = [].reduce.call(x.querySelectorAll('.scd-grows'), function (n, g) { return n + g.offsetHeight + 4; }, 0), low = x.lastElementChild ? x.lastElementChild.getBoundingClientRect().bottom : 0;
+        return { card: x, rows: x.querySelectorAll('.scd-row:not(.scd-extra)').length, things: x.querySelectorAll('.scd-row,.scd-say').length, high: low - x.getBoundingClientRect().top - grown };
       });
       var less = m[0].high < m[1].high ? m[0] : m[1], gap = Math.abs(m[0].high - m[1].high);
       if (!!m[0].things !== !!m[1].things || gap > Math.max(60, less.rows * SCD_AIR)) { p.classList.add('is-stack'); c.forEach(function (x) { if (x.scdEven) x.scdEven(); }); return; }
@@ -8813,15 +8924,15 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
     if (n.hint) c.appendChild(el('p', 'scd-hint', n.hint));
     if (when && (isText || e)) c.appendChild(el('p', 'scd-by', when));
     if (isText && !scdPrints(n)) c.appendChild(el('p', 'scd-by', 'Left out of the printed sheet' + (n.shared === false ? '.' : ' until it is rewritten.')));
-    if (e && isText && n.shared === false) c.appendChild(scdPrivate('text', { action: 'scorecardNote', week: body.week, key: body.key, show: true, rev: n.rev }, mark));
+    if (e && isText && n.shared === false) c.appendChild(scdPrivate({ action: 'scorecardNote', week: body.week, key: body.key, show: true, rev: n.rev }, mark));
   }
   /** May these words stand on the printed sheet? It is handed round on the call: not what only Ryan and Mo can see, and not a focus or a box that still speaks of dials by the hour (hint). */
   function scdPrints(n) { return n.shared !== false && !n.hint; }
   function scdUs() { return (scdObj(scdObj(scd.data).owner).first || 'Ryan') + ' and Mo'; }
   /** "Only Ryan and Mo Can See This", with the button that changes it. Only an answer that marks words as not shared (a server of version 18 or older) still shows it: since then the closers read every word. */
-  function scdPrivate(what, payload, mark) {
+  function scdPrivate(payload, mark) {
     var p = el('div', 'scd-private'), act = el('div', 'scd-acts');
-    act.appendChild(el('span', 'scd-lockline', 'Only ' + scdUs() + ' Can See This ' + (what === 'note' ? 'Note' : 'Text')));
+    act.appendChild(el('span', 'scd-lockline', 'Only ' + scdUs() + ' Can See This Text'));
     act.appendChild(hrBtn('btn--line scd-sm', 'Show to the Closers', function () { scdLeave(function () { scdDropForm(); scdQuick(act, payload, 'The Closers Can Read It Now.', mark); }); }));
     p.appendChild(act); return p;
   }
@@ -8974,44 +9085,195 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
       act.appendChild(scdUpdate({ kind: 'appt', at: 'hap', id: it.id }, lead, mark, ['scdMet'])); more.appendChild(act);
     }
     if (!more.firstChild) r.removeChild(more);
-    cell('scd-h-note', scdNoteCell(it, d, e));
-    if (e && scdIsOpen('appt', 'hap', it.id)) { var f = cell('scd-h-form', scdEditForm('appt', it, d, names, mark, false)); f.parentNode.className += ' is-open'; }
+    cell('scd-h-note', scdThreadBox(it, 'hap', { add: true, none: true }));
+    if (e && scdIsOpen('appt', 'hap', it.id)) { var f = cell('scd-h-form', scdEditForm('appt', it, d, names, mark)); f.parentNode.className += ' is-open'; }
     return r;
   }
-  /** The note of one appointment: a bordered field that is there when it is empty too. Ryan and Mo press it and write in that place. */
-  function scdNoteCell(it, d, e) {
-    var box = el('div', 'scd-notes'), note = String(it.note || '').replace(/\r\n?/g, '\n').replace(/^\s+|\s+$/g, ''), mark = 'note:' + it.id, lead = it.lead || 'this appointment';
-    if (e && scdIsOpen('note', '', it.id)) { box.appendChild(scdHapNote(it, mark)); return box; }
-    var area = el('div', 'scd-note' + (note ? '' : ' is-empty') + (e ? ' can' : ''), note || (e ? null : 'No notes yet.')), foot = el('div', 'scd-note-f');
-    if (note) area.textContent = note; // as it was typed: the line breaks stay and nothing is turned into HTML
-    box.appendChild(area);
-    if (note && it.noteAt) foot.appendChild(el('span', 'scd-by', (it.noteBy ? it.noteBy + ', ' : '') + it.noteAt));
-    if (e) {
-      var go = function () { scdShow({ kind: 'note', id: it.id }, ['scdNote']); };
-      var b = textBtn(note ? 'Edit Note' : 'Add a Note', function (ev) { ev.stopPropagation(); go(); }); b.setAttribute('data-scd', mark); b.setAttribute('aria-label', (note ? 'Edit Note for ' : 'Add a Note for ') + lead);
-      (note ? foot : area).appendChild(b);
-      area.addEventListener('click', function () { if (!String(window.getSelection ? window.getSelection() : '')) go(); }); // words that are being marked to copy do not open the field
-    }
-    if (foot.firstChild) box.appendChild(foot);
-    if (e && note && it.shared === false) box.appendChild(el('p', 'scd-by', 'Left out of the printed sheet.'));
-    if (e && note && it.shared === false) box.appendChild(scdPrivate('note', { kind: 'appt', id: it.id, showNote: true, rev: it.rev }, mark));
+  function scdLimit(k, n) { var x = scdObj(scdObj(scd.data).limits)[k]; return scdIs(x) && x > 0 ? x : n; }
+  // ---- the notes of an appointment: a thread of entries, never changed, only added. Ryan and Mo can take one off ----
+  // Everything about them comes with the answer: who may do what, the names, the reasons, the limits, and the words about Lofty (noteBook, threads, lists.dropped).
+  function scdBook() { return scdObj(scdObj(scd.data).noteBook); }
+  function scdTrim(v) { return String(v == null ? '' : v).replace(/\r\n?/g, '\n').replace(/^\s+|\s+$/g, ''); }
+  /** { total, more, entries: oldest first }. A server from before the threads has one note for each appointment: it is shown, and nothing can be added. */
+  function scdThread(it) {
+    var all = scdObj(scdObj(scd.data).threads), x = it.id && Object.prototype.hasOwnProperty.call(all, it.id) ? scdObj(all[it.id]) : null, old = scdTrim(it.note);
+    if (!scdObj(scd.data).noteBook) return old ? { total: 1, more: 0, entries: [{ id: 'old', from: 'old', kind: 'note', who: it.noteBy || '', at: it.noteAt || '', text: old }] } : { total: 0, more: 0, entries: [] };
+    var list = x ? scdArr(x.entries).map(scdObj) : [];
+    return { total: x ? Math.max(list.length, scdIs(x.total) ? x.total : 0) : 0, more: x && scdIs(x.more) ? x.more : 0, entries: list };
+  }
+  /** Is a form or a question open at this row? It stands there then, also when its list is closed. */
+  function scdOn(at, id) { return !!(scd.form && scd.form.at === at && scd.form.id === id) || String(scd.ask).indexOf('off:' + at + ':' + id + ':') === 0; }
+  /** Does the thread of a list row stand open: unfolded, or because a note is being written there? */
+  function scdNotesOn(it, at) { return !!it.id && (!!scd.open[at + ':' + it.id] || scdIsOpen('note', at, it.id)); }
+  /** Opens the field for a note. The closers' login picks a name first, once in a visit. */
+  function scdNoteGo(it, at) { scdShow({ kind: 'note', at: at, id: it.id }, scdFirst(['scdNote'])); }
+  function scdFirst(ids) { return (scdBook().pick && !scdMe() ? ['scdMe'] : []).concat(ids); }
+  function scdAddNote(it, at, cls) {
+    var b = el('button', cls); b.type = 'button'; b.appendChild(el('span', null, 'Add a Note'));
+    b.addEventListener('click', function () { scdNoteGo(it, at); });
+    b.setAttribute('data-scd', 'note:' + at + ':' + it.id); b.setAttribute('aria-label', 'Add a Note for ' + (it.lead || 'this appointment'));
+    return b;
+  }
+  /** "3 Notes": opens the thread in that place. Nothing when there is none. */
+  function scdNotesTog(it, at) {
+    var t = scdThread(it), key = at + ':' + it.id, on = !!scd.open[key], b; if (!it.id || !t.total) return null;
+    b = el('button', 'scd-link scd-tog'); b.type = 'button'; b.appendChild(el('span', null, scdMany(t.total, 'Note', 'Notes'))); b.appendChild(svgIcon('chev'));
+    b.setAttribute('aria-expanded', String(on)); b.setAttribute('data-scd', 'notes:' + key); b.setAttribute('aria-label', scdMany(t.total, 'Note', 'Notes') + ' About ' + (it.lead || 'this appointment'));
+    b.addEventListener('click', function () {
+      if (scd.busy) return;
+      var turn = function () { if (on) delete scd.open[key]; else scd.open[key] = true; scdDraw('notes:' + key); };
+      if (scdOn(at, it.id) && (scd.ask || scdIsOpen('note', at, it.id))) scdLeave(function () { scd.form = null; scd.draft = null; scd.ask = ''; turn(); }); else turn();
+    });
+    return b;
+  }
+  /** The closed line of a table row ("3 Notes") with the thread under it once it is open. null: there is nothing to show. */
+  function scdNotesLine(it, at) {
+    var b = scdNotesTog(it, at), on = scdNotesOn(it, at), box; if (!b && !on) return null;
+    box = el('div', 'scd-nl'); if (b) box.appendChild(b);
+    if (on) box.appendChild(scdThreadBox(it, at, { add: true }));
     return box;
   }
-  var SCD_READ = 'The closers can read this note.'; // under every field whose words end up in the note of an appointment
-  function scdLimit(k, n) { var x = scdObj(scdObj(scd.data).limits)[k]; return scdIs(x) && x > 0 ? x : n; }
-  function scdHapNote(it, mark) {
-    var f = scdFormEl('Note for ' + (it.lead || 'this appointment')), t = scdTall(scdArea(it.note, scdLimit('note', 4000), 6));
-    t.setAttribute('data-f', 'note'); f.className += ' scd-noteform';
-    f.appendChild(hrField('scdNote', 'Note', t, true, SCD_READ));
-    scdKeep(f, function () { scdGrow(t); });
-    var ui = scdActions(f, 'Save Note', mark);
+  /** In the Update form: where the notes are. */
+  function scdToNotes(it, at) {
+    var p = el('p', 'scd-tonotes', 'Notes have a place of their own now. '), b = el('button', 'scd-inl', 'Add a Note'); b.type = 'button';
+    b.setAttribute('aria-label', 'Add a Note for ' + (it.lead || 'this appointment')); b.addEventListener('click', function () { scdNoteGo(it, at); });
+    p.appendChild(b); return p;
+  }
+  /** The thread, newest first: two entries, the rest behind "Show All 9 Notes". o: { add: the button to add one stands here, none: says so when there is nothing, writing: only the field to write in, because the newest note stands beside it already } */
+  function scdThreadBox(it, at, o) {
+    var t = scdThread(it), key = at + ':' + it.id, box = el('div', 'scd-th'), all = t.entries.slice().reverse(), live = all.filter(function (e) { return e.off !== true; });
+    var long = !!scd.long[key], asking = String(scd.ask).indexOf('off:' + key + ':') === 0, show = long ? all : live.length ? live.slice(0, 2) : all.slice(0, 1), writing = scdIsOpen('note', at, it.id), foot = el('div', 'scd-th-f');
+    if (asking) show = all.filter(function (e) { return show.indexOf(e) >= 0 || scd.ask === 'off:' + key + ':' + e.id; });
+    if (o.writing) { if (writing) box.appendChild(scdAddForm(it, at)); return box; }
+    if (show.length) { var ul = el('ul', 'scd-es'); show.forEach(function (e) { ul.appendChild(scdEntry(e, it, at)); }); box.appendChild(ul); }
+    else if (o.none) foot.appendChild(el('span', 'scd-th-0', 'No Notes Yet.'));
+    if (o.add && !writing && it.id && scdMay('add')) foot.appendChild(scdAddNote(it, at, 'btn btn--line scd-sm'));
+    if (t.total > show.length || long) {
+      var rest = t.more > 0 && scd.thread !== it.id, less = long && !rest, wait = scd.reading === key;
+      var b = el('button', 'scd-link', wait ? 'Loading\u2026' : less ? 'Show Fewer' : 'Show All ' + goalCount(t.total) + ' Notes'); b.type = 'button'; b.setAttribute('data-scd', 'long:' + key); b.setAttribute('aria-expanded', String(less));
+      b.setAttribute('aria-label', (less ? 'Show Fewer' : 'Show All ' + goalCount(t.total)) + ' Notes About ' + (it.lead || 'this appointment'));
+      b.addEventListener('click', function () { if (scd.busy || scd.reading) return; if (less) { delete scd.long[key]; if (scd.thread === it.id) scd.thread = ''; } else { scd.long[key] = true; if (t.more > 0) { scdReadThread(it, key); return; } } scdDraw('long:' + key); });
+      foot.appendChild(b);
+      if (less && t.more > 0) foot.appendChild(el('span', 'scd-by', 'The newest ' + goalCount(t.entries.length) + ' of ' + goalCount(t.total) + ' are shown.'));
+      if (scd.lost === key) { var m = el('p', 'hr-msg bad scd-th-m', 'The portal didn\u2019t answer. Try again.'); m.setAttribute('role', 'alert'); foot.appendChild(m); }
+    }
+    if (foot.firstChild) box.appendChild(foot);
+    if (writing) box.appendChild(scdAddForm(it, at));
+    return box;
+  }
+  /** The whole thread of one appointment. The rest of the page stays as it is, also a form that is open somewhere, with the keyboard where it was. */
+  function scdReadThread(it, key) {
+    var s = scd, d = s.data, ask = { action: 'scorecardGet', thread: it.id }, mark = 'long:' + key;
+    if (d.scope === 'year') { ask.scope = 'year'; ask.year = String(scdObj(d.year).year || ''); } else ask.week = String(scdObj(d.week).start || '');
+    s.reading = key; s.lost = ''; scdDraw(mark);
+    dealApi(ask, function (res) {
+      if (s !== scd) return;
+      s.reading = '';
+      var t = res.ok ? scdObj(scdObj(res.threads)[it.id]) : {}, a = document.activeElement, was = a && a.id && $('view').contains(a) && a.form ? { id: a.id, from: a.selectionStart, to: a.selectionEnd } : null;
+      if (Array.isArray(t.entries)) { s.thread = it.id; if (s.data && s.data.threads) s.data.threads[it.id] = t; } else { delete s.long[key]; s.lost = key; }
+      if (s.busy) return; // a change is on its way: its answer draws the section
+      if (!was) { scdDraw(mark); return; }
+      scdDraw(); var f = $(was.id); if (f) { focusNow(f); try { f.setSelectionRange(was.from, was.to); } catch (e) {} }
+    });
+  }
+  /** One entry. Every word of it is set as text, never as HTML. */
+  function scdEntry(e, it, at) {
+    var li = el('li', 'scd-e' + (e.off === true ? ' is-off' : '')), top = el('div', 'scd-e-top'), key = at + ':' + it.id + ':' + e.id, lof = scdObj(e.lofty), bad = /^(not_found|failed)$/.test(lof.code);
+    li.tabIndex = -1; li.setAttribute('data-scd', 'entry:' + key);
+    if (e.title) top.appendChild(el('span', 'scd-e-t', e.title));
+    if (e.who) top.appendChild(el('b', null, e.who));
+    if (e.at) top.appendChild(el('span', 'scd-e-at', scdWhenText(e.at)));
+    var end = el('span', 'scd-e-end');
+    if (lof.words) end.appendChild(el('span', 'scd-e-s' + (bad ? ' is-bad' : ''), lof.words));
+    if (e.canOff === true && scdMay('off') && scd.ask !== 'off:' + key) {
+      var b = el('button', 'scd-off', 'Take Off'); b.type = 'button'; b.setAttribute('data-scd', 'off:' + key);
+      b.setAttribute('aria-label', 'Take Off the Scorecard: Note' + (e.who ? ' by ' + e.who : '') + (e.at ? ', ' + e.at : ''));
+      b.addEventListener('click', function () { scdLeave(function () { scd.form = null; scd.draft = null; scd.ask = 'off:' + key; scdDraw('off:' + key + ':yes'); }); });
+      end.appendChild(b);
+    }
+    if (end.firstChild) top.appendChild(end);
+    if (top.firstChild) li.appendChild(top);
+    if (e.off === true) { li.appendChild(el('p', 'scd-e-why', e.offWords || 'Taken Off.')); return li; }
+    if (e.reason || e.text) {
+      var p = el('p', 'scd-e-x' + (scd.full[key] ? ' is-full' : ''));
+      if (e.reason) { p.appendChild(el('b', null, e.reason)); if (e.text) p.appendChild(document.createTextNode('. ')); }
+      if (e.text) p.appendChild(document.createTextNode(scdTrim(e.text)));
+      li.appendChild(p);
+      var more = el('button', 'scd-link scd-e-more', scd.full[key] ? 'Show Less' : 'Show More'); more.type = 'button'; more.hidden = true; // scdClip shows it where the text is cut
+      more.setAttribute('aria-expanded', String(!!scd.full[key]));
+      more.addEventListener('click', function () { var on = !scd.full[key]; if (on) scd.full[key] = true; else delete scd.full[key]; p.classList.toggle('is-full', on); more.textContent = on ? 'Show Less' : 'Show More'; more.setAttribute('aria-expanded', String(on)); if (!on) scdSee(li); });
+      li.appendChild(more);
+    }
+    if (e.why) li.appendChild(el('p', 'scd-e-why', e.why));
+    if (scd.ask === 'off:' + key) {
+      var box = el('div', 'scd-e-ask'), act = el('div', 'scd-acts');
+      // only what is sure is said as sure: this page can be minutes old, and a post that got no answer may have arrived
+      var tail = !lof.code ? '' : lof.code === 'sent' ? ' It stays in Lofty.' : /^(waiting|not_found)$/.test(lof.code) ? ' It will not be sent to Lofty.' : ' If it is already in Lofty, it stays there. If not, it will not be sent.';
+      act.appendChild(el('span', 'scd-q', 'Take this note off the scorecard?' + tail));
+      var yes = hrBtn('btn--dark scd-sm', 'Yes, Take It Off', function () { scdQuick(act, { action: 'scorecardNoteOff', id: it.id, entry: e.id }, 'Taken Off the Scorecard.', ['entry:' + key, 'note:' + at + ':' + it.id, 'notes:' + at + ':' + it.id, at + ':' + it.id]); });
+      yes.setAttribute('data-scd', 'off:' + key + ':yes'); act.appendChild(yes);
+      act.appendChild(hrBtn('btn--line scd-sm', 'Keep It', function () { if (scd.busy) return; scd.ask = ''; scdDraw('off:' + key); }));
+      box.appendChild(act); li.appendChild(box);
+    }
+    return li;
+  }
+  /** "Show More" stands only under a text that is cut (6 lines). Measured, so it is looked at again when the window changes. */
+  function scdClip() {
+    [].forEach.call($('view').querySelectorAll('.scd-e-x'), function (p) { var b = p.nextSibling; if (b && !p.classList.contains('is-full')) b.hidden = p.scrollHeight <= p.clientHeight + 2; else if (b) b.hidden = false; });
+  }
+  // ---- writing ----
+  /** The name that was picked, as long as it is on the list. */
+  function scdMe() { return scdArr(scdBook().people).some(function (p) { return p && String(p.key) === scd.me; }) ? scd.me : ''; }
+  /** Your Name: for the shared login only. It is kept in memory for this visit and never written into the browser. */
+  function scdWho(grid) {
+    if (!scdBook().pick) return;
+    var people = scdArr(scdBook().people).filter(function (p) { return p && p.key && p.name; }), s = hrSelect([['', 'Choose Your Name']].concat(people.map(function (p) { return [String(p.key), String(p.name)]; })), scdMe());
+    s.setAttribute('data-f', 'person'); s.addEventListener('change', function () { scd.me = s.value; });
+    grid.appendChild(hrField('scdMe', 'Your Name', s, false, people.length ? '' : 'There are no names here yet.'));
+  }
+  /** The field for the words. Nothing is ever cut: from 1,800 characters on a line counts, and too many are refused with a number. */
+  function scdWordsField(grid, label, rows, help) {
+    var t = scdTall(scdArea('', 1, rows)), max = scdMaxText(), w, n = el('span', 'hr-help scd-count'); t.removeAttribute('maxlength'); t.setAttribute('data-f', 'text');
+    w = scdLong(hrField('scdNote', label, t, true, help)); n.setAttribute('role', 'status'); n.hidden = true; w.appendChild(n); grid.appendChild(w);
+    var count = function () { var left = max - scdTrim(t.value).length; n.hidden = left > max / 10; n.textContent = left >= 0 ? scdMany(left, 'Character', 'Characters') + ' Left' : scdMany(-left, 'Character', 'Characters') + ' Too Many'; n.className = 'hr-help scd-count' + (left < 0 ? ' is-over' : ''); };
+    t.addEventListener('input', count); t.scdCount = function () { scdGrow(t); count(); };
+    return t;
+  }
+  function scdMaxText() { var n = scdObj(scdBook().limits).text; return scdIs(n) && n > 0 ? n : 2000; }
+  function scdTooLong(v) { var n = v.length - scdMaxText(); return n > 0 ? 'That text is ' + scdMany(n, 'character', 'characters') + ' too long: ' + goalCount(scdMaxText()) + ' characters at most.' : ''; }
+  /** Is a name picked? Otherwise the form says so. */
+  function scdNamed(ui) { if (!scdBook().pick || scdMe()) return true; ui.fail('Choose your name first.', 'person', true); return false; }
+  /** Sends one entry. The same words sent again after a lost answer carry the same mark (once), so they are saved once. */
+  function scdSendNote(p, ui, doneText, focus) {
+    if (scdBook().pick) p.person = scdMe();
+    p.once = onceFor('scd|' + JSON.stringify(p));
+    scdSend(p, ui, doneText, focus);
+  }
+  function scdAddForm(it, at) {
+    var f = scdFormEl('Add a Note for ' + (it.lead || 'this appointment')), grid = el('div', 'fields'), key = at + ':' + it.id; f.className += ' scd-noteform';
+    scdWho(grid);
+    var t = scdWordsField(grid, 'Note', 4, scdBook().lofty === true ? 'This note also goes to Lofty, and the whole team can read it here.' : 'The whole team can read this note.');
+    f.appendChild(grid); scdKeep(f, t.scdCount);
+    var ui = scdActions(f, 'Save Note', ['note:' + key, 'notes:' + key, key]);
     f.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      var v = t.value.replace(/^\s+|\s+$/g, '');
-      if (v === String(it.note || '').replace(/^\s+|\s+$/g, '')) { ui.close(); return; } // nothing was changed: nothing is sent
-      scdSend({ kind: 'appt', id: it.id, note: v, rev: it.rev }, ui, 'Note Saved.', mark);
+      var v = scdTrim(t.value), long = scdTooLong(v);
+      if (!scdNamed(ui)) return;
+      if (!v || long) { ui.fail(long || 'Write the note first.', 'text', true); return; }
+      scdSendNote({ action: 'scorecardNoteAdd', id: it.id, text: v }, ui, 'Note Saved.', function (res) { if (at !== 'hap' && at !== 'rebook') scd.open[key] = true; return ['entry:' + key + ':' + String(res.savedId || ''), 'note:' + key, key]; });
     });
     return f;
+  }
+  /** What was just saved, on screen until the fresh answer is there. */
+  function scdPatchNote(d, p, res) {
+    var L = scdObj(d.lists), all = d.threads = scdObj(d.threads), own = Object.prototype.hasOwnProperty.call(all, p.id), t = own ? all[p.id] : { total: 0, more: 0, entries: [] }, kind = p.action === 'scorecardDrop' ? 'drop' : p.action === 'scorecardPutBack' ? 'putback' : 'note';
+    if (p.action === 'scorecardNoteOff') { scdArr(t.entries).forEach(function (e) { if (e && e.id === p.entry) { e.off = true; e.canOff = false; e.text = e.reason = e.why = ''; e.lofty = null; e.print = false; e.offWords = 'Taken Off.'; } }); return; }
+    var who = scdArr(scdBook().people).filter(function (x) { return x && x.key === p.person; })[0], first = String(who ? who.name : userName()).split(' ')[0], why = scdArr(scdBook().reasons).filter(function (r) { return r && r.key === p.reason; })[0];
+    t.entries.push({ id: String(scdObj(res).savedId || 'new'), from: 'portal', kind: kind, title: kind === 'drop' ? 'Dropped From the List' : kind === 'putback' ? 'Put Back on the List' : '', who: first, at: 'Just Now', reason: why ? why.label : '', text: p.text || '', print: true, lofty: null, off: false });
+    t.total++; all[p.id] = t;
+    var from = kind === 'drop' ? 'rebook' : 'dropped', to = kind === 'drop' ? 'dropped' : 'rebook', x = scdArr(L[from]).filter(function (r) { return r && r.id === p.id; })[0]; if (kind === 'note' || !x) return;
+    L[from] = L[from].filter(function (r) { return r !== x; });
+    L[to] = [{ id: x.id, lead: x.lead, town: x.town, what: x.what, ownerName: x.ownerName, reason: why ? why.label : '', text: p.text || '', who: first, at: 'Just Now', canPutBack: true }].concat(scdArr(L[to]));
   }
 
   // ---- 9 to 11. the lists: when, who, and what there is to do about it ----
@@ -9044,7 +9306,7 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
     if (more) c.appendChild(more);
     if (!list.length) { c.appendChild(scdEmptyLine(empty)); return c; }
     // a row with an open form, or with the question that is being asked, stands there even when its list is closed again
-    if (shut) list = list.filter(function (it, i) { var id = scdObj(it).id; return i < cut.n || (!!id && (scd.ask === id && cut.k === 'rebook' || scdIsOpen('appt', cut.k, id))); });
+    if (shut) list = list.filter(function (it, i) { var id = scdObj(it).id; return i < cut.n || (!!id && scdOn(cut.k, id)); });
     if (shut && !cut.n) c.appendChild(scdEmptyLine(cut.none));
     list.forEach(function (it) { ul.appendChild(fill(scdObj(it))); });
     if (list.length) c.appendChild(ul);
@@ -9062,21 +9324,33 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
     }
     return c;
   }
-  /** One line of a list. o: { when, whenNote, facts: [[label, value]], chip, at: the section, names, note: the note is shown and can be changed here, open: which form } */
+  /** One line of a list. o: { when, whenNote, facts: [[label, value]], chip, at: the section, names, form: it has Update, side: buttons in place of it, addNote: "Add a Note" stands on the line, last: the newest note stands under the facts } */
   function scdRow(it, d, o) {
     var li = el('li', 'scd-row' + (o.when === undefined ? ' no-when' : '') + (o.quiet ? ' is-quiet' : '')), who = el('div', 'scd-r-who'), side = el('div', 'scd-r-side'), lead = it.lead || 'this booking', e = scdEdit() && !!it.id, mark = o.at + ':' + it.id;
     if (o.when !== undefined) { var w = el('div', 'scd-r-when', scdWhenText(o.when) || 'No Time'); if (o.whenNote) w.appendChild(el('span', 'scd-soon', o.whenNote)); li.appendChild(w); }
     var ln = el('p', 'scd-r-name'); ln.appendChild(el('b', null, it.lead || 'No Name')); if (it.town) ln.appendChild(el('span', null, it.town)); who.appendChild(ln);
-    (o.facts || []).forEach(function (f) { if (f && f[1]) who.appendChild(scdFact(f[0], f[1])); });
+    var facts = o.last ? el('div', 'scd-r-facts') : who; (o.facts || []).forEach(function (f) { if (f && f[1]) facts.appendChild(scdFact(f[0], f[1])); }); if (o.last && facts.firstChild) who.appendChild(facts);
+    var nt = o.last ? null : scdNotesTog(it, o.at), put = null;
+    if (nt || (o.addNote && scdMay('add') && it.id)) {
+      put = el('p', 'scd-r-links'); if (nt) put.appendChild(nt);
+      if (o.addNote && scdMay('add') && it.id) put.appendChild(scdAddNote(it, o.at, 'scd-link'));
+      who.appendChild(put);
+    }
     li.appendChild(who);
+    if (o.last) scdRowNotes(li, it, o);
     if (o.chip) side.appendChild(o.chip);
-    if (o.chip || (e && o.button)) side.className += ' has-chip';
-    if (e && o.button) side.appendChild(o.button);
+    if (o.chip || o.side) side.className += ' has-chip';
+    if (o.side) side.appendChild(o.side);
     else if (e && o.form) side.appendChild(scdUpdate({ kind: 'appt', at: o.at, id: it.id }, lead, mark, it.pending === true ? ['scdSetBy'] : ['scdMet']));
     if (side.firstChild) li.appendChild(side);
-    if (o.form && it.note) { var n = el('div', 'scd-r-note'); n.appendChild(el('span', 'scd-fl', 'Note')); var tx = el('p'); tx.textContent = String(it.note).replace(/\r\n?/g, '\n'); n.appendChild(tx); li.appendChild(n); }
-    if (e && o.form && scdIsOpen('appt', o.at, it.id)) { var fb = el('div', 'scd-r-form'); fb.appendChild(scdEditForm(it.pending === true || /^F-/.test(String(it.id)) ? 'pending' : 'appt', it, d, o.names, mark, true)); li.appendChild(fb); li.className += ' is-open'; }
+    if (!o.last) scdRowNotes(li, it, o);
+    if (e && o.form && scdIsOpen('appt', o.at, it.id)) { var fb = el('div', 'scd-r-form scd-grows'); fb.appendChild(scdEditForm(it.pending === true || /^F-/.test(String(it.id)) ? 'pending' : 'appt', it, d, o.names, mark)); li.appendChild(fb); li.className += ' is-open'; }
     return li;
+  }
+  /** The newest note (Rebook These) and the thread once it is open. On a phone they stand over the buttons of the row. */
+  function scdRowNotes(li, it, o) {
+    var last = o.last ? scdLastNote(it, o.at) : null, nb; if (last) li.appendChild(last);
+    if (scdNotesOn(it, o.at)) { nb = scdThreadBox(it, o.at, { add: !o.addNote && !o.last, writing: !!o.last && !scd.open[o.at + ':' + it.id] }); nb.className += ' scd-r-thread scd-grows'; li.appendChild(nb); }
   }
   // ---- the two tables of the week, in the look of Appointments That Happened: what was set, by closer, and what did not happen ----
   function scdSoonest(list) { return list.map(function (x, i) { return [x, i]; }).sort(function (a, b) { var x = String(a[0].start || '9'), y = String(b[0].start || '9'); return x < y ? -1 : x > y ? 1 : a[1] - b[1]; }).map(function (p) { return p[0]; }); }
@@ -9105,8 +9379,8 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
     cell('who', el('b', null, it.lead || 'No Name')); cell('town', it.town || '');
     o.cells.forEach(function (c) { cell(c[0], c[1], c[2]); });
     if (scdEdit()) cell('act', !e ? null : o.add ? scdUpdate({ kind: 'appt', at: o.at, id: it.id }, 'for ' + lead, mark, ['scdSetBy'], 'Add Closer') : scdUpdate({ kind: 'appt', at: o.at, id: it.id }, lead, mark, pend ? ['scdSetBy'] : ['scdMet']));
-    if (it.note) { var nt = cell('note', null, 'Note'), tx = el('p'); tx.textContent = String(it.note).replace(/\r\n?/g, '\n'); nt.appendChild(tx); }
-    if (e && scdIsOpen('appt', o.at, it.id)) { cell('form', scdEditForm(pend ? 'pending' : 'appt', it, d, o.names, mark, true)); r.className += ' is-open'; }
+    var nt = scdNotesLine(it, o.at); if (nt) cell('note', nt);
+    if (e && scdIsOpen('appt', o.at, it.id)) { cell('form', scdEditForm(pend ? 'pending' : 'appt', it, d, o.names, mark)); r.className += ' is-open'; }
     return r;
   }
   /** Where a booking stands now, in the words of the other cards of the same answer: Coming Up first, then Did Not Happen, then what was recorded. An older answer may know nothing: then nothing stands there. */
@@ -9149,7 +9423,7 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
     var list = scdArr(scdObj(d.lists).calendar), t = scdObj(scdObj(d.flags).tomorrow), soon = scdSoon(d);
     var none = (soon || !list.length) && t.tone === 'none' && t.listed !== false && t.text ? el('p', 'scd-quietline', t.text) : null;
     return scdListCard('Coming Up', list.length ? String(list.length) : '', 'calhead', list, 'Nothing is on the calendar.', function (it) {
-      return scdRow(it, d, { when: it.when, whenNote: t.day && String(it.start || '').slice(0, 10) === t.day ? 'Tomorrow' : '', at: 'cal', names: names, form: true, chip: it.words ? scdChip(it.tone, it.words) : null, facts: [['Set By', scdNobody(it.setByName)]] });
+      return scdRow(it, d, { when: it.when, whenNote: t.day && String(it.start || '').slice(0, 10) === t.day ? 'Tomorrow' : '', at: 'cal', names: names, form: true, addNote: true, chip: it.words ? scdChip(it.tone, it.words) : null, facts: [['Set By', scdNobody(it.setByName)]] });
     }, none, { k: 'cal', n: soon, less: 'Show Next 7 Days', none: 'Nothing in the next 7 days.' });
   }
   function scdMissedCard(d, names) {
@@ -9165,24 +9439,105 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
     return c;
   }
   function scdRebookCard(d) {
-    var list = scdArr(scdObj(d.lists).rebook);
-    return scdListCard('Rebook These', list.length ? String(list.length) : '', 'rebookhead', list, 'Nobody is waiting to be rebooked.', function (it) {
-      var mark = 'rebook:' + it.id, e = scdEdit() && !!it.id, asking = e && scd.ask === it.id, drop = null;
-      if (e && !asking) {
-        drop = hrBtn('btn--line scd-sm', 'Drop From List', function () { scdLeave(function () { scd.ask = it.id; scd.form = null; scd.draft = null; scdDraw(mark + ':yes'); }); });
-        drop.setAttribute('data-scd', mark); drop.setAttribute('aria-label', 'Drop ' + (it.lead || 'this one') + ' From the List');
+    var list = scdArr(scdObj(d.lists).rebook), out = scdArr(scdObj(d.lists).dropped).map(scdObj);
+    var c = scdListCard('Rebook These', list.length ? String(list.length) : '', 'rebookhead', list, 'Nobody is waiting to be rebooked.', function (it) {
+      var mark = 'rebook:' + it.id, side = el('div', 'scd-r-two'), open = scdIsOpen('drop', 'rebook', it.id), lead = it.lead || 'this one';
+      if (it.id && scdMay('add') && !scdIsOpen('note', 'rebook', it.id)) side.appendChild(scdAddNote(it, 'rebook', 'btn btn--line scd-sm'));
+      if (it.id && scdMay('drop') && !open) {
+        var drop = hrBtn('btn--line scd-sm', 'Drop From List', function () { scdShow({ kind: 'drop', at: 'rebook', id: it.id }, scdFirst(['scdReason'])); });
+        drop.setAttribute('data-scd', mark); drop.setAttribute('aria-label', 'Drop ' + lead + ' From the List'); side.appendChild(drop);
       }
-      var li = scdRow(it, d, { at: 'rebook', button: drop, facts: [['What Happened', it.what], ['Who Calls', scdNobody(it.ownerName)]] });
-      if (asking) {
-        var act = el('div', 'scd-acts'), b = el('div', 'scd-r-form');
-        act.appendChild(el('span', 'scd-q', 'Drop this one from the list?'));
-        var yes = hrBtn('btn--dark scd-sm', 'Yes, Drop It', function () { scdQuick(act, { kind: 'appt', id: it.id, rebook: 'drop', rev: it.rev }, 'Dropped From the List.', 'rebookhead'); });
-        yes.setAttribute('data-scd', mark + ':yes'); act.appendChild(yes);
-        act.appendChild(hrBtn('btn--line scd-sm', 'Keep It', function () { scd.ask = ''; scdDraw(mark); }));
-        b.appendChild(act); li.appendChild(b);
-      }
+      var li = scdRow(it, d, { at: 'rebook', side: side.firstChild ? side : null, last: true, facts: [['What Happened', it.what], ['Who Calls', scdNobody(it.ownerName)]] });
+      if (open) { var b = el('div', 'scd-r-form scd-grows'); b.appendChild(scdDropAsk(it, mark)); li.appendChild(b); li.className += ' is-open'; }
       return li;
     }, null, { k: 'rebook', n: scdCalls(d), less: 'Show Fewer', even: true });
+    if (out.length) scdDroppedList(c, out);
+    return c;
+  }
+  /** Rebook These: the newest note of the seller in two lines at most, and "3 Notes" for the thread. Once that is open it takes this place. */
+  function scdLastNote(it, at) {
+    var tog = scdNotesTog(it, at); if (!tog) return null;
+    var box = el('div', 'scd-r-last'), left = el('div', 'scd-r-lw'), live = scdThread(it).entries.filter(function (e) { return e.off !== true; }), e = live[live.length - 1], lof = scdObj(e && e.lofty);
+    if (e && !scd.open[at + ':' + it.id]) {
+      var p = el('p', 'scd-r-lt'); p.tabIndex = -1; p.setAttribute('data-scd', 'entry:' + at + ':' + it.id + ':' + e.id);
+      if (e.title) p.appendChild(el('span', 'scd-e-t', e.title + ' '));
+      if (e.who) p.appendChild(el('b', null, e.who));
+      if (e.at) p.appendChild(el('span', 'scd-e-at', (e.who ? ', ' : '') + scdWhenText(e.at)));
+      if (e.who || e.at) p.appendChild(document.createTextNode(': '));
+      if (e.reason) p.appendChild(el('b', null, e.reason + (e.text ? '. ' : '')));
+      p.appendChild(document.createTextNode(scdTrim(e.text).replace(/\s*\n\s*/g, ' ')));
+      left.appendChild(p); if (/^(not_found|failed)$/.test(lof.code)) left.appendChild(el('span', 'scd-e-s is-bad', lof.words)); // on a line of its own: it is never cut away with the words
+      box.appendChild(left);
+    }
+    box.appendChild(tog); return box;
+  }
+  /** Dropping a seller needs a reason; with a reason that asks for it (needsText) a few words too. */
+  function scdDropAsk(it, mark) {
+    var lead = it.lead || 'this seller', f = scdFormEl('Drop ' + lead + ' From the List'), grid = el('div', 'fields'), why = scdArr(scdBook().reasons).filter(function (r) { return r && r.key; }), lof = scdBook().lofty === true;
+    f.className += ' scd-dropform'; f.appendChild(el('h3', null, 'Drop This Seller From the List')); scdWho(grid);
+    var sel = hrSelect([['', 'Choose a Reason']].concat(why.map(function (r) { return [String(r.key), String(r.label || r.key)]; })), ''); sel.setAttribute('data-f', 'reason'); grid.appendChild(hrField('scdReason', 'Why', sel, false));
+    var t = scdWordsField(grid, 'Anything to Add', 3, lof ? 'The reason also goes to Lofty, and the whole team can read it here.' : 'The whole team can read the reason.'), lab = t.parentNode.querySelector('label');
+    var needs = function () { var r = why.filter(function (x) { return x.key === sel.value; })[0]; return !!r && r.needsText === true; }, name = function () { lab.textContent = needs() ? 'What Happened' : 'Anything to Add'; };
+    sel.addEventListener('change', name); f.appendChild(grid); scdKeep(f, function () { name(); t.scdCount(); });
+    var ui = scdActions(f, 'Drop From List', [mark, 'rebookhead'], 'Keep on List');
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var v = scdTrim(t.value), long = scdTooLong(v), least = scdObj(scdBook().limits).detailMin;
+      if (!scdNamed(ui)) return;
+      if (!sel.value) { ui.fail('Choose a reason first.', 'reason', true); return; }
+      if (long) { ui.fail(long, 'text', true); return; }
+      if (needs() && v.length < (scdIs(least) ? least : 3)) { ui.fail('Say in a few words what happened.', 'text', true); return; }
+      var p = { action: 'scorecardDrop', id: it.id, reason: sel.value }; if (v) p.text = v;
+      scdSendNote(p, ui, 'Dropped From the List.', 'rebookhead');
+    });
+    return f;
+  }
+  /** Who was dropped, why, by whom and when: one line at the end of Rebook These. Opened, the list is a card of its own after that one (scdPair puts it there), over the whole width where Coming Up stands beside it. */
+  function scdDroppedList(c, list) {
+    var held = !!(scd.form && scd.form.at === 'dropped') || String(scd.ask).indexOf('off:dropped:') === 0, on = scd.drops || held, box = el('div', 'scd-drops'), b = el('button', 'scd-drops-b'); b.type = 'button';
+    b.appendChild(el('span', 'scd-drops-t', 'Dropped (' + goalCount(list.length) + ')')); var w = el('span', 'scd-link scd-tog', on ? 'Hide' : 'Show'); w.appendChild(svgIcon('chev')); b.appendChild(w);
+    b.setAttribute('aria-expanded', String(on)); b.setAttribute('data-scd', 'drops');
+    b.addEventListener('click', function () { if (scd.busy) return; var turn = function () {
+      scd.drops = !on; scdDraw('drops'); var l = $('scdDropped'), b = $('view').querySelector('[data-scd="drops"]'); if (!l || !b) return;
+      var p = scdPane(), d = Math.min(l.getBoundingClientRect().bottom - p.low + 12, b.getBoundingClientRect().top - p.top - 12); if (d > 0) window.scrollBy(0, d); // as much of the list as there is room for, and the line that closes it
+    }; if (held) scdLeave(function () { scd.form = null; scd.draft = null; scd.ask = ''; turn(); }); else turn(); });
+    box.appendChild(b); c.appendChild(box); if (!on) return;
+    var body = el('section', 'card scd-dropcard'), ul = el('ul'); body.id = 'scdDropped'; b.setAttribute('aria-controls', body.id);
+    body.appendChild(el('h3', null, 'Sellers Dropped in the Last 28 Days'));
+    list.forEach(function (it) { ul.appendChild(scdDroppedRow(it)); });
+    body.appendChild(ul); c.scdUnder = body;
+  }
+  function scdDroppedRow(it) {
+    var li = el('li', 'scd-drow'), name = el('p', 'scd-r-name'), why = el('p', 'scd-d-why'), by = el('p', 'scd-d-by'), act = el('div', 'scd-d-act'), mark = 'dropped:' + it.id, open = scdIsOpen('back', 'dropped', it.id), t = scdThread(it);
+    name.appendChild(el('b', null, it.lead || 'No Name')); if (it.town) name.appendChild(el('span', null, it.town)); li.appendChild(name);
+    why.appendChild(el('b', null, it.reason || '')); if (it.text) why.appendChild(document.createTextNode((it.reason ? '. ' : '') + scdTrim(it.text))); li.appendChild(why);
+    // what became of the drop in Lofty stands beside who and when. The thread opens when there is more than the drop itself
+    var e = t.entries.filter(function (x) { return x.kind === 'drop'; }).pop(), lof = scdObj(e && e.lofty), bad = /^(not_found|failed)$/.test(lof.code), when = [it.who, it.at].filter(function (x) { return !!x; }).join(', ');
+    if (when) by.appendChild(el('span', null, scdWhenText(when))); if (lof.words) by.appendChild(el('span', 'scd-e-s' + (bad ? ' is-bad' : ''), lof.words));
+    var tog = t.total > 1 ? scdNotesTog(it, 'dropped') : null; if (tog) by.appendChild(tog);
+    if (it.canPutBack !== true && it.id && scdMay('add')) by.appendChild(scdAddNote(it, 'dropped', 'scd-off')); // it cannot come back, a note can still be written
+    if (by.firstChild) li.appendChild(by);
+    if (e && e.why && !scd.open[mark]) li.appendChild(el('p', 'scd-e-why', e.why));
+    if (it.canPutBack !== true) act.appendChild(el('span', 'scd-by', 'Appointment Over 28 Days Old'));
+    else if (scdMay('putBack') && it.id && !open) {
+      var b = hrBtn('btn--line scd-sm', 'Put Back', function () { scdShow({ kind: 'back', at: 'dropped', id: it.id }, scdFirst(['scdBackYes'])); });
+      b.setAttribute('data-scd', mark); b.setAttribute('aria-label', 'Put ' + (it.lead || 'this seller') + ' Back on the List'); act.appendChild(b);
+    }
+    if (act.firstChild) li.appendChild(act);
+    if (scdNotesOn(it, 'dropped')) { var nb = scdThreadBox(it, 'dropped', { add: true }); nb.className += ' scd-d-th'; li.appendChild(nb); }
+    if (open) li.appendChild(scdBackForm(it, mark));
+    return li;
+  }
+  function scdBackForm(it, mark) {
+    var f = scdFormEl('Put ' + (it.lead || 'this seller') + ' Back on the List'), grid = el('div', 'fields'); f.className += ' scd-backform';
+    f.appendChild(el('p', 'scd-q', 'Put this seller back on the list?')); scdWho(grid); if (grid.firstChild) f.appendChild(grid);
+    scdKeep(f, null);
+    var ui = scdActions(f, 'Yes, Put Back', mark); f.querySelector('button[type="submit"]').id = 'scdBackYes';
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault(); if (!scdNamed(ui)) return;
+      scdSendNote({ action: 'scorecardPutBack', id: it.id }, ui, 'Back on the List.', function (res) { return ['entry:rebook:' + it.id + ':' + String(res.savedId || ''), 'rebook:' + it.id, 'rebookhead']; });
+    });
+    return f;
   }
   function scdSignedCard(d, names) {
     var year = d.scope === 'year', e = scdEdit(), list = scdArr(scdObj(d.lists).signed).map(scdObj), c = el('section', 'card scd-signed'), adding = e && scd.form && scd.form.kind === 'new';
@@ -9190,7 +9545,7 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
     var head = scdHeadLine('Signed Listings' + (year ? ' ' + scdYearOf(d) : ''), list.length ? String(list.length) : '', 'signedhead');
     if (e && !adding) { var add = hrBtn('btn--line scd-sm', 'Add a Listing', function () { scdShow({ kind: 'new', id: 'new' }, ['scdLead']); }, 'plus'); add.setAttribute('data-scd', 'addlisting'); head.appendChild(add); }
     c.appendChild(head);
-    if (adding) c.appendChild(scdEditForm('new', {}, d, names, 'addlisting', true));
+    if (adding) c.appendChild(scdEditForm('new', {}, d, names, 'addlisting'));
     if (!list.length) { c.appendChild(scdEmptyLine('No signed listings yet.')); return c; }
     var box = el('div', 'scd-st' + (e ? ' can' : ' read')), hh = el('div', 'scd-shead');
     box.setAttribute('role', 'table'); box.setAttribute('aria-label', 'Signed Listings'); hh.setAttribute('role', 'row');
@@ -9211,9 +9566,10 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
     var open = can && scdIsOpen('listing', '', it.id);
     if (e) {
       cell('scd-s-act', can ? scdUpdate({ kind: 'listing', id: it.id }, it.lead || 'this listing', mark, ['scdStage'], 'Edit') : null);
-      if (open) { var f = el('div', 'scd-s-form'); f.appendChild(scdEditForm(it.kind === 'listing' ? 'listing' : 'stage', it, d, names, mark, it.kind === 'listing')); r.appendChild(f); r.className += ' is-open'; }
+      if (open) { var f = el('div', 'scd-s-form'); f.appendChild(scdEditForm(it.kind === 'listing' ? 'listing' : 'stage', it, d, names, mark)); r.appendChild(f); r.className += ' is-open'; }
     }
-    // the note of a listing that was typed in by hand stands nowhere else on the page (the others have theirs under Appointments That Happened)
+    if (it.kind !== 'listing') { var nl = scdNotesLine(it, 'signed'); if (nl) { var nc = el('div', 'scd-s-notes'); nc.setAttribute('role', 'cell'); nc.appendChild(nl); r.appendChild(nc); } } // the thread of its appointment
+    // a listing that was typed in by hand has one note and no thread: no booking, so no seller to find in Lofty
     if (it.kind === 'listing' && it.note && !open) { var nt = scdFact('Note', String(it.note).replace(/\r\n?/g, '\n'), 'scd-s-note'); nt.setAttribute('role', 'cell'); r.appendChild(nt); }
     return r;
   }
@@ -9424,74 +9780,102 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
     var s = scd, d = s.data, year = d.scope === 'year', shown = String((year ? scdObj(d.year).year : scdObj(d.week).start) || ''), p = { action: 'scorecardSave' };
     Object.keys(what).forEach(function (k) { if (what[k] !== undefined) p[k] = what[k]; });
     if (p.action === 'scorecardNote') p.view = shown; else if (year) { p.scope = 'year'; p.year = shown; } else p.week = shown;
+    if (s.thread) p.thread = s.thread;
     s.busy = true; ui.busy(true);
     dealApi(p, function (res) {
       if (s !== scd) return; // signed out since
       s.busy = false;
       if (!res.ok && res.saved !== true) {
-        if (res.code === 'stale') s.stale = true; // somebody else was faster: read again as soon as this form is closed
-        ui.fail(res.offline || !res.error ? 'The portal didn\u2019t answer, so this may not be saved. Try again.'
-          : SCD_OLDRE.test(res.error) ? 'The portal needs its latest update before this can be saved.' : capFirst(res.error), res.field, res.code === 'stale' || (!res.offline && !!res.error && !!res.field));
+        var lost = res.offline || !res.error, was = lost || SCD_OLDRE.test(res.error), again = !was && (res.code === 'stale' || /press refresh/i.test(res.error)); // again: what is on screen is not true any more
+        if (lost || again) s.stale = true; // it may be saved all the same, or somebody else was faster: read again as soon as this form is closed
+        if (lost && p.once) s.gone = { once: p.once, key: scdKey(s.form) };
+        ui.fail(lost ? 'The portal didn\u2019t answer, so this may not be saved. Try again.' : was ? 'The portal needs its latest update before this can be saved.' : capFirst(res.error), res.field, again || (!lost && !!res.field), again);
         return;
       }
-      s.form = null; s.draft = null; s.ask = ''; s.at = +new Date(); s.kept = {};
+      s.form = null; s.draft = null; s.ask = ''; s.at = +new Date(); s.kept = {}; s.saves++; s.gone = null;
       var same = res.ok && (res.locked || res.empty || (Array.isArray(res.people) && (year ? res.scope === 'year' && String(scdObj(res.year).year || '') === shown : res.scope !== 'year' && String(scdObj(res.week).start || '') === shown)));
-      if (same) scdTake(res, year ? 'year' : 'week');
-      else { scdPatch(s.data, p); s.stale = true; } // saved, but the answer is not what is on screen: read it again
-      scdDraw(focus);
+      if (same) { s.stale = false; scdTake(res, year ? 'year' : 'week'); }
+      else { scdPatch(s.data, p, res); s.stale = true; } // saved, but the answer is not what is on screen: read it again
+      if (p.once) onceFor('scd|saved|' + p.once); // this save is over: the same words written again later are a new note
+      scdDraw(typeof focus === 'function' ? focus(res) : focus);
       say(doneText);
     });
   }
   /** What was just saved, put on screen until the fresh numbers are there. */
-  function scdPatch(d, p) {
+  function scdPatch(d, p, res) {
     if (!d) return;
+    if (/^scorecard(NoteAdd|Drop|PutBack|NoteOff)$/.test(p.action)) { scdPatchNote(d, p, res); return; }
     if (p.action === 'scorecardNote') {
       var n = scdObj(d.notes); (p.key === 'focus' ? [n.focus] : scdArr(n.boxes)).forEach(function (b) { if (b && (p.key === 'focus' || b.key === p.key)) { if (p.title !== undefined) b.title = p.title; if (p.text !== undefined) b.text = p.text; b.shared = true; } });
       return;
     }
     var L = scdObj(d.lists);
     Object.keys(L).forEach(function (k) {
-      L[k] = scdArr(L[k]).filter(function (x) { return !(x && p.id && x.id === p.id && (p.remove || (k === 'rebook' && p.rebook === 'drop') || (k === 'happened' && p.met === 'no'))); });
+      L[k] = scdArr(L[k]).filter(function (x) { return !(x && p.id && x.id === p.id && (p.remove || (k === 'happened' && p.met === 'no'))); });
       L[k].forEach(function (x) { if (!x || !p.id || x.id !== p.id) return; ['met', 'setBy', 'counts', 'note', 'stage', 'signedOn', 'contractOn', 'closedOn', 'statusText', 'lead', 'town', 'credit'].forEach(function (f) { if (p[f] !== undefined && x[f] !== undefined) x[f] = p[f]; }); if (k === 'happened' && p.met === 'yes') x.state = 'met'; });
     });
   }
-  /** A change without a form (Yes, No, Drop, Show to the Closers): the buttons of act wait, the reason of a refusal stands under them. */
+  /** A change without a form (Yes, No, Take Off, Show to the Closers): the buttons of act wait, the reason of a refusal stands under them. */
   function scdQuick(act, what, doneText, focus) {
     var btns = [].slice.call(act.querySelectorAll('button')), msg = act.parentNode.querySelector('.scd-qmsg');
     if (!msg) { msg = el('p', 'hr-msg scd-qmsg is-empty'); msg.setAttribute('role', 'status'); act.parentNode.appendChild(msg); }
     scdSend(what, {
       busy: function (on) { btns.forEach(function (b) { b.disabled = on; }); msg.textContent = on ? 'Saving\u2026' : ''; msg.className = 'hr-msg scd-qmsg' + (on ? '' : ' is-empty'); },
-      fail: function (text) { btns.forEach(function (b) { b.disabled = false; }); msg.textContent = text; msg.className = 'hr-msg scd-qmsg bad'; msg.setAttribute('role', 'alert'); }
+      fail: function (text, field, typed, again) {
+        btns.forEach(function (b) { b.disabled = false; }); msg.textContent = text; msg.className = 'hr-msg scd-qmsg bad'; msg.setAttribute('role', 'alert');
+        if (again) scd.ask = ''; // the answer says "Press Refresh": a question that still counts as open would keep the page from doing it
+        scdSpan(act, msg);
+      }
     }, doneText, focus);
   }
   function scdFormEl(label) { var f = el('form', 'onb-info hr-form scd-form'); f.setAttribute('autocomplete', 'off'); f.setAttribute('aria-label', label); return f; }
-  /** Save, Cancel and the line that says what happened. Returns what scdSend needs. */
-  function scdActions(f, saveText, focus) {
-    var act = el('div', 'actions'), save = el('button', 'btn btn--gold', saveText), msg = el('p', 'hr-msg is-empty');
+  /** Save, Cancel and the line that says what happened: under the field it is about, or over the buttons. Returns what scdSend needs. */
+  function scdActions(f, saveText, focus, cancelText) {
+    var act = el('div', 'actions'), save = el('button', 'btn btn--gold', saveText), msg = el('p', 'hr-msg is-empty'), at = null, help = '', own = false, old = false, busy = false;
     var close = function () { scd.form = null; scd.draft = null; scdDraw(focus); };
-    var cancel = hrBtn('btn--line', 'Cancel', close);
-    // the question before typed text is dropped: it stands in place of Save and Cancel, so there is one thing to decide
+    var cancel = hrBtn('btn--line', cancelText || 'Cancel', close);
+    // somebody else was faster, so nothing can be saved from this form any more: one button in place of Save and Cancel closes it and reads the section again
+    var renew = el('div', 'actions'), shut = hrBtn('btn--dark', 'Close and Update', close); renew.hidden = true; renew.appendChild(shut);
+    var row = function () { return old ? renew : act; };
+    // the question before typed text is dropped: it stands in place of the buttons, so there is one thing to decide
     var q = el('div', 'actions scd-leave'), next = null;
-    var stay = hrBtn('btn--line', 'Keep Editing', function () { q.hidden = true; act.hidden = false; next = null; focusNow(save); });
-    var drop = hrBtn('btn--dark', 'Discard', function () { var go = next || close; next = null; scd.form = null; scd.draft = null; go(); });
+    var stay = hrBtn('btn--line', 'Keep Editing', function () { q.hidden = true; row().hidden = false; next = null; focusNow(old ? shut : save); });
+    var drop = hrBtn('btn--dark', 'Discard', function () { var go = next || close; next = null; scd.form = null; scd.draft = null; go(); if (scd.stale && state.tab === 'scorecard') scdLoad(); }); // another form can be open now: what is true is read under it
     q.hidden = true; q.setAttribute('role', 'group'); q.setAttribute('aria-label', 'Discard What You Typed?');
     q.appendChild(el('span', 'scd-q', 'Discard What You Typed?')); q.appendChild(stay); q.appendChild(drop);
-    save.type = 'submit'; msg.setAttribute('role', 'status'); msg.setAttribute('aria-live', 'polite');
-    act.appendChild(save); act.appendChild(cancel); f.appendChild(act); f.appendChild(q); f.appendChild(msg);
+    save.type = 'submit'; msg.id = 'scdMsg'; msg.setAttribute('role', 'status'); msg.setAttribute('aria-live', 'polite');
+    act.appendChild(save); act.appendChild(cancel); [msg, act, renew, q].forEach(function (n) { f.appendChild(n); });
+    /** The message goes, and the mark on the field it was about. */
+    var calm = function () {
+      if (at) { at.removeAttribute('aria-invalid'); if (help) at.setAttribute('aria-describedby', help); else at.removeAttribute('aria-describedby'); at = null; }
+      msg.textContent = ''; msg.className = 'hr-msg is-empty'; if (msg.parentNode !== f) f.insertBefore(msg, act);
+    }, mend = function (e) { if (own && at && e.target === at) calm(); }; // what the page itself asked for is there now. What the server said stays until the next try
+    f.addEventListener('input', mend); f.addEventListener('change', mend);
+    f.addEventListener('submit', function (e) { if (old) { e.preventDefault(); e.stopImmediatePropagation(); } }); // it stands before the form's own
     scdUi = {
       /** Something was typed: ask before go runs (see scdLeave). */
-      ask: function (go) { next = go; act.hidden = true; q.hidden = false; focusNow(stay); scdSee(q); },
+      ask: function (go) { next = go; row().hidden = true; q.hidden = false; focusNow(stay); scdSpan(q, q); },
       /** Escape: the question is taken back; or it is asked when something was typed; or the form closes. Never while a change is on its way. */
-      esc: function () { if (save.disabled) return; if (!q.hidden) stay.click(); else if (scdDirty()) scdUi.ask(close); else close(); }
+      esc: function () { if (busy) return; if (!q.hidden) stay.click(); else if (scdDirty()) scdUi.ask(close); else close(); }
     };
     return {
       act: act, msg: msg, close: close,
-      busy: function (on) { save.disabled = on; cancel.disabled = on; save.textContent = on ? 'Saving\u2026' : saveText; f.setAttribute('aria-busy', String(on)); msg.textContent = ''; msg.className = 'hr-msg is-empty'; },
-      /** typed: a mistake in what was typed (the button keeps its word, the field gets the keyboard); otherwise the change did not get through: Try Again. */
-      fail: function (text, field, typed) {
-        var at = field ? f.querySelector('[data-f="' + String(field).replace(/[^A-Za-z]/g, '') + '"]') : null;
-        save.disabled = false; cancel.disabled = false; save.textContent = typed ? saveText : 'Try Again'; f.setAttribute('aria-busy', 'false'); msg.textContent = text; msg.className = 'hr-msg bad'; msg.setAttribute('role', 'alert');
-        focusNow(at && !at.disabled && at.offsetParent !== null ? at : save);
+      busy: function (on) { busy = on; save.disabled = on; cancel.disabled = on; save.textContent = on ? 'Saving\u2026' : saveText; f.setAttribute('aria-busy', String(on)); calm(); },
+      /**
+       * typed: a mistake in what was typed (the button keeps its word, the field gets the keyboard); otherwise the change did not get through: Try Again.
+       * again: only from the server (true or false). true: what is on screen is not true any more, so the form can only be closed.
+       */
+      fail: function (text, field, typed, again) {
+        var x = field ? f.querySelector('[data-f="' + String(field).replace(/[^A-Za-z]/g, '') + '"]') : null, words = f.querySelector('textarea');
+        calm(); busy = false; old = again === true; own = again === undefined; if (old || !x || x.disabled || x.offsetParent === null) x = null;
+        save.disabled = old; cancel.disabled = false; save.textContent = typed ? saveText : 'Try Again'; f.setAttribute('aria-busy', 'false');
+        q.hidden = true; act.hidden = old; renew.hidden = !old;
+        if (old) { text = text.replace(/press refresh/i, function (m) { return m.charAt(0) + 'ress Close and Update'; }); if (scdDirty() && words && scdTrim(words.value) && !/copy/i.test(text)) text += ' Copy your words first if you still need them.'; }
+        if (x) { at = x; help = x.getAttribute('aria-describedby') || ''; x.setAttribute('aria-invalid', 'true'); x.setAttribute('aria-describedby', (help ? help + ' ' : '') + msg.id); x.parentNode.insertBefore(msg, x.nextSibling); }
+        msg.textContent = text; msg.className = 'hr-msg bad'; msg.setAttribute('role', 'alert');
+        focusNow(x || (old ? shut : save));
+        var a = x ? x.parentNode : msg, b = x ? msg : row(), v = window.visualViewport, h = v ? v.height : 0; scdSpan(a, b);
+        setTimeout(function () { if (v && v.height !== h && msg.textContent === text && f.parentNode) scdSpan(a, b); }, 450); // the keyboard of a phone came up, or went, after that
       }
     };
   }
@@ -9541,14 +9925,14 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
     return f;
   }
   /**
-   * The outcome of an appointment, or a signed listing. note: the form has the note field (not where the note has a field of its own beside it).
+   * The outcome of an appointment, or a signed listing. The notes of an appointment are not in it: they have a thread of their own, and the form says where (scdToNotes).
    *   'appt'     an appointment: Met, Set By, whether it counts as set, and what became of the listing
-   *   'pending'  a booking that is not in Calendly yet: Set By, whether it counts as set, and the note
+   *   'pending'  a booking that is not in Calendly yet: Set By, and whether it counts as set
    *   'stage'    a signed listing that came from an appointment: what became of it
-   *   'listing'  a listing typed in by hand: everything, and Remove
+   *   'listing'  a listing typed in by hand: everything, its one note too, and Remove
    *   'new'      a listing that is being typed in
    */
-  function scdEditForm(mode, it, d, names, focus, note) {
+  function scdEditForm(mode, it, d, names, focus) {
     var appt = mode === 'appt', brief = mode === 'pending', hand = mode === 'listing' || mode === 'new';
     var f = scdFormEl(mode === 'new' ? 'Add a listing' : (appt || brief ? 'Update ' : 'Edit ') + (it.lead || '')), grid = el('div', 'fields');
     var people = scdArr(scdObj(d.options).people).filter(function (p) { return p && p.key != null; }).map(function (p) { return [String(p.key), p.name || String(p.key)]; });
@@ -9578,8 +9962,9 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
       };
       fld.stage.addEventListener('change', show); show();
     }
-    if (note || mode === 'stage') scdLong(add('note', 'scdNote', 'Note', scdTall(scdArea(it.note, scdLimit('note', 4000), 3)), true, SCD_READ));
+    if (hand) scdLong(add('note', 'scdNote', 'Note', scdTall(scdArea(it.note, scdLimit('note', 4000), 3)), true, 'This note stays on the scorecard. The whole team can read it.'));
     f.appendChild(grid);
+    if (!hand && scdMay('add') && it.id) f.appendChild(scdToNotes(it, String(focus).split(':')[0]));
     var read = function () {
       var p = {}, n = steps();
       Object.keys(fld).forEach(function (k) { p[k] = fld[k].value.replace(/\r\n?/g, '\n').replace(/^\s+|\s+$/g, ''); });
@@ -9591,7 +9976,7 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
     if (mode === 'listing') { // a hand-typed listing can be taken off again, after a yes
       var rm = hrBtn('btn--line scd-rm', 'Remove This Listing', function () {
         if (rm.getAttribute('data-sure') !== '1') { rm.setAttribute('data-sure', '1'); rm.lastChild.textContent = 'Yes, Remove It'; return; }
-        scdSend({ kind: 'listing', id: it.id, remove: true, rev: it.rev }, { busy: function (b) { ui.busy(b); rm.disabled = b; }, fail: function (t) { ui.fail(t); rm.disabled = false; } }, 'Listing Removed.', 'signedhead');
+        scdSend({ kind: 'listing', id: it.id, remove: true, rev: it.rev }, { busy: function (b) { ui.busy(b); rm.disabled = b; }, fail: function (t, k, typed, again) { ui.fail(t, '', false, again); rm.disabled = false; } }, 'Listing Removed.', 'signedhead');
       });
       ui.act.appendChild(rm);
     }
@@ -9653,6 +10038,20 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
     return [bits.join(', ').replace(/([A-Z][a-z]{2}) (\d)/g, '$1\u00a0$2'), text].filter(function (b) { return !!b; }).join('. ');
   }
   /**
+   * The note text of one appointment: its entries that may be printed (print: true, so never a note from Lofty and nothing that was taken off), newest first, each on a line of its own: "Dana, Jan 6: ...".
+   * What became of an entry in Lofty is never printed. As many as the answer brings when no thread is unfolded (6 in a week, 2 in a year): the sheet is the same whether or not one is. A server from before the threads has one note.
+   */
+  function scdSheetNote(x, d) {
+    if (!d.noteBook) return String((scdPrints(x) && x.note) || '');
+    var t = scdObj(Object.prototype.hasOwnProperty.call(scdObj(d.threads), x.id) ? d.threads[x.id] : null), own = scdArr(t.entries).filter(function (e) { return e && e.from !== 'lofty'; }), most = d.scope === 'year' ? 2 : 6;
+    var out = own.slice(-most).reverse().filter(function (e) { return e.print === true; }).map(function (e) {
+      var who = [e.who, String(e.at || '').replace(/,?\s*\d{1,2}:\d\d\s?[AP]M$/, '')].filter(function (w) { return !!w; }).join(', '), what = [e.kind === 'note' ? '' : e.title, e.reason].filter(function (w) { return !!w; }).join(', ');
+      return (who ? who + ': ' : '') + (what ? what + (e.text ? '. ' : '.') : '') + String(e.text || '').replace(/\r\n?/g, '\n').replace(/^\s+|\s+$/g, '');
+    });
+    if (out.length && (own.length > most || (own.length === most && t.more > 0))) out.push('Earlier Notes in the Portal.');
+    return out.join('\n');
+  }
+  /**
    * The inside of the page. Everything comes from the answer on screen, so the closers' sheet holds nothing their screen does not; words only Ryan and Mo can see stay off it (scdPrints).
    * o: how much has to give way so that the week fits (the steps of SCD_STEPS): cal, reb, sig, set, miss, hap = how many rows a list shows; shut 1 = the closed listings as one line, 2 = and a short one;
    * note, box = how many letters of a note, of a coaching box and of the focus; wr = lines to write on. Whatever is left out is counted in a line of its own.
@@ -9702,8 +10101,8 @@ button.tc-cell:hover .tc-ed,button.tc-cell:focus-visible .tc-ed,.tc-day.is-open 
     var hap = scdNewest(lst('happened')), wr = ''; while (wr.length < 7 * (o.wr || 3)) wr += '<i></i>';
     hap = hap.filter(function (x) { return x.state === 'presumed'; }).concat(hap.filter(function (x) { return x.state !== 'presumed'; }));
     var hapRows = take(hap, o.hap).map(function (x) {
-      var n = String((scdPrints(x) && x.note) || '').replace(/\r\n?/g, '\n').replace(/\n\s*\n/g, '\n').replace(/^\s+|\s+$/g, ''), mark = [x.state === 'presumed' ? 'Did It Happen?' : '', (SCD_STAGE[x.stage] || [])[1]].filter(function (m) { return !!m; }).join(', ');
-      var r = [tight(x.when), who(x) + (mark ? gap + '<em>' + mark + '</em>' : ''), esc(scdNobody(x.setByName)), n ? '<div class="nt">' + scdCut(n, o.note || 4000, 'Full Note in the Portal.') + '</div>' : '<div class="wr">' + wr + '</div>'];
+      var n = scdSheetNote(x, d).replace(/\r\n?/g, '\n').replace(/\n\s*\n/g, '\n').replace(/^\s+|\s+$/g, ''), mark = [x.state === 'presumed' ? 'Did It Happen?' : '', (SCD_STAGE[x.stage] || [])[1]].filter(function (m) { return !!m; }).join(', ');
+      var r = [tight(x.when), who(x) + (mark ? gap + '<em>' + mark + '</em>' : ''), esc(scdNobody(x.setByName)), n ? '<div class="nt">' + scdCut(n, o.note || 20000, 'Full Note in the Portal.') + '</div>' : '<div class="wr">' + wr + '</div>'];
       r.cls = 'hap'; return r;
     });
     var hapT = 'Appointments That Happened' + (year ? ' in ' + scdYearOf(d) : ''), hapB = '<div class="u">' + (hap.length ? table('full gold', hapT, hap.length, ['Set By', 'Notes'], [15, 28, 12, 45], hapRows) + more(hap.length - hapRows.length) : bar(hapT, 0, 'gold') + line('No appointments happened in ' + (year ? esc(scdYearOf(d)) : 'this week') + (year || w.current ? ' yet.' : '.'))) + '</div>';
