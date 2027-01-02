@@ -15,8 +15,8 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
-<meta name="pl-build" content="20270101-2203-97e49063">
-<script>window.PL_BUILD="20270101-2203-97e49063";</script>
+<meta name="pl-build" content="20270102-0210-2690008e">
+<script>window.PL_BUILD="20270102-0210-2690008e";</script>
 <meta name="robots" content="noindex, nofollow">
 <script>
 /* run mode, set on <html> before the first paint (app shell, spec 01):
@@ -2721,19 +2721,17 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 .hr-by{margin:0;color:#a8a294;font-size:13px;line-height:1.45}
 /* PASS4-2 PROFILE AND CELEBRATIONS: end */
 /* SHELL FOR THE SCORECARD: start */
-/* Eleven sections (.tabs.many11, set in buildTabs): the Scorecard without the Time Clock, which is what the owner sees while the server is one version behind.
-   Measured in Chrome with the eleven real
-   labels at every width from 900 to 2576px (page\tabs11.js): one line from 1140px, where the room beside a word (--tp) and the letter
-   spacing (--tl) step down as the window narrows and "Preferred " goes below 1530px; two even rows of six and five from 900 to 1139px.
-   Type never under 11px, never less than 12px between two words, nothing past the header's column.
+/* Eleven sections (.tabs.many11, set in buildTabs): the Closer Scorecard without the Closer Time Sheets, which is what the owner sees while the server is one version
+   behind. One line from 1188px, where the room beside a word (--tp) and the letter spacing (--tl) step down as the window narrows and "Preferred " goes below 1582px;
+   two even rows of six and five from 900 to 1187px. Type never under 11px, never less than 12px between two words, nothing past the header's column.
    Below 900px the menu is the panel of big buttons: eleven stand in three columns from 600px (rows of 3, 3, 3, 2). */
 @media (min-width:900px){.tabs.many11{--tp:14px;--tl:.14em}}
-@media (min-width:900px) and (max-width:1639px){.tabs.many11{--tp:12px;--tl:.1em}}
-@media (min-width:900px) and (max-width:1529px){.tabs.many11{--tp:10px;--tl:.08em}.tabs.many11 .tl-x{display:none}}
-@media (min-width:900px) and (max-width:1379px){.tabs.many11{--tp:8px;--tl:.05em}.tabs.many11 button{font-size:11px}}
-@media (min-width:900px) and (max-width:1249px){.tabs.many11{--tp:6px;--tl:.03em}}
-@media (min-width:900px) and (max-width:1179px){.tabs.many11{--tp:5px;--tl:.02em}}
-@media (min-width:900px) and (max-width:1139px){.tabs.many11{--tp:10px;--tl:.08em;display:grid;grid-template-columns:repeat(6,max-content);justify-content:space-between;justify-items:start}}
+@media (min-width:900px) and (max-width:1686px){.tabs.many11{--tp:12px;--tl:.1em}}
+@media (min-width:900px) and (max-width:1581px){.tabs.many11{--tp:10px;--tl:.08em}.tabs.many11 .tl-x{display:none}}
+@media (min-width:900px) and (max-width:1422px){.tabs.many11{--tp:8px;--tl:.05em}.tabs.many11 button{font-size:11px}}
+@media (min-width:900px) and (max-width:1291px){.tabs.many11{--tp:6px;--tl:.03em}}
+@media (min-width:900px) and (max-width:1222px){.tabs.many11{--tp:5px;--tl:.02em}}
+@media (min-width:900px) and (max-width:1187px){.tabs.many11{--tp:10px;--tl:.08em;display:grid;grid-template-columns:repeat(6,max-content);justify-content:space-between;justify-items:start}}
 @media (min-width:600px) and (max-width:899px){.tabs.many9.many10.many11{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* Portal Sections with eleven cards (that login, with My Profile): 2 + 3 + 3 + 3, and 4 + 4 + 3 on wide screens, so no row has a hole.
    From 900 to 1100px they stand two by two and the eleventh spans the row, as every odd count does there. */
@@ -2743,29 +2741,41 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 @media (min-width:1640px){
   .launch button:first-child:nth-last-child(11),.launch button:first-child:nth-last-child(11) ~ button:nth-child(-n+8){grid-column:span 3}
 }
-/* Twelve sections: Ryan Destler and the second Admin login with the Scorecard and the Time Clock (.tabs.many12, set in buildTabs). Measured in Chrome with the twelve
-   real labels at every width from 900 to 2576px, with a scroll bar (tests\4-menu.js): one line from 1230px, two even rows of six from 900 to 1229px. Type never
+/* Twelve sections: Ryan Destler and the second Admin login with the Closer Scorecard and the Closer Time Sheets (.tabs.many12, set in buildTabs). Measured in Chrome with
+   the twelve real labels at every width from 900 to 2576px, with a scroll bar (tests\4-menu.js): one line from 1230px, two even rows of six from 900 to 1229px. Type never
    under 11px, never less than 12px between two words, nothing past the header's column. Each step sets the room beside a word (--tp) and the letter spacing (--tl).
-   Below 900px the panel of big buttons shows four rows of three from 600px and six rows of two below (the rules for eleven do that already). */
-@media (min-width:900px){.tabs.many12{--tp:12px;--tl:.12em}}
-@media (min-width:900px) and (max-width:1679px){.tabs.many12{--tp:12px;--tl:.1em}}
-@media (min-width:900px) and (max-width:1639px){.tabs.many12{--tp:10px;--tl:.08em}}
-@media (min-width:900px) and (max-width:1559px){.tabs.many12 .tl-x{display:none}}
-@media (min-width:900px) and (max-width:1479px){.tabs.many12{--tp:8px;--tl:.05em}}
-@media (min-width:900px) and (max-width:1389px){.tabs.many12 button{font-size:11px}}
-@media (min-width:900px) and (max-width:1339px){.tabs.many12{--tp:6px;--tl:.03em}}
-@media (min-width:900px) and (max-width:1269px){.tabs.many12{--tp:5px;--tl:.02em}}
+   Where that is not enough, other names give a word away: "Preferred " below 1605px, "ProLegacy " below 1437px (.tl-p), "Useful " below 1358px (.tl-u). The two names of
+   the closing team are never cut. Below 900px the panel of big buttons shows four rows of three from 600px and six rows of two below (the rules for eleven do that). */
+@media (min-width:900px){.tabs.many12{--tp:11px;--tl:.08em}}
+@media (min-width:900px) and (max-width:1699px){.tabs.many12{--tp:10px;--tl:.07em}}
+@media (min-width:900px) and (max-width:1659px){.tabs.many12{--tp:9px;--tl:.05em}}
+@media (min-width:900px) and (max-width:1604px){.tabs.many12 .tl-x{display:none}}
+@media (min-width:900px) and (max-width:1519px){.tabs.many12{--tp:8px;--tl:.05em}}
+@media (min-width:900px) and (max-width:1494px){.tabs.many12{--tp:8px;--tl:.045em}.tabs.many12 button{font-size:11px}}
+@media (min-width:1230px) and (max-width:1436px){.tabs.many12 .tl-p{display:none}}
+@media (min-width:1230px) and (max-width:1357px){.tabs.many12 .tl-u{display:none}}
+@media (min-width:900px) and (max-width:1305px){.tabs.many12{--tp:7px;--tl:.04em}}
+@media (min-width:900px) and (max-width:1275px){.tabs.many12{--tp:5.5px;--tl:.03em}}
 @media (min-width:900px) and (max-width:1229px){.tabs.many12{--tp:10px;--tl:.08em;display:grid;grid-template-columns:repeat(6,max-content);justify-content:space-between;justify-items:start}}
 /* Portal Sections with twelve cards (those logins, with My Profile): two by two to 1100px, three by three to 1639px, and four by four on wide screens */
 @media (min-width:1640px){
   .launch button:first-child:nth-last-child(12),.launch button:first-child:nth-last-child(12) ~ button{grid-column:span 3}
 }
-/* Six sections (.tabs.six): the closers login. One line from 900px as it is; the panel of big buttons shows two rows of three */
+/* Six sections (.tabs.six): the closers login. One line from 900px, a little closer up to 959px; the panel of big buttons shows two rows of three */
+@media (min-width:900px) and (max-width:959px){.tabs.six{margin-left:-12px}.tabs.six button{padding-left:12px;padding-right:12px;letter-spacing:.11em}.tabs.six button::after{left:12px;right:12px}}
 @media (min-width:600px) and (max-width:899px){.tabs.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* The bottom bar of that login on a phone: Closer Scorecard and Closer Time Sheets stand on two lines, whole. All five pictures at one height, the bar as high as ever;
+   the longest word takes the room it needs and the short names beside it give it */
+@media (max-width:599px){
+  .tabbar--team button{justify-content:flex-start;gap:2px;padding-top:5px;padding-bottom:0}
+  .tabbar--team .tb-short{white-space:pre;text-align:center;line-height:1.08}
+}
+@media (max-width:359px){.tabbar--team button{font-size:11px;padding-left:3px;padding-right:3px}}
 /* Home of the closers login (viewHomeTeam): the band has no figures, so the two buttons stand at its right end from 900px and under the text below that */
 .welcome--team{grid-template-columns:minmax(0,1fr)}
 .welcome--team .team-hi > :last-child{margin-bottom:0}
 .welcome--team .actions{margin-top:22px}
+.welcome--team .actions .btn{text-wrap:balance}
 @media (min-width:900px){
   .welcome--team .welcome-main{display:flex;align-items:center;justify-content:space-between;gap:24px 40px}
   .welcome--team .team-hi{flex:1 1 auto;min-width:0}
@@ -2890,11 +2900,12 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   .scd-focus:not(.is-open) .scd-focus-b{margin-top:0;padding-left:24px;border-left:1px solid var(--line2)}
 }
 
-/* ---- two cards side by side; one alone takes the row and puts its lines in two columns ---- */
+/* ---- two cards side by side; one alone takes the row and puts its lines in two columns, and so do two that would not end level (is-stack, set by scdLevel) ---- */
 .scd-two{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);margin-bottom:var(--gap)}
 .scd .scd-two > .card{margin-bottom:0}
-@media (min-width:1240px){.scd-two:not(.is-one):not(.scd-boards){grid-template-columns:repeat(2,minmax(0,1fr))}.scd-two.is-one .scd-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}.scd-two.is-one .scd-rows > .scd-row:nth-child(2){border-top:0}.scd-two.is-one .scd-rows > .scd-row.is-open,.scd-two.is-one .scd-rows > .scd-row:only-child{grid-column:1 / -1}}
+@media (min-width:1240px){.scd-two:not(.is-one):not(.is-stack):not(.scd-boards){grid-template-columns:repeat(2,minmax(0,1fr))}.scd-two:is(.is-one,.is-stack) .scd-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}.scd-two:is(.is-one,.is-stack) .scd-rows > .scd-row:nth-child(2){border-top:0}.scd-two:is(.is-one,.is-stack) .scd-rows > .scd-row.is-open,.scd-two:is(.is-one,.is-stack) .scd-rows > .scd-row:only-child{grid-column:1 / -1}}
 @media (min-width:1280px){.scd-boards:not(.is-one){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1280px) and (max-width:1439px){.scd-boards:not(.is-one){grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.scd-boards:not(.is-one) .scd-res .scd-board th:first-child{width:23%}.scd-boards:not(.is-one) .scd-res .scd-board thead th.num:not(:last-child){padding-left:2px;padding-right:2px;letter-spacing:.04em}} /* Activity has two columns more: here it needs the room */
 
 /* ---- Results and Activity ---- */
 .scd-boardcard .cap{min-height:1.5em;margin:2px 0 12px}
@@ -2915,7 +2926,8 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 .scd-act .scd-board tbody th{padding-right:0}
 .scd-board td .when,.scd-board td .scd-mark,.scd-board th .scd-mark{white-space:normal}
 .scd-board tr:last-child th{border-bottom:0}
-@media (min-width:1280px) and (max-width:1439px){.scd-boards:not(.is-one) td .scd-mark-i{display:none}}
+@media (min-width:1280px) and (max-width:1639px){.scd-boards:not(.is-one) td .scd-mark-i{display:none}}
+@media (min-width:700px) and (max-width:799px){.scd-act td .scd-mark-i{display:none}}
 @media (max-width:349px){.scd .scd-pcard dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .scd-mark{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;line-height:1.35;color:var(--ink2);white-space:nowrap}
 .scd-mark.is-low{color:#8A4B12}
@@ -2930,7 +2942,13 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 .scd-pcard{padding:14px 16px}
 .scd-pcard dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;margin-top:10px;padding-top:10px}
 .scd-pcard dt{letter-spacing:.06em}
-.scd-act .scd-board th:first-child{width:21%}.scd-act .scd-board th:nth-child(2){width:17%}.scd-act .scd-board th:nth-child(3){width:19%}.scd-act .scd-board th:nth-child(5){width:13.5%}.scd-act .scd-board th:nth-child(6){width:15.5%}.scd-act .scd-board td{padding-left:3px;padding-right:3px}.scd-board td .scd-mark{gap:3px;font-size:11.5px;letter-spacing:-.01em}
+/* Activity has seven columns: name, Hours, Dials, Hung Up Early, Convos, Talk Time, Asked. On 2027 the talk time is long ("1,304h 25m"): the type is smaller there */
+.scd-act .scd-board th:first-child{width:18.5%}.scd-act .scd-board th:nth-child(2){width:12.5%}.scd-act .scd-board th:nth-child(3){width:17%}.scd-act .scd-board th:nth-child(4){width:11.5%}.scd-act .scd-board th:nth-child(5){width:11.5%}.scd-act .scd-board th:nth-child(6){width:14%}.scd-act .scd-board th:nth-child(7){width:15%}
+.scd-act.is-year .scd-board th:first-child{width:17.7%}.scd-act.is-year .scd-board th:nth-child(2){width:13%}.scd-act.is-year .scd-board th:nth-child(3){width:18.5%}.scd-act.is-year .scd-board th:nth-child(5){width:10.5%}.scd-act.is-year .scd-board th:nth-child(6){width:15.5%}.scd-act.is-year .scd-board th:nth-child(7){width:13.3%}
+.scd-act .scd-board thead th{padding-left:3px;padding-right:3px}.scd-act .scd-board thead th:first-child{padding-left:16px}.scd-act .scd-board td{padding-left:3px;padding-right:3px}.scd-act .scd-board td .when{font-size:12px;letter-spacing:-.005em}
+.scd-m.is-long{font-size:16px;line-height:1.43}
+@media (max-width:429px){.scd-m.is-long{font-size:15px;line-height:1.52}}
+.scd-board td .scd-mark{gap:3px;font-size:11.5px;letter-spacing:-.01em}
 @media (min-width:1280px){.scd-boards:not(.is-one) .scd-boardcard .cap[aria-hidden]{display:block}.scd-boards:not(.is-one) .scd-boardcard .cap[aria-hidden] + .scd-board{margin-top:0}.scd-boards:not(.is-one) .scd-boardcard{display:flex;flex-direction:column}.scd-boards:not(.is-one) .scd-board td,.scd-boards:not(.is-one) .scd-board tbody th{height:57px}}
 /* a label of two lines never pushes its number out of line with the others of the row (subgrid, as on the page's own tiles) */
 @supports (grid-template-rows:subgrid){
@@ -3023,10 +3041,18 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 .scd-r-note p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .scd-r-form{grid-column:1 / -1}
 .scd-row.is-quiet{color:var(--ink2)}.scd-row.is-quiet b{font-weight:400}
+/* in a pair the rows of the shorter card share the room that is left, so that both cards end level (--scd-air comes from scdLevel) */
+.scd-two .scd-row{padding-top:calc(11px + var(--scd-air,0px)/2);padding-bottom:calc(11px + var(--scd-air,0px)/2)}
+.scd-two .scd-rows:last-child > .scd-row:last-child{padding-bottom:calc(var(--scd-air,0px)/2)}
+.scd .scd-two .scd-more{margin-top:10px}
+.scd-two:has(.scd-r-form){align-items:start} /* a form makes its card longer: the card beside it ends after its own last line, with no empty part */
+.scd-two:not(.is-stack) .scd-extra{display:none}
+@media (max-width:559px){.scd .scd-two .scd-more{width:100%;justify-content:center}}
 .scd-say{padding:12px 0;border-top:1px solid var(--line)}.scd-say:first-child{border-top:0}.scd-say:last-child{padding-bottom:0}
 .scd-say p{margin:0;font-size:14.5px;line-height:1.5}.scd-say .scd-fact{margin-top:4px;font-size:14px;color:var(--ink2)}
 @media (max-width:559px){.scd-r-who{grid-column:1}.scd-r-side.has-chip{grid-column:1 / -1;justify-content:flex-start}.scd-r-side.has-chip .scd-up{margin-left:auto}.scd-r-side:not(.has-chip){grid-column:2;grid-row:1 / 3;align-self:center}.scd-row:not(.no-when) .scd-r-when{grid-column:1}.scd-row.no-when .scd-r-side:not(.has-chip){grid-row:1}.scd-row.is-open .scd-r-side{align-self:start}}
 @media (min-width:560px){
+  .scd-r-who{display:flex;flex-wrap:wrap;gap:0 20px}.scd-r-name{flex:0 0 100%} /* the facts share one line where there is room */
   .scd-row:not(.no-when){grid-template-columns:136px minmax(0,1fr) auto}
   .scd-r-when{grid-column:1}
   .scd-soon{display:block;margin-left:0}
@@ -3044,17 +3070,19 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 .scd-s-stage{flex:1 1 100%;margin:3px 0}
 .scd-s-act{margin-left:auto}
 @media (max-width:1119px){.scd-s-who,.scd-s-town{order:-2}.scd-s-act{order:-1}}
-.scd-s-form{flex:1 1 100%}
+.scd-s-form,.scd-srow > .scd-s-note{flex:1 1 100%}
+.scd-s-note{margin:0;color:var(--ink2)}.scd-s-note > span:last-child{white-space:pre-wrap}
 @media (min-width:1120px){
   .scd-shead,.scd-srow{display:grid;grid-template-columns:minmax(0,16fr) minmax(0,15fr) minmax(0,15fr) minmax(140px,15fr) minmax(0,11fr) minmax(0,14fr) minmax(0,14fr);gap:0 16px;align-items:center}
   .scd-st.can .scd-shead,.scd-st.can .scd-srow{grid-template-columns:minmax(0,13fr) minmax(0,12fr) minmax(0,12fr) 140px minmax(0,8.5fr) minmax(0,10fr) minmax(0,8fr) minmax(0,19fr) 60px}
   .scd-shead{align-items:end;padding:10px 0 8px;border-bottom:1px solid var(--line2);font:700 11px/1.3 var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .scd-st.read .scd-shead,.scd-st.read .scd-srow{grid-template-columns:minmax(0,14fr) minmax(0,13fr) minmax(0,13fr) 140px minmax(0,9fr) minmax(0,11fr) minmax(0,9fr) minmax(0,20fr)}
   .scd-srow{padding:9px 0}
   .scd-srow > .is-no{display:block}
   .scd-srow .scd-fl{display:none}
   .scd-s-stage,.scd-s-act{margin:0}.scd-s-act{justify-self:end}
   .scd-s-who b{font-size:15px}
-  .scd-srow > .scd-s-form{grid-column:1 / -1}
+  .scd-srow > .scd-s-form,.scd-srow > .scd-s-note{grid-column:1 / -1}.scd-srow .scd-s-note .scd-fl{display:inline}
 }
 
 /* ---- day by day: a time sheet per person, two side by side ---- */
@@ -3065,7 +3093,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 .scd-h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 8px;font:900 15px/1.3 var(--font)}
 .scd-h3note{font-size:13px;font-weight:400;color:var(--ink2)}
 .scd-dt{table-layout:fixed;font-size:14px}
-.scd-dt th,.scd-dt td{padding:7px 4px;vertical-align:middle;white-space:nowrap}
+.scd-dt th,.scd-dt td{padding:7px 3px;vertical-align:middle;white-space:nowrap}
 .scd-dt thead th{line-height:1.25;letter-spacing:.05em}
 .scd-dt .scd-dc0,.scd-dt .scd-rl{width:76px;padding-left:12px;text-align:left}
 .scd-dt tbody th.scd-rl{position:static;background:#fff;border-bottom:1px solid var(--line);font:400 14px/1.4 var(--font);letter-spacing:0;text-transform:none;color:var(--ink2)}
@@ -3075,7 +3103,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 .scd-dt .is-none{color:#8a857b}
 .scd-dt td.is-word,.scd-dt tr.scd-r-main td.is-word{white-space:normal;font-size:12px;font-weight:400;line-height:1.25;color:var(--ink2)}
 .scd-dsub{display:block;font-size:11px;font-weight:400;line-height:1.2;color:var(--ink2)}
-.scd-dt .scd-wk,.scd-dt tr.scd-r-main td.scd-wk{width:66px;padding-right:12px;background:var(--tint);font-weight:900;color:var(--ink)}
+.scd-dt .scd-wk,.scd-dt tr.scd-r-main td.scd-wk{width:76px;padding-right:12px;background:var(--tint);font-weight:900;color:var(--ink)}
 .scd-dt thead .scd-wk{background:#F0EADC}
 .scd-dt tbody tr:last-child th,.scd-dt tbody tr:last-child td{border-bottom:0}
 .scd-dt td.scd-miss{padding-left:0;font-size:11px;letter-spacing:-.01em;font-weight:700;color:#8A4B12}
@@ -3107,18 +3135,20 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 @media print{.scd-bars i,.scd-chip,.scd-confirm,.scd-flag{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .scd-histtable .tablewrap{max-height:none}
 .scd-histtable table{table-layout:fixed}
-.scd-histtable th,.scd-histtable td{padding:7px 8px;text-align:center}
+.scd-histtable th,.scd-histtable td{padding:7px 4px;text-align:center}
 .scd-histtable td.num,.scd-histtable thead th.num{text-align:center}
 .scd-histtable thead th{white-space:normal;vertical-align:bottom;letter-spacing:.07em}
-.scd-histtable th:first-child{width:24%;padding-left:16px;text-align:left}
+.scd-histtable th:first-child{width:24%;padding-left:16px;text-align:left}.scd-histtable th:nth-child(6){width:11.5%}.scd-histtable td:nth-child(6){white-space:nowrap}
 .scd-histtable .scd-name .scd-mark{margin-left:10px}
 .scd-wcard{padding:12px 16px}
 .scd-wcard h3{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
-.scd-wcard dl{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px;margin-top:8px;padding-top:8px}
+.scd-wcard dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;margin-top:8px;padding-top:8px}
 .scd-wcard dt{font-size:10.5px;letter-spacing:.03em}
+@media (max-width:349px){.scd-wcard{padding:12px}.scd-wcard dl{column-gap:6px}.scd-wcard dd{font-size:13px;letter-spacing:-.02em}}
 @media (pointer:coarse){.scd-wcard h3 .scd-inl,.scd-histtable .scd-inl{min-height:44px}.scd-histtable .scd-inl{display:inline-flex;align-items:center}.scd-histtable td,.scd-histtable tbody th{height:46px}}
 @media (max-width:1199px){.scd-trends{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:899px){.scd-histtable th,.scd-histtable td{padding:7px 4px}.scd-histtable thead th{letter-spacing:.02em}.scd-histtable th:first-child{width:27%;padding-left:10px}}
+@media (max-width:899px){.scd-histtable th,.scd-histtable td{padding:7px 2px}.scd-histtable thead th{font-size:10.5px;letter-spacing:0}.scd-histtable th:first-child{width:27%;padding-left:10px}}
+@media (min-width:700px) and (max-width:767px){.scd-histtable table{font-size:13px}.scd-histtable thead th{font-size:10px}.scd-histtable th:first-child{width:25.5%;padding-left:8px}}
 @media (max-width:699px){.scd-seg{display:none}.scd-histlab{display:flex}.scd-trends{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.scd-trend{padding:10px 12px 8px}}
 
 /* ---- the three coaching boxes ---- */
@@ -3601,8 +3631,8 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     // Agent Files (26 Dec 2026): the HR section, only when Code.gs says user.hr (Access "Admin"); see viewAgentFiles()
     { id: 'agentfiles', label: 'Agent Files', icon: 'idcard', hr: true, blurb: 'Each agent’s ICA Agreement, documents, start date, status and commission history.' },
     { id: 'onboarding', label: 'Onboarding', icon: 'list', blurb: 'Each new agent’s onboarding checklist, initialed as you go.' },
-    { id: 'scorecard', label: 'Scorecard', icon: 'scd', scd: true, cl: true, blurb: 'Calls, appointments and listings of the closing team, week by week.' }, // SCORECARD: only for the login whose portal answer says user.scorecard (see scdCan)
-    { id: 'timeclock', label: 'Time Clock', icon: 'clock', tc: true, cl: true, blurb: 'IN and OUT times, corrections and time off.' }, // Scorecard version 2: only for the logins whose portal answer says user.timeclock (see tcCan)
+    { id: 'scorecard', label: 'Closer Scorecard', icon: 'scd', scd: true, cl: true, blurb: 'Calls, appointments and listings of the closing team, week by week.' }, // SCORECARD: only for the login whose portal answer says user.scorecard (see scdCan)
+    { id: 'timeclock', label: 'Closer Time Sheets', icon: 'clock', tc: true, cl: true, blurb: 'IN and OUT times, corrections and time off.' }, // Scorecard version 2: only for the logins whose portal answer says user.timeclock (see tcCan)
     // My Profile (PASS4-2): a page of its own, not in the main menu (own); the account area, Home and an announcement lead there
     { id: 'profile', label: 'My Profile', icon: 'user', own: true, blurb: 'Your photo, phone numbers, birthday and password.' }
   ];
@@ -8115,8 +8145,8 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     t.appendChild(el('div', 'eyebrow', DAYS[now.getDay()] + ', ' + MONTHS_FULL[now.getMonth()] + ' ' + now.getDate()));
     t.appendChild(el('h2', null, 'Welcome, ' + firstName()));
     var rt = el('div', 'role-title'); rt.appendChild(el('span', null, agentTitle())); t.appendChild(rt);
-    t.appendChild(el('p', null, 'Announcements, closings and your scorecard in one place.'));
-    [['scorecard', 'Open the Scorecard', 'btn--gold'], ['timeclock', 'Open the Time Clock', 'btn--line']].forEach(function (x) {
+    t.appendChild(el('p', null, 'Announcements, closings and the Closer Scorecard in one place.'));
+    [['scorecard', 'Open the Closer Scorecard', 'btn--gold'], ['timeclock', 'Open the Closer Time Sheets', 'btn--line']].forEach(function (x) {
       var b = el('button', 'btn ' + x[2] + ' btn--lg', x[1]); b.type = 'button'; b.addEventListener('click', function () { go(x[0]); }); act.appendChild(b);
     });
     m.appendChild(t); m.appendChild(act); w.appendChild(m); v.appendChild(w);
@@ -8139,6 +8169,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   // ---------- Scorecard: the closing team week by week and year to date ----------
   // For Ryan, Mo and the closers' shared login. The portal answer says user.scorecard for them and Scorecard.gs checks the same on every request,
   // so this page never decides who may read it. viewer.canEdit in the answer says who may change something; without it nothing can be changed.
+  // The closers read everything Ryan and Mo read here, without the controls (Ryan, January 1, 2027).
   // No name, number, rule or warning is written in this file: scorecardGet brings them when the section opens (it is a public page). Only labels live here.
   ICONS.scd = '<rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9.5 4.5V3.3h5v1.2"/><path d="m8.6 13 2.3 2.3 4.6-4.9"/>';
   ICONS.scdok = '<path d="m5 12.6 4.4 4.4L19 7.4"/>';
@@ -8149,7 +8180,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   /** scope: 'week' or 'year' (2027). kept: the answers of this sign-in by week and year, so going back and forth shows something at once; every save empties it. */
   function scdFresh(scope) {
     return { scope: scope || 'week', year: '', years: [], data: null, kept: {}, loading: false, at: 0, week: '', stale: false, err: '', old: false, locked: false, lockAuth: null, empty: '', starts: null,
-      form: null, draft: null, busy: false, ask: '', hist: 'team', days: false, all: false, shut: false, watch: 0 };
+      form: null, draft: null, busy: false, ask: '', hist: 'team', days: false, all: false, shut: false, more: {}, watch: 0 }; // more: which list of a pair shows all its rows ({ cal: true })
   }
   var scd = scdFresh(), scdUi = null; // scdUi: the Save and Cancel row of the form that is open (see scdActions)
   /** The menu entry and the section: only when the portal answer of this sign-in carries the flag (never for the demo login). */
@@ -8168,7 +8199,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   /** The tab opens on Weekly, this week, with no form open. The one exception: something was typed in a form and not saved. Then the section opens where it was left, with that form and its text. */
   function scdOpen() {
     if (scdDirty()) { setTimeout(function () { var f = scdOpenForm(); if (f) { scdSee(f); var x = f.querySelector('[data-f]'); if (x) focusNow(x); } }, 0); return; }
-    scd.form = null; scd.draft = null; scd.ask = ''; scd.all = false; scd.shut = false;
+    scd.form = null; scd.draft = null; scd.ask = ''; scd.all = false; scd.shut = false; scd.more = {};
     if (scd.scope !== 'week' || scd.week) { scd.scope = 'week'; scd.year = ''; scd.week = ''; scd.data = scd.kept[scdAt()] || null; scd.stale = true; }
   }
   // ---- what is typed in the open form is never dropped without a yes ----
@@ -8303,11 +8334,13 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     if (state.tab !== 'scorecard') return;
     var at = function () { return window.pageYOffset || document.documentElement.scrollTop || 0; }, y = at();
     render();
+    scdLevel();
     if (Math.abs(at() - y) > 1) window.scrollTo(0, y);
     if (focus) scdFocus(focus);
   }
   function scdFocus(mark) {
-    var n = [].slice.call($('view').querySelectorAll('[data-scd]')).filter(function (x) { return x.getAttribute('data-scd') === mark && x.offsetParent !== null; })[0];
+    var at = function (m) { return [].slice.call($('view').querySelectorAll('[data-scd]')).filter(function (x) { return x.getAttribute('data-scd') === m && x.offsetParent !== null; })[0]; };
+    var n = at(mark) || at('more:' + mark.split(':')[0]); // a row that went back among the ones that do not show: the button of its list
     if (n) { focusNow(n); scdSee(n); }
   }
   /** While a form is open only the small "Updating" word follows the request. */
@@ -8336,6 +8369,12 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   /** A share in whole percent, a half always up, worked out in whole numbers: 57 of 200 reads 29%, not 28%. */
   function scdPct(a, b) { return scdIs(a) && scdIs(b) && b > 0 ? Math.floor((200 * a + b) / (2 * b)) + '%' : 'n/a'; }
   function scdOf(a, b) { return scdIs(a) && scdIs(b) ? goalCount(a) + ' of ' + goalCount(b) : ''; }
+  /** Talk time, from whole seconds: "3h 38m", "42m", "0m". To the nearest minute, and a call under a minute still reads 1m. */
+  function scdTalk(n) {
+    if (!scdIs(n)) return 'n/a';
+    var m = n > 0 ? Math.max(1, Math.round(n / 60)) : 0;
+    return m < 60 ? m + 'm' : goalCount(Math.floor(m / 60)) + 'h ' + m % 60 + 'm';
+  }
   function scdDelta(n, dec) {
     if (!scdIs(n)) return '';
     var t = dec ? Math.abs(n).toFixed(1) : goalCount(Math.abs(n));
@@ -8409,11 +8448,11 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     if (!year) add(scdFocusCard(d));
     add(scdBoards(d));
     if (year) add(scdHistory(d));
+    if (!year) add(scdPair([scdObj(d.week).current ? scdRebookCard(d) : null, scdCalCard(d, names)])); // what there is to do, before what was
     add(scdHappened(d, names));
     if (!year) {
       add(scdBoxes(d));
-      add(scdPair([scdSetCard(d, names), scdCalCard(d, names)]));
-      add(scdPair([scdMissedCard(d, names), scdObj(d.week).current ? scdRebookCard(d) : null]));
+      add(scdPair([scdSetCard(d, names), scdMissedCard(d, names)]));
     }
     add(scdSignedCard(d, names));
     if (!year) {
@@ -8421,6 +8460,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       add(scdPair([scdNotCard(d, names), scdFeedCard(d)]));
     }
     add(scdRules(d));
+    if (window.requestAnimationFrame) requestAnimationFrame(scdLevel); // once it stands in the page, before it is seen
     return v;
   }
   /** Two cards side by side where there is room; one that is alone takes the whole row. */
@@ -8430,6 +8470,30 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     cards.forEach(function (c) { p.appendChild(c); });
     return p;
   }
+  /**
+   * The two cards of a pair end level. The rows of the shorter card share the room that is left (--scd-air); where that would be too much, or one of the two has no rows,
+   * the cards stand one under the other, each over the whole width with its rows in two columns (the way a card that is alone stands). An open form does not count: nothing moves when one opens, and the card beside it ends where it did.
+   * In two columns a shortened Rebook These shows one row more when its last one would stand alone (scdEven).
+   */
+  var SCD_AIR = 42; // px a row may get more
+  function scdLevel() {
+    var beside = !window.matchMedia || window.matchMedia('(min-width:1240px)').matches;
+    [].forEach.call($('view').querySelectorAll('.scd-two:not(.scd-boards)'), function (p) {
+      var c = [].slice.call(p.children); if (c.length !== 2) return;
+      p.classList.remove('is-stack'); c.forEach(function (x) { x.style.removeProperty('--scd-air'); });
+      var plain = function () { var x = p.querySelector('.scd-extra'); if (x) x.parentNode.removeChild(x); }; // while it is measured that row only does not show, so the keyboard stays in it
+      if (!beside) { plain(); return; }
+      var m = c.map(function (x) {
+        var f = x.querySelector('.scd-r-form'), low = x.lastElementChild ? x.lastElementChild.getBoundingClientRect().bottom : 0;
+        return { card: x, rows: x.querySelectorAll('.scd-row:not(.scd-extra)').length, things: x.querySelectorAll('.scd-row,.scd-say').length, high: low - x.getBoundingClientRect().top - (f ? f.offsetHeight + 4 : 0) };
+      });
+      var less = m[0].high < m[1].high ? m[0] : m[1], gap = Math.abs(m[0].high - m[1].high);
+      if (!!m[0].things !== !!m[1].things || gap > Math.max(60, less.rows * SCD_AIR)) { p.classList.add('is-stack'); c.forEach(function (x) { if (x.scdEven) x.scdEven(); }); return; }
+      plain();
+      if (less.rows && gap > 1) less.card.style.setProperty('--scd-air', Math.min(SCD_AIR, Math.floor(gap / less.rows * 10) / 10) + 'px');
+    });
+  }
+  window.addEventListener('resize', function () { if (state.tab === 'scorecard') scdLevel(); });
   function scdSentence(t) { t = capFirst(String(t || '').replace(/^\s+|\s+$/g, '')); return t ? t + (/[.!?]$/.test(t) ? '' : '.') : ''; }
   /** What stands there while there are no numbers: the loading shape, the start card, the password card, or the reason. */
   function scdInstead(v) {
@@ -8441,7 +8505,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       c.appendChild(emptyState('calendar', String(s.starts.why || '').replace(/\.$/, ''), 'The first numbers arrive that evening.'));
       v.appendChild(c); return;
     }
-    if (s.err) c.appendChild(emptyState('info', s.old ? 'The Scorecard Needs the Portal\u2019s Latest Update' : 'The Scorecard Could Not Load', s.err, 'Try Again', scdAgain));
+    if (s.err) c.appendChild(emptyState('info', s.old ? 'The Closer Scorecard Needs the Portal\u2019s Latest Update' : 'The Closer Scorecard Could Not Load', s.err, 'Try Again', scdAgain));
     else { // the reason the answer gives, unless it only repeats the title ("no data yet" under "No Numbers Yet")
       var why = scdSentence(s.empty);
       c.appendChild(emptyState('chart', 'No Numbers Yet', (/^no data yet\.?$/i.test(why) ? '' : why + ' ') + 'The numbers show here after the next daily update.', 'Check Again', scdAgain));
@@ -8457,7 +8521,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     c.appendChild(box);
   }
   function scdSkeleton() {
-    var sk = el('div', 'skel'), tl = el('div', 'scd-tiles'), wait = el('p', 'sr-only', 'Loading the scorecard\u2026');
+    var sk = el('div', 'skel'), tl = el('div', 'scd-tiles'), wait = el('p', 'sr-only', 'Loading the Closer Scorecard\u2026');
     wait.setAttribute('role', 'status'); sk.appendChild(wait);
     tl.appendChild(skTile(true)); tl.appendChild(skTile(false)); tl.appendChild(skTile(false));
     sk.appendChild(tl); sk.appendChild(skCard(3)); sk.appendChild(skCard(6)); sk.appendChild(skCard(5));
@@ -8466,7 +8530,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   /** Signed in with a password the office gave out or typed, or with one that was chosen before the Scorecard knew it: the numbers wait until this login has chosen its own (Scorecard.gs scdOwnPw_). */
   function scdLocked() {
     if (scd.locked === 'code') return scdAskCode();
-    var c = card(null, null), e = emptyState('lock', 'Set Your Own Password', 'The Scorecard opens once you have chosen your own 4-digit password.', 'Change Password', function () { openPw(e.querySelector('button')); });
+    var c = card(null, null), e = emptyState('lock', 'Set Your Own Password', 'The Closer Scorecard opens once you have chosen your own 4-digit password.', 'Change Password', function () { openPw(e.querySelector('button')); });
     e.querySelector('button').setAttribute('data-scd', 'lock');
     c.appendChild(e);
     scdAbout(c, ['Already chose one? If the office has reset it since then, or you chose it before this section was added, choose a new one with Change Password.']);
@@ -8482,7 +8546,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 
   /** Mo, signed in with a password nobody typed for that login (Scorecard.gs scdPwOk_): Change Password does not open it, so it is not offered. With a new code the portal asks for the sign-in again. */
   function scdAskCode() {
-    var c = card(null, null), e = emptyState('lock', 'Ask Ryan for a Code', 'The Scorecard opens with a 4-digit code that Ryan chose for you. Ask him for a new one and sign in with it.', 'Check Again', scdAgain);
+    var c = card(null, null), e = emptyState('lock', 'Ask Ryan for a Code', 'The Closer Scorecard opens with a 4-digit code that Ryan chose for you. Ask him for a new one and sign in with it.', 'Check Again', scdAgain);
     e.querySelector('button').setAttribute('data-scd', 'lock'); c.appendChild(e);
     scdAbout(c, ['The password the portal gave you at the start does not open this section, and neither does one you changed it to yourself. Later you can change the code from Ryan at any time.']);
     return c;
@@ -8490,7 +8554,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 
   // ---- 1. title, Print, Weekly or the year, the week picker, the period, the time of the last update ----
   function scdHead(d) {
-    var h = el('div', 'scd-head'), top = el('div', 'scd-headtop'), sh = sechead('Scorecard', null), ht = sh.querySelector('h2'), year = scd.scope === 'year';
+    var h = el('div', 'scd-head'), top = el('div', 'scd-headtop'), sh = sechead('Closer Scorecard', null), ht = sh.querySelector('h2'), year = scd.scope === 'year';
     ht.setAttribute('data-scd', 'head'); ht.tabIndex = -1; top.appendChild(sh);
     if (d) {
       var side = el('div', 'scd-side'), stamp = el('p', 'scd-stamp'), upd = el('span', 'scd-upd', 'Updating\u2026'), when = scdStampText(scdObj(d.meta).updated);
@@ -8501,7 +8565,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     }
     h.appendChild(top);
     if (scd.years.length) {
-      var nav = el('div', 'subtabs scd-views'); nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Scorecard views');
+      var nav = el('div', 'subtabs scd-views'); nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Closer Scorecard views');
       [{ scope: 'week', year: '', label: 'Weekly' }].concat(scd.years.map(function (y) { y = scdObj(y); return { scope: 'year', year: String(y.year || ''), label: String(y.label || y.year || '') }; })).forEach(function (o) {
         var b = el('button', null, o.label), on = scd.scope === o.scope && scd.year === o.year, mark = 'view:' + o.scope + o.year;
         b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(on)); b.setAttribute('data-scd', mark);
@@ -8572,7 +8636,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   }
   function scdBanners(d) {
     var out = [], meta = scdObj(d.meta), feed = scdObj(d.feed);
-    if (scd.err) out.push(scdBanner(scd.old ? 'The Scorecard Needs the Portal\u2019s Latest Update' : 'This Scorecard May Be Out of Date', [{ say: scd.err }], 'Try Again', scdAgain));
+    if (scd.err) out.push(scdBanner(scd.old ? 'The Closer Scorecard Needs the Portal\u2019s Latest Update' : 'The Closer Scorecard May Be Out of Date', [{ say: scd.err }], 'Try Again', scdAgain));
     if (d.before) out.push(scdBanner('The Portal Is Being Updated', [{ say: 'Nothing can be changed here until the update is through. Press Refresh in a few minutes.' }]));
     if (feed.level === 'partial' || feed.level === 'stale') out.push(scdBanner(feed.title || 'Some Numbers Are Incomplete', scdArr(feed.lines)));
     else if (!d.feed && meta.stale) out.push(scdBanner('These Numbers May Be Out of Date', []));
@@ -8607,13 +8671,13 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     var when = n.updated ? scdBy(n) : '', e = scdEdit();
     if (n.hint) c.appendChild(el('p', 'scd-hint', n.hint));
     if (when && (isText || e)) c.appendChild(el('p', 'scd-by', when));
-    if (e && isText && !scdPrints(n)) c.appendChild(el('p', 'scd-by', 'Left out of your printed sheet' + (n.shared === false ? '.' : ' until it is rewritten.')));
+    if (isText && !scdPrints(n)) c.appendChild(el('p', 'scd-by', 'Left out of the printed sheet' + (n.shared === false ? '.' : ' until it is rewritten.')));
     if (e && isText && n.shared === false) c.appendChild(scdPrivate('text', { action: 'scorecardNote', week: body.week, key: body.key, show: true, rev: n.rev }, mark));
   }
   /** May these words stand on the printed sheet? It is handed round on the call: not what only Ryan and Mo can see, and not a focus or a box that still speaks of dials by the hour (hint). */
   function scdPrints(n) { return n.shared !== false && !n.hint; }
   function scdUs() { return (scdObj(scdObj(scd.data).owner).first || 'Ryan') + ' and Mo'; }
-  /** "Only Ryan and Mo Can See This", with the button that changes it. Words typed before version 2 reach the closers only this way. */
+  /** "Only Ryan and Mo Can See This", with the button that changes it. Only an answer that marks words as not shared (a server of version 18 or older) still shows it: since then the closers read every word. */
   function scdPrivate(what, payload, mark) {
     var p = el('div', 'scd-private'), act = el('div', 'scd-acts');
     act.appendChild(el('span', 'scd-lockline', 'Only ' + scdUs() + ' Can See This ' + (what === 'note' ? 'Note' : 'Text')));
@@ -8639,8 +8703,8 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 
   // ---- 6. Results and Activity: one row per person and the team ----
   var SCD_RES = [['set', 'Set'], ['met', 'Met'], ['signed', 'Signed'], ['contract', 'Under Contract'], ['closed', 'Closed']];
-  var SCD_ACT = [['hours', 'Hours'], ['dials', 'Dials'], ['hung', 'Hung Up Early'], ['convos', 'Convos'], ['asked', 'Asked']];
-  var SCD_PART = { hours: 'hours', dials: 'calls', hung: 'calls', convos: 'calls', asked: 'scores' }; // which missing part of a day makes which figure incomplete
+  var SCD_ACT = [['hours', 'Hours'], ['dials', 'Dials'], ['hung', 'Hung Up Early'], ['convos', 'Convos'], ['talk', 'Talk Time'], ['asked', 'Asked']];
+  var SCD_PART = { hours: 'hours', dials: 'calls', hung: 'calls', convos: 'calls', talk: 'calls', asked: 'scores' }; // which missing part of a day makes which figure incomplete
   function scdMany(n, one, many) { return goalCount(n) + ' ' + (n === 1 ? one : many); }
   /** One figure: the number, and the small lines under it (text, or a mark with a sign). year: the figures of the whole year, without a change. */
   function scdCell(p, k, team, year) {
@@ -8654,6 +8718,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     } else if (k === 'dials') { c.main = scdInt(p.dials); if (scdIs(p.dialsAll)) c.subs.push(goalCount(p.dialsAll) + ' With Redials'); }
     else if (k === 'hung') { c.main = scdPct(p.hung, p.dials); t = scdOf(p.hung, p.dials); if (t) c.subs.push(t); }
     else if (k === 'convos') { c.main = scdInt(p.convos); t = year ? '' : scdDelta(p.convosDelta, false); if (t) c.subs.push(t); }
+    else if (k === 'talk') { c.main = scdTalk(p.talk); c.long = year; } // a year's talk time runs to a thousand hours and more
     else if (k === 'asked') { c.main = scdPct(p.askedYes, p.askedN); t = p.askedN > 0 ? scdOf(p.askedYes, p.askedN) : ''; if (t) c.subs.push(t); }
     else if (k === 'set' || k === 'met' || k === 'signed') { c.main = scdInt(p[k]); if (!year && scdIs(p[k + 'Ytd'])) c.subs.push(goalCount(p[k + 'Ytd'])); }
     else c.main = scdInt(p[k]);
@@ -8662,7 +8727,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   }
   function scdFill(node, c) {
     if (c.quiet) { node.appendChild(el('div', 'when', c.quiet)); return node; }
-    node.appendChild(el('div', 'scd-m', c.main));
+    node.appendChild(el('div', 'scd-m' + (c.long ? ' is-long' : ''), c.main));
     c.subs.forEach(function (s) { var l = el('div', 'when'); if (typeof s === 'string') l.textContent = s; else l.appendChild(s); node.appendChild(l); });
     return node;
   }
@@ -8715,7 +8780,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     var box = el('div', 'scd-two scd-boards' + (none ? ' is-one' : ''));
     box.appendChild(scdBoard(d, 'Results' + tail, cap.results, scdResCols(d), scdArr(foot.results).concat(scdArr(foot.small)), 'scd-res'));
     if (none) { var n = el('p', 'scd-noday'); n.appendChild(svgIcon('info', 'scd-mark-i')); n.appendChild(el('span', null, 'The First Numbers of This Week Arrive This Evening.')); box.appendChild(n); }
-    else box.appendChild(scdBoard(d, 'Activity' + tail, cap.activity, SCD_ACT, scdArr(foot.activity).concat(scdArr(foot.change)), 'scd-act'));
+    else box.appendChild(scdBoard(d, 'Activity' + tail, cap.activity, SCD_ACT, scdArr(foot.activity).concat(scdArr(foot.change)), 'scd-act' + (year ? ' is-year' : '')));
     return box;
   }
 
@@ -8757,10 +8822,10 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     cell('scd-h-stage', scdStage(it.stage));
     var more = cell('scd-h-more');
     if (it.state === 'presumed') more.appendChild(scdChip('warm', 'Not Confirmed Yet'));
+    if (it.autoNote && it.state === 'presumed') more.appendChild(scdFact('Reminder', scdWhy(it.autoNote)));
+    if (it.statusText) more.appendChild(scdFact('Status', it.statusText));
+    if (it.suggestSigned === true && !it.stage) more.appendChild(el('p', 'scd-hint', 'This one looks signed.' + (e ? ' Confirm it under Update.' : '')));
     if (e) {
-      if (it.autoNote && it.state === 'presumed') more.appendChild(scdFact('Reminder', scdWhy(it.autoNote)));
-      if (it.statusText) more.appendChild(scdFact('Status', it.statusText));
-      if (it.suggestSigned === true && !it.stage) more.appendChild(el('p', 'scd-hint', 'This one looks signed. Confirm it under Update.'));
       var act = el('div', 'scd-acts');
       if (it.state === 'presumed') [['yes', 'Yes, It Happened', 'Marked as Met.'], ['no', 'No, It Did Not', d.scope === 'year' ? 'Marked as Not Met. Open its week to change it back.' : 'Moved to Did Not Happen. You can change it back there.']].forEach(function (x) {
         act.appendChild(hrBtn((x[0] === 'yes' ? 'btn--dark' : 'btn--line') + ' scd-sm', x[1], function () { scdLeave(function () { scdDropForm(); scdQuick(act, { kind: 'appt', id: it.id, met: x[0], rev: it.rev }, x[2], next ? 'hap:' + next : 'happened'); }); }));
@@ -8787,7 +8852,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       area.addEventListener('click', function () { if (!String(window.getSelection ? window.getSelection() : '')) go(); }); // words that are being marked to copy do not open the field
     }
     if (foot.firstChild) box.appendChild(foot);
-    if (e && note && it.shared === false) box.appendChild(el('p', 'scd-by', 'Left out of your printed sheet.'));
+    if (e && note && it.shared === false) box.appendChild(el('p', 'scd-by', 'Left out of the printed sheet.'));
     if (e && note && it.shared === false) box.appendChild(scdPrivate('note', { kind: 'appt', id: it.id, showNote: true, rev: it.rev }, mark));
     return box;
   }
@@ -8809,13 +8874,51 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   }
 
   // ---- 9 to 11. the lists: when, who, and what there is to do about it ----
-  function scdListCard(title, count, mark, list, empty, fill, more) {
-    var c = el('section', 'card scd-lc'), ul = el('ul', 'scd-rows');
+  /** The day that is n days after this one ("2027-01-12"), by the calendar alone. */
+  function scdDayOn(iso, n) { var d = isoDay(iso); if (!d) return ''; d.setDate(d.getDate() + n); var m = d.getMonth() + 1, x = d.getDate(); return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (x < 10 ? '0' : '') + x; }
+  /** How many of the appointments to come stand there before "Show All": today (New York) and the next six days. One that alone would be left over stands there too. */
+  function scdSoon(d) {
+    var list = scdArr(scdObj(d.lists).calendar).map(scdObj), end = scdDayOn(officeDay(), 6), n = 0;
+    while (n < list.length && String(list[n].start || '').slice(0, 10) <= end) n++; // soonest first, as the answer brings them
+    return list.length - n < 2 ? list.length : n;
+  }
+  /** As many as Coming Up shows at first, at least 5 and at most 8. */
+  function scdCalls(d) { var all = scdArr(scdObj(d.lists).rebook).length, n = Math.max(5, Math.min(8, scdSoon(d))); return all - n < 2 ? all : n; }
+  /**
+   * Shows all rows of a list, or the first ones again. Opening: the head of the card keeps its place in the window, so the new rows come up under the ones that were read.
+   * Closing: the button keeps its place. The button has the keyboard either way.
+   */
+  function scdMore(k) {
+    if (scd.busy) return;
+    var mark = 'more:' + k, find = function () { return $('view').querySelector('[data-scd="' + mark + '"]'); }, open = !scd.more[k];
+    var y = function () { var b = find(), n = b && open ? b.closest('.card') : b; return n ? n.getBoundingClientRect().top : 0; }, was = y();
+    scd.more[k] = open; scdDraw();
+    window.scrollBy(0, y() - was);
+    var b = find(); if (b) { focusNow(b); if (!open) scdSee(b); }
+  }
+  /** cut: { k: its name in scd.more, n: how many rows stand there at first, less: the word on the button that closes it, none: the line when there are none of these, even: one row more where it stands in two columns and the last one would be alone } */
+  function scdListCard(title, count, mark, list, empty, fill, more, cut) {
+    var c = el('section', 'card scd-lc'), ul = el('ul', 'scd-rows'), whole = list, all = list.length, shut = cut && cut.n < all && !scd.more[cut.k];
     c.appendChild(scdHeadLine(title, count, mark));
     if (more) c.appendChild(more);
     if (!list.length) { c.appendChild(scdEmptyLine(empty)); return c; }
+    // a row with an open form, or with the question that is being asked, stands there even when its list is closed again
+    if (shut) list = list.filter(function (it, i) { var id = scdObj(it).id; return i < cut.n || (!!id && (scd.ask === id && cut.k === 'rebook' || scdIsOpen('appt', cut.k, id))); });
+    if (shut && !cut.n) c.appendChild(scdEmptyLine(cut.none));
     list.forEach(function (it) { ul.appendChild(fill(scdObj(it))); });
-    c.appendChild(ul);
+    if (list.length) c.appendChild(ul);
+    // in two columns the place beside an odd last row is filled from the hidden ones, while more than one stays hidden
+    if (shut && cut.even && list.length % 2 && all - list.length > 2) c.scdEven = function () {
+      if (ul.querySelector('.scd-extra')) return;
+      var i = 0; while (list[i] === whole[i]) i++; // the first one that does not stand there
+      var li = fill(scdObj(whole[i])); li.className += ' scd-extra'; ul.insertBefore(li, ul.children[i] || null);
+    };
+    if (cut && cut.n < all) {
+      var b = hrBtn('btn--line scd-sm scd-more', shut ? 'Show All ' + goalCount(all) : cut.less, function () { scdMore(cut.k); });
+      b.setAttribute('data-scd', 'more:' + cut.k); b.setAttribute('aria-expanded', String(!shut));
+      var h = c.querySelector('h2'); h.id = 'scdList_' + cut.k; b.setAttribute('aria-describedby', h.id);
+      c.appendChild(b);
+    }
     return c;
   }
   /** One line of a list. o: { when, whenNote, facts: [[label, value]], chip, at: the section, names, note: the note is shown and can be changed here, open: which form } */
@@ -8830,7 +8933,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     if (e && o.button) side.appendChild(o.button);
     else if (e && o.form) side.appendChild(scdUpdate({ kind: 'appt', at: o.at, id: it.id }, lead, mark, it.pending === true ? ['scdSetBy'] : ['scdMet']));
     if (side.firstChild) li.appendChild(side);
-    if (e && o.form && it.note) { var n = el('div', 'scd-r-note'); n.appendChild(el('span', 'scd-fl', 'Note')); var tx = el('p'); tx.textContent = String(it.note).replace(/\r\n?/g, '\n'); n.appendChild(tx); li.appendChild(n); }
+    if (o.form && it.note) { var n = el('div', 'scd-r-note'); n.appendChild(el('span', 'scd-fl', 'Note')); var tx = el('p'); tx.textContent = String(it.note).replace(/\r\n?/g, '\n'); n.appendChild(tx); li.appendChild(n); }
     if (e && o.form && scdIsOpen('appt', o.at, it.id)) { var fb = el('div', 'scd-r-form'); fb.appendChild(scdEditForm(it.pending === true || /^F-/.test(String(it.id)) ? 'pending' : 'appt', it, d, o.names, mark, true)); li.appendChild(fb); li.className += ' is-open'; }
     return li;
   }
@@ -8852,11 +8955,11 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     return c;
   }
   function scdCalCard(d, names) {
-    var list = scdArr(scdObj(d.lists).calendar), t = scdObj(scdObj(d.flags).tomorrow), today = String(d.asOf || '');
-    var none = t.tone === 'none' && t.listed !== false && t.text ? el('p', 'scd-quietline', t.text) : null;
+    var list = scdArr(scdObj(d.lists).calendar), t = scdObj(scdObj(d.flags).tomorrow), soon = scdSoon(d);
+    var none = (soon || !list.length) && t.tone === 'none' && t.listed !== false && t.text ? el('p', 'scd-quietline', t.text) : null;
     return scdListCard('Coming Up', list.length ? String(list.length) : '', 'calhead', list, 'Nothing is on the calendar.', function (it) {
       return scdRow(it, d, { when: it.when, whenNote: t.day && String(it.start || '').slice(0, 10) === t.day ? 'Tomorrow' : '', at: 'cal', names: names, form: true, chip: it.words ? scdChip(it.tone, it.words) : null, facts: [['Set By', scdNobody(it.setByName)]] });
-    }, none);
+    }, none, { k: 'cal', n: soon, less: 'Show Next 7 Days', none: 'Nothing in the next 7 days.' });
   }
   function scdMissedCard(d, names) {
     var list = scdArr(scdObj(d.lists).missed);
@@ -8882,7 +8985,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
         b.appendChild(act); li.appendChild(b);
       }
       return li;
-    });
+    }, null, { k: 'rebook', n: scdCalls(d), less: 'Show Fewer', even: true });
   }
   function scdSignedCard(d, names) {
     var year = d.scope === 'year', e = scdEdit(), list = scdArr(scdObj(d.lists).signed).map(scdObj), c = el('section', 'card scd-signed'), adding = e && scd.form && scd.form.kind === 'new';
@@ -8892,9 +8995,9 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     c.appendChild(head);
     if (adding) c.appendChild(scdEditForm('new', {}, d, names, 'addlisting', true));
     if (!list.length) { c.appendChild(scdEmptyLine('No signed listings yet.')); return c; }
-    var box = el('div', 'scd-st' + (e ? ' can' : '')), hh = el('div', 'scd-shead');
+    var box = el('div', 'scd-st' + (e ? ' can' : ' read')), hh = el('div', 'scd-shead');
     box.setAttribute('role', 'table'); box.setAttribute('aria-label', 'Signed Listings'); hh.setAttribute('role', 'row');
-    ['Seller', 'Town', 'Whose Lead', 'Stage', 'Signed', 'Under Contract', 'Closed'].concat(e ? ['Status', ''] : []).forEach(function (h) { var x = el('span', null, h); x.setAttribute('role', 'columnheader'); hh.appendChild(x); });
+    ['Seller', 'Town', 'Whose Lead', 'Stage', 'Signed', 'Under Contract', 'Closed', 'Status'].concat(e ? [''] : []).forEach(function (h) { var x = el('span', null, h); x.setAttribute('role', 'columnheader'); hh.appendChild(x); });
     box.appendChild(hh);
     open.concat(cut ? shut.slice(0, most) : shut).forEach(function (it) { box.appendChild(scdSignedRow(it, d, names, e)); });
     c.appendChild(box);
@@ -8907,27 +9010,30 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     r.setAttribute('role', 'row');
     cell('scd-s-who', el('b', null, it.lead || 'No Name')); cell('scd-s-town', it.town || ''); cell('scd-s-by', scdNobody(it.creditName), 'Whose Lead'); cell('scd-s-stage', scdStage(it.stage));
     cell('scd-s-d', scdDate(it.signedOn), 'Signed'); cell('scd-s-d', scdDate(it.contractOn), 'Under Contract'); cell('scd-s-d', scdDate(it.closedOn), 'Closed');
+    cell('scd-s-text', it.statusText || '', 'Status');
+    var open = can && scdIsOpen('listing', '', it.id);
     if (e) {
-      cell('scd-s-text', it.statusText || '', 'Status');
       cell('scd-s-act', can ? scdUpdate({ kind: 'listing', id: it.id }, it.lead || 'this listing', mark, ['scdStage'], 'Edit') : null);
-      if (can && scdIsOpen('listing', '', it.id)) { var f = el('div', 'scd-s-form'); f.appendChild(scdEditForm(it.kind === 'listing' ? 'listing' : 'stage', it, d, names, mark, it.kind === 'listing')); r.appendChild(f); r.className += ' is-open'; }
+      if (open) { var f = el('div', 'scd-s-form'); f.appendChild(scdEditForm(it.kind === 'listing' ? 'listing' : 'stage', it, d, names, mark, it.kind === 'listing')); r.appendChild(f); r.className += ' is-open'; }
     }
+    // the note of a listing that was typed in by hand stands nowhere else on the page (the others have theirs under Appointments That Happened)
+    if (it.kind === 'listing' && it.note && !open) { var nt = scdFact('Note', String(it.note).replace(/\r\n?/g, '\n'), 'scd-s-note'); nt.setAttribute('role', 'cell'); r.appendChild(nt); }
     return r;
   }
 
   // ---- 12. day by day: one block per person (the days across, the figures down, the week at the end) ----
   function scdDayRow(p, day) {
     var r = scdArr(day.rows).filter(function (x) { return x && x.key === p.key; })[0] || null, off = p.tracked === false, no = '\u2013';
-    var o = { label: day.label || scdDate(day.date), none: true, hours: no, sub: '', dials: no, hung: no, convos: no, asked: no, set: no, partial: false, r: r || {} };
+    var o = { label: day.label || scdDate(day.date), none: true, hours: no, sub: '', dials: no, hung: no, convos: no, talk: no, asked: no, set: no, partial: false, r: r || {} };
     if (!r) return o;
     if (r.set > 0) o.set = scdInt(r.set);
     if (r.off === true && !off) { o.hours = '1 Day Off'; o.word = true; o.none = false; }
     if (r.none === true) return o;
-    if (!r.partial && !r.fixed && !(r.hours > 0) && !(r.dials > 0) && !(r.dialsAll > 0) && !(r.convos > 0) && !(r.askedN > 0) && !(r.set > 0)) return o;
+    if (!r.partial && !r.fixed && !(r.hours > 0) && !(r.dials > 0) && !(r.dialsAll > 0) && !(r.convos > 0) && !(r.talk > 0) && !(r.askedN > 0) && !(r.set > 0)) return o;
     o.none = false; o.partial = !!r.partial;
     if (!off && !o.word) o.hours = scdIs(r.hours) ? scdDec2(r.hours) : 'n/a';
     if (r.fixed === true) o.sub = 'Corrected';
-    o.dials = scdInt(r.dials); o.hung = scdInt(r.hung); o.convos = scdInt(r.convos); o.set = scdInt(r.set);
+    o.dials = scdInt(r.dials); o.hung = scdInt(r.hung); o.convos = scdInt(r.convos); o.talk = scdTalk(r.talk); o.set = scdInt(r.set);
     o.asked = scdIs(r.askedN) && r.askedN > 0 ? scdOf(r.askedYes, r.askedN) : scdIs(r.askedN) ? no : 'n/a';
     return o;
   }
@@ -8935,7 +9041,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   function scdSep(e) { var n = e.children.length; if (n > 1 && e.querySelectorAll('.sepi').length === n) { sepSlot(e); e.classList.add('sepfit'); } return e; }
   /** A day, or the week, in one line for phones: only the figures there are, each with its word. */
   function scdDayLine(x) {
-    var bits = [scdInt(x.dials) + (x.dials === 1 ? ' Dial' : ' Dials'), scdInt(x.convos) + (x.convos === 1 ? ' Convo' : ' Convos')];
+    var bits = [scdInt(x.dials) + (x.dials === 1 ? ' Dial' : ' Dials'), scdInt(x.convos) + (x.convos === 1 ? ' Convo' : ' Convos'), scdTalk(x.talk) + ' Talk Time'];
     if (scdIs(x.askedN) && x.askedN > 0) bits.push('Asked ' + scdOf(x.askedYes, x.askedN));
     bits.push(scdInt(x.set) + ' Set');
     return scdSep(el('p', 'scd-dl-n', bits.join(' \u00b7 ')));
@@ -8967,7 +9073,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
         tr.appendChild(el('td', 'num scd-wk', week)); tb.appendChild(tr);
       };
       if (!off) line('Hours', 'hours', scdDec(p.hours));
-      line('Dials', 'dials', scdInt(p.dials)); line('Convos', 'convos', scdInt(p.convos)); line('Asked', 'asked', p.askedN > 0 ? scdOf(p.askedYes, p.askedN) : '\u2013'); line('Set', 'set', scdInt(p.set));
+      line('Dials', 'dials', scdInt(p.dials)); line('Convos', 'convos', scdInt(p.convos)); line('Talk Time', 'talk', scdTalk(p.talk)); line('Asked', 'asked', p.askedN > 0 ? scdOf(p.askedYes, p.askedN) : '\u2013'); line('Set', 'set', scdInt(p.set));
       if (rows.some(function (o) { return o.partial; })) { // which day is missing something
         var tr = el('tr'), th = el('th', 'scd-rl', 'Data'); th.setAttribute('scope', 'row'); tr.appendChild(th);
         rows.forEach(function (o) { tr.appendChild(el('td', 'num scd-miss', o.partial ? 'Incomplete' : '')); }); tr.appendChild(el('td', 'num scd-wk', '')); tb.appendChild(tr);
@@ -8995,12 +9101,12 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   function scdNotCard(d, names) {
     var list = scdArr(scdObj(d.lists).notCounted).map(scdObj); if (!list.length) return null;
     list = list.filter(function (x) { return x.quiet !== true; }).concat(list.filter(function (x) { return x.quiet === true; })); // tests and the owner's own entries last
-    return scdListCard(scdEdit() ? 'Not Counted' : 'Booked This Week, Not Counted', String(list.length), 'nothead', list, '', function (it) {
+    return scdListCard('Not Counted', String(list.length), 'nothead', list, '', function (it) {
       return scdRow(it, d, { when: it.when, at: 'not', names: names, form: true, quiet: it.quiet === true, facts: [['Why', it.what || scdWhy(it.why)], ['Set By', scdNobody(it.setByName)]] });
     });
   }
   function scdFeedCard(d) {
-    var f = scdObj(d.feed), lines = scdArr(f.lines).map(scdObj).filter(function (l) { return !!l.say; }); if (!scdEdit() || f.level !== 'note' || !lines.length) return null;
+    var f = scdObj(d.feed), lines = scdArr(f.lines).map(scdObj).filter(function (l) { return !!l.say; }); if (f.level !== 'note' || !lines.length) return null;
     var c = el('section', 'card scd-lc'), ul = el('ul', 'scd-rows');
     c.appendChild(scdHeadLine('About the Numbers', String(lines.length)));
     lines.forEach(function (l) { var li = el('li', 'scd-say'); li.appendChild(el('p', null, l.say)); if (l.todo) li.appendChild(scdFact('What to Do', l.todo)); ul.appendChild(li); });
@@ -9014,6 +9120,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     if (k === 'hung') return [scdPct(x.hung, x.dials), scdIs(x.hung) && x.dials > 0 ? x.hung / x.dials * 100 : null];
     if (k === 'asked') return [scdPct(x.askedYes, x.askedN), scdIs(x.askedYes) && x.askedN > 0 ? x.askedYes / x.askedN * 100 : null];
     if (k === 'hours') return [scdIs(x.hours) ? scdDec(x.hours) : '\u2013', scdIs(x.hours) ? x.hours : null];
+    if (k === 'talk') return [scdTalk(x.talk), scdIs(x.talk) ? x.talk : null];
     return [scdInt(x[k]), scdIs(x[k]) ? x[k] : null];
   }
   function scdShortWeek(label) { return String(label || '').replace(/, \d{4}$/, ''); }
@@ -9035,7 +9142,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     sel.value = who; sel.addEventListener('change', function () { var to = sel.value; sel.value = who; scdLeave(function () { scdDropForm(); scd.hist = to; scdDraw(); }); });
     lab.appendChild(sel); head.appendChild(seg); head.appendChild(lab); c.appendChild(head);
     c.appendChild(el('p', 'cap', 'Press a week to open it.' + (who === 'team' ? ' Hours count closers only.' : '') + (hist.length > 1 ? ' In the charts the newest week is black.' : '')));
-    // six figures as small columns, oldest on the left; every value is in the table below. Somebody whose hours are not tracked has the calls hung up early there.
+    // six figures as small columns, oldest on the left (a seventh would stand alone in its row at most widths); every value, Talk Time too, is in the table below. Somebody whose hours are not tracked has the calls hung up early there.
     var old = hist.slice().reverse(), strip = el('div', 'scd-trends'), noHours = !!me && me.tracked === false;
     ['hours', 'dials', 'convos', 'asked', 'set', 'met'].map(function (k) { return noHours && k === 'hours' ? 'hung' : k; }).forEach(function (k) {
       var name = SCD_HIST.filter(function (x) { return x[0] === k; })[0][1], vals = old.map(function (h) { return scdHistVal(pickOf(h), k); }), max = Math.max.apply(null, vals.map(function (x) { return x[1] || 0; }).concat([0]));
@@ -9266,7 +9373,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       var stages = [['signed', 'Signed'], ['contract', 'Under Contract'], ['closed', 'Closed'], ['lost', 'Did Not List']];
       add('stage', 'scdStage', appt ? 'Listing' : 'Stage', hrSelect(hand ? stages : [['', 'None']].concat(stages), SCD_STAGE[it.stage] ? it.stage : hand ? 'signed' : ''));
       add('signedOn', 'scdSignedOn', 'Signed On', hrInput('date', it.signedOn)); add('contractOn', 'scdContractOn', 'Under Contract On', hrInput('date', it.contractOn)); add('closedOn', 'scdClosedOn', 'Closed On', hrInput('date', it.closedOn));
-      scdLong(add('statusText', 'scdStatus', 'Status', scdLine(it.statusText, scdLimit('statusText', 200)), true, 'What happens next, in a few words. Only ' + scdUs() + ' see it.'));
+      scdLong(add('statusText', 'scdStatus', 'Status', scdLine(it.statusText, scdLimit('statusText', 200)), true, 'What happens next, in a few words. The closers can read this.'));
       show = function () { // the dates a stage has reached; a stage that is not chosen shows none
         var n = steps();
         wrap.signedOn.hidden = n < 1; wrap.contractOn.hidden = n < 2; wrap.closedOn.hidden = n < 3; wrap.statusText.hidden = !fld.stage.value;
@@ -9274,7 +9381,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
       };
       fld.stage.addEventListener('change', show); show();
     }
-    if (note || mode === 'stage') scdLong(add('note', 'scdNote', 'Note', scdTall(scdArea(it.note, scdLimit('note', 4000), 3)), true, hand ? 'Only ' + scdUs() + ' see it.' : SCD_READ));
+    if (note || mode === 'stage') scdLong(add('note', 'scdNote', 'Note', scdTall(scdArea(it.note, scdLimit('note', 4000), 3)), true, SCD_READ));
     f.appendChild(grid);
     var read = function () {
       var p = {}, n = steps();
@@ -9342,7 +9449,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     var focus = !year && fl.length ? '<div class="focus">' + fl.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>' : '';
 
     var cols = SCD_ACT.concat(scdResCols(d)), act = !year && w.noDay === true ? scdResCols(d) : cols, n0 = act.length === cols.length;
-    var board = '<table class="board"><colgroup>' + (n0 ? [15, 8, 12, 9, 8, 9, 8, 8, 8, 8, 7] : [25, 15, 15, 15, 15, 15]).map(function (s) { return '<col style="width:' + s + '%">'; }).join('') + '</colgroup><thead><tr><th></th>' + act.map(function (c) { return '<th>' + esc(c[1]) + '</th>'; }).join('') + '</tr></thead><tbody>'
+    var board = '<table class="board"><colgroup>' + (n0 ? [13.5, 7.5, 11, 8, 7, 10, 8, 6.5, 6.5, 7, 8, 7] : [25, 15, 15, 15, 15, 15]).map(function (s) { return '<col style="width:' + s + '%">'; }).join('') + '</colgroup><thead><tr><th></th>' + act.map(function (c) { return '<th>' + esc(c[1]) + '</th>'; }).join('') + '</tr></thead><tbody>'
       + scdRowsOf(d).map(function (r) {
         var out = year ? scdDaysOut(r.p) : '';
         return '<tr' + (r.team ? ' class="team"' : '') + '><td class="nm">' + esc(r.p.name) + (out ? '<i>' + esc(out) + '</i>' : '') + '</td>' + act.map(function (c) {
@@ -9379,7 +9486,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
 
     if (year) {
       var weeks = scdArr(d.history).map(scdObj), cell = function (x) { return SCD_HIST.map(function (c) { return '<td>' + esc(scdHistVal(x, c[0])[0]) + '</td>'; }).join(''); };
-      sheet += '<h2 class="sp">Week by Week, Team</h2><table class="board wk"><colgroup><col style="width:24%">' + SCD_HIST.map(function () { return '<col style="width:9.5%">'; }).join('') + '</colgroup><thead><tr><th>Week</th>' + SCD_HIST.map(function (c) { return '<th>' + esc(c[1]) + '</th>'; }).join('') + '</tr></thead><tbody>'
+      sheet += '<h2 class="sp">Week by Week, Team</h2><table class="board wk"><colgroup><col style="width:19%">' + SCD_HIST.map(function () { return '<col style="width:9%">'; }).join('') + '</colgroup><thead><tr><th>Week</th>' + SCD_HIST.map(function (c) { return '<th>' + esc(c[1]) + '</th>'; }).join('') + '</tr></thead><tbody>'
         + weeks.map(function (h) { return '<tr class="week"><td class="nm">' + esc(scdShortWeek(h.label)) + '</td>' + cell(scdObj(h.team)) + '</tr>'; }).join('') + '<tr class="team"><td class="nm">' + esc(scdYearOf(d)) + ' Total</td>' + cell(scdObj(d.team)) + '</tr></tbody></table>'
         + '<div class="sp">' + signedB + '</div><div class="sp">' + hapFull() + '</div>';
       return scdPaper(esc(title + ', ' + (d.period || '')), sheet + foot1 + rules, '');
@@ -9444,7 +9551,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     var ROOM = 968; // 10.2in between the margins, 96 to the inch, less a hair
     function frame(split) {
       var old = $('scdPrintFrame'); if (old) old.parentNode.removeChild(old);
-      var f = document.createElement('iframe'); f.id = 'scdPrintFrame'; f.title = 'Printable scorecard sheet';
+      var f = document.createElement('iframe'); f.id = 'scdPrintFrame'; f.title = 'Printable Closer Scorecard sheet';
       f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
       f.style.cssText = 'position:fixed;left:-10000px;top:0;width:816px;height:1056px;border:0';
       f.onload = function () {
@@ -9750,15 +9857,15 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     if (!tcCan()) return v;
     if (tcDue()) tcLoad();
     tcUi = null;
-    var head = el('div', 'tc-head'), sh = sechead('Time Clock', d ? tcSay('zone') : null), h2 = sh.querySelector('h2'), upd = el('span', 'tc-upd', 'Updating\u2026');
+    var head = el('div', 'tc-head'), sh = sechead('Closer Time Sheets', d ? tcSay('zone') : null), h2 = sh.querySelector('h2'), upd = el('span', 'tc-upd', 'Updating\u2026');
     h2.tabIndex = -1; h2.setAttribute('data-tc', 'head'); head.appendChild(sh);
     upd.id = 'tcUpd'; upd.hidden = !s.loading || !d; upd.setAttribute('role', 'status'); head.appendChild(upd); v.appendChild(head);
     if (!d) {
       v.className += ' tc-slim';
-      if (s.loading || !s.at) { var sk = el('div', 'skel'), w = el('p', 'sr-only', 'Loading the Time Clock\u2026'); w.setAttribute('role', 'status'); sk.appendChild(w); sk.appendChild(skCard(7)); v.appendChild(sk); return v; }
+      if (s.loading || !s.at) { var sk = el('div', 'skel'), w = el('p', 'sr-only', 'Loading the Closer Time Sheets\u2026'); w.setAttribute('role', 'status'); sk.appendChild(w); sk.appendChild(skCard(7)); v.appendChild(sk); return v; }
       var c = card(null, null);
       if (s.locked) c.appendChild(tcLocked());
-      else c.appendChild(emptyState('info', s.old ? 'The Time Clock Needs the Portal\u2019s Latest Update' : 'The Time Clock Could Not Load', s.err, 'Try Again', function () { tc.err = ''; tc.stale = true; tcDraw('head'); }));
+      else c.appendChild(emptyState('info', s.old ? 'The Closer Time Sheets Need the Portal\u2019s Latest Update' : 'The Closer Time Sheets Could Not Load', s.err, 'Try Again', function () { tc.err = ''; tc.stale = true; tcDraw('head'); }));
       v.appendChild(c); return v;
     }
     if (s.err) {
@@ -9783,8 +9890,8 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   }
   /** Owner-level only, before the login has chosen a password of its own (the same lock as on the Scorecard). */
   function tcLocked() {
-    if (tc.locked === 'code') return emptyState('lock', 'Ask Ryan for a Code', 'The Time Clock opens with a 4-digit code that Ryan chose for you. Ask him for a new one and sign in with it. A password you changed yourself before that does not open it.', 'Check Again', function () { tc.stale = true; tcDraw('head'); });
-    var e = emptyState('lock', 'Set Your Own Password', 'The Time Clock opens once you have chosen your own 4-digit password.', 'Change Password', function () { openPw(e.querySelector('button')); });
+    if (tc.locked === 'code') return emptyState('lock', 'Ask Ryan for a Code', 'The Closer Time Sheets open with a 4-digit code that Ryan chose for you. Ask him for a new one and sign in with it. A password you changed yourself before that does not open it.', 'Check Again', function () { tc.stale = true; tcDraw('head'); });
+    var e = emptyState('lock', 'Set Your Own Password', 'The Closer Time Sheets open once you have chosen your own 4-digit password.', 'Change Password', function () { openPw(e.querySelector('button')); });
     if (!tc.watch) { // the new password brings a new sign-in: then the section asks again by itself
       var s = tc;
       s.watch = setInterval(function () {
@@ -9809,7 +9916,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   }
   function tcTabs() {
     var nav = el('div', 'subtabs tc-tabs'), open = tcBoss() ? tcArr(tc.data.off).filter(function (o) { return o && o.status === 'asked'; }).length : 0;
-    nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Time Clock views');
+    nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Closer Time Sheets views');
     [['times', 'Times'], ['off', 'Time Off' + (open ? ' (' + open + ')' : '')]].forEach(function (o) {
       var b = el('button', null, o[1]); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(tc.tab === o[0])); b.setAttribute('data-tc', 'tab:' + o[0]);
       b.addEventListener('click', function () { if (tc.tab === o[0]) return; tcLeave(function () { tc.tab = o[0]; tc.form = null; tc.bad = null; tcDraw('tab:' + o[0]); }); });
@@ -9826,7 +9933,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     prev.disabled = !w.prev || tc.busy; next.disabled = !w.next || tc.busy; now.disabled = !!w.current || early || tc.busy; // early: the first days of 2027, the week on screen has not begun and the running one is not shown to this login
     var lab = el('h3', 'tc-week', w.label || ''); lab.tabIndex = -1; lab.setAttribute('data-tc', 'week');
     bar.appendChild(lab); bar.appendChild(prev); bar.appendChild(next); bar.appendChild(now);
-    if (early) { var day = isoDay(w.start); bar.appendChild(el('p', 'tc-early', 'The Time Clock Starts on ' + (day ? DAYS[day.getDay()] + ', ' + MONTHS_FULL[day.getMonth()] + ' ' + day.getDate() : w.label) + '.')); }
+    if (early) { var day = isoDay(w.start); bar.appendChild(el('p', 'tc-early', 'The Closer Time Sheets Start on ' + (day ? DAYS[day.getDay()] + ', ' + MONTHS_FULL[day.getMonth()] + ' ' + day.getDate() : w.label) + '.')); }
     return bar;
   }
   /** One closer's week: seven days, and the form under the day that is being corrected. many: several of these stand side by side. */
@@ -9939,7 +10046,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
         var pay = { action: 'scorecardTimeUndo', id: x.id }; pay.once = onceFor('tc|' + tc.seq + '|' + JSON.stringify(pay));
         tcConfirm({ title: tcSay('fixTitle'), yes: 'Undo the Change', run: function () { tcSend(pay, null, mark); },
           lines: [x.name + ', ' + (x.label || ''), 'Now: ' + tcTime(n['in']) + ' to ' + tcTime(n.out) + ', ' + tcHrs(n.hours, 2) + ' Hours'],
-          text: 'The times from before this change count again, also on the Scorecard. After that, the closers cannot change this day themselves.' }, b);
+          text: 'The times from before this change count again, also on the Closer Scorecard. After that, the closers cannot change this day themselves.' }, b);
       });
     }));
     li.appendChild(who); li.appendChild(times); li.appendChild(why); li.appendChild(act); tcBad(li, mark);
@@ -10042,7 +10149,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
   var PRIMARY = ['home', 'production', 'submit', 'links']; // the bottom bar; every other section sits in More (the closers login has four of its own, see primaryIds)
   // phone labels (the full label from 600px). Preferred Lenders & Title sits in More (the bar is full: 4 + More), so its short
   // label is used only if it ever moves into PRIMARY.
-  var SHORT = { timeclock: 'Clock', submit: 'Submit', links: 'Links', lenders: 'Preferred', agentfiles: 'Files' };
+  var SHORT = { scorecard: 'Closer\nScorecard', timeclock: 'Closer\nTime Sheets', submit: 'Submit', links: 'Links', lenders: 'Preferred', agentfiles: 'Files' };
   var deferredPrompt = null; // Chrome's install prompt, kept for the Install button (never shown inside the iframe)
 
   function scrollTopNow() {
@@ -10053,6 +10160,7 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     var bar = $('tabbar'); if (!bar) return;
     bar.textContent = '';
     bar.hidden = !MODE.shell && !MODE.site; // never in Frame mode (but the site's agent page: siteBarFits()); CSS shows it only when signed in and below 900px
+    bar.classList.toggle('tabbar--team', teamLogin()); // two of its names stand on two lines on a phone (see the styles)
     primarySections().forEach(function (s) {
       var b = el('button'); b.type = 'button'; b.setAttribute('data-nav', s.id);
       var short = SHORT[s.id] || s.label;
@@ -13222,8 +13330,8 @@ html.pl-frame .ds-yc{scroll-margin-top:110px}
     buildMore();
   }
   function tabLabel(t) { // PASS4-3: where the row is short the menu alone says "Lenders & Title" (.tl-x in the styles)
-    var m = /^(Preferred )(.+)$/.exec(t), l = el('span', null, m ? '' : t);
-    if (m) { l.appendChild(el('span', 'tl-x', m[1])); l.appendChild(document.createTextNode(m[2])); }
+    var twelve = visibleSections().length > 11, m = (twelve ? /^(Preferred |ProLegacy |Useful )(.+)$/ : /^(Preferred )(.+)$/).exec(t), l = el('span', null, m ? '' : t); // twelve sections: two more names give a word away where the row is short (.tl-p, .tl-u)
+    if (m) { l.appendChild(el('span', m[1] === 'ProLegacy ' ? 'tl-p' : m[1] === 'Useful ' ? 'tl-u' : 'tl-x', m[1])); l.appendChild(document.createTextNode(m[2])); }
     return l;
   }
   function go(id, stat) {
